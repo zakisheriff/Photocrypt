@@ -26,7 +26,7 @@ export function PhotoCard({ photo, onCompare, onRetry }: Props) {
         onClick={onCompare}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- local file, nothing to optimize */}
-        {url && <img src={url} alt="" />}
+        {url && photo.problem !== "UNREADABLE" && <img src={url} alt="" />}
         <span className={styles.bits} />
       </button>
       {photo.status === "waiting" && <p className={styles.status}>Waiting its turn</p>}
