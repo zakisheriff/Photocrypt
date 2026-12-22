@@ -47,6 +47,7 @@
 
 .item span,
 .history,
+.clear,
 .close {
   opacity: 0;
   transition: opacity 0.15s ease;
@@ -54,8 +55,24 @@
 
 .open .item span,
 .open .history,
+.open .clear,
 .open .close {
   opacity: 1;
+}
+
+/* Hidden parts of the narrow desktop menu can't be clicked or reached by keyboard. */
+.sidebar:not(.open) :is(.history, .clear, .close) {
+  visibility: hidden;
+}
+
+.open .openHistory,
+.onPhone {
+  display: none;
+}
+
+.onDesktop,
+.onPhone {
+  line-height: 0;
 }
 
 .history {
@@ -120,26 +137,72 @@
 }
 
 @media (max-width: 700px) {
-  .sidebar {
-    width: min(300px, 84vw);
+  /* The page stays still while the menu slides over it and the rest fades darker. */
+  .sidebar,
+  .backdrop {
     visibility: hidden;
+    transition: 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition-property: transform, opacity, visibility;
+  }
+
+  .sidebar {
+    width: 85%;
+    max-width: 360px;
+    padding: calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));
+    border-right: 0;
     transform: translateX(-100%);
-    transition:
-      transform 0.22s ease,
-      visibility 0.22s;
   }
 
-  .open {
-    visibility: visible;
-    transform: none;
-  }
-
-  .open + .backdrop {
+  .backdrop {
     position: fixed;
     z-index: 19;
     inset: 0;
     display: block;
     width: 100%;
-    background: rgb(0 0 0 / 40%);
+    background: rgb(0 0 0 / 55%);
+    opacity: 0;
+    touch-action: none;
+  }
+
+  .open,
+  .open + .backdrop {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Everything inside moves with the menu instead of fading on its own. */
+  .item span,
+  .history,
+  .clear,
+  .close {
+    opacity: 1;
+    transition: none;
+  }
+
+  .sidebar:not(.open) :is(.history, .clear, .close) {
+    visibility: inherit;
+  }
+
+  .top {
+    justify-content: flex-end;
+  }
+
+  .item {
+    height: 48px;
+  }
+
+  .top .logo,
+  .item.openHistory,
+  .onDesktop {
+    display: none;
+  }
+
+  .onPhone {
+    display: block;
+  }
+
+  :global(html):has(.open) {
+    overflow: hidden;
   }
 }

@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { openSession, removeSessions, useStore } from "@/lib/store";
 import type { Session } from "@/lib/types";
 import { DeleteSheet } from "./delete-sheet";
 import { IconButton } from "./icon-button";
 import {
   BlogIcon,
+  CloseIcon,
   HelpIcon,
   HistoryIcon,
   NewIcon,
@@ -19,6 +20,8 @@ import {
 import { Logo } from "./logo";
 import styles from "./sidebar.module.css";
 
+const isPhone = () => matchMedia("(max-width: 700px)").matches;
+
 type Props = { open: boolean; setOpen: (open: boolean) => void; onSearch: () => void };
 
 export function Sidebar({ open, setOpen, onSearch }: Props) {
@@ -28,13 +31,22 @@ export function Sidebar({ open, setOpen, onSearch }: Props) {
   const [deleting, setDeleting] = useState<Session[]>([]);
   const [confirming, setConfirming] = useState(false);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && isPhone()) setOpen(false);
+    };
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [open, setOpen]);
+
   const askToDelete = (chosen: Session[]) => {
     setDeleting(chosen);
     setConfirming(true);
   };
 
   const closeOnPhone = () => {
-    if (matchMedia("(max-width: 700px)").matches) setOpen(false);
+    if (isPhone()) setOpen(false);
   };
   const show = (id: string | null) => {
     openSession(id);
@@ -47,15 +59,19 @@ export function Sidebar({ open, setOpen, onSearch }: Props) {
         <div className={styles.top}>
           <IconButton
             label={open ? "Photocrypt" : "Open menu"}
+            className={styles.logo}
             onClick={() => (open ? show(null) : setOpen(true))}
           >
             <Logo size={26} />
           </IconButton>
-          {open && (
-            <IconButton label="Close menu" className={styles.close} onClick={() => setOpen(false)}>
+          <IconButton label="Close menu" className={styles.close} onClick={() => setOpen(false)}>
+            <span className={styles.onDesktop}>
               <SidebarIcon />
-            </IconButton>
-          )}
+            </span>
+            <span className={styles.onPhone}>
+              <CloseIcon />
+            </span>
+          </IconButton>
         </div>
         <nav>
           <button
@@ -79,17 +95,15 @@ export function Sidebar({ open, setOpen, onSearch }: Props) {
             <SearchIcon />
             <span>Search history</span>
           </button>
-          {!open && (
-            <button
-              type="button"
-              className={styles.item}
-              title="History"
-              onClick={() => setOpen(true)}
-            >
-              <HistoryIcon />
-              <span>History</span>
-            </button>
-          )}
+          <button
+            type="button"
+            className={`${styles.item} ${styles.openHistory}`}
+            title="History"
+            onClick={() => setOpen(true)}
+          >
+            <HistoryIcon />
+            <span>History</span>
+          </button>
           <Link
             href="/how-it-works"
             className={`${styles.item} ${pathname === "/how-it-works" ? styles.current : ""}`}
@@ -109,38 +123,40 @@ export function Sidebar({ open, setOpen, onSearch }: Props) {
             <span>Blog</span>
           </Link>
         </nav>
-        {open && (
-          <section className={styles.history}>
-            <h2>History</h2>
-            {sessions.length === 0 && (
-              <p className={styles.empty}>
-                Photos you protect are listed here, saved only in this browser.
-              </p>
-            )}
-            <ul>
-              {sessions.map((session) => (
-                <li key={session.id} className={styles.row}>
-                  <button
-                    type="button"
-                    className={`${styles.item} ${pathname === "/" && session.id === activeId ? styles.current : ""}`}
-                    onClick={() => show(session.id)}
-                  >
-                    <span>{session.title}</span>
-                  </button>
-                  <IconButton
-                    label={`Delete ${session.title}`}
-                    className={styles.delete}
-                    onClick={() => askToDelete([session])}
-                  >
-                    <TrashIcon />
-                  </IconButton>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-        {open && sessions.length > 0 && (
-          <button type="button" className={styles.item} onClick={() => askToDelete(sessions)}>
+        <section className={styles.history}>
+          <h2>History</h2>
+          {sessions.length === 0 && (
+            <p className={styles.empty}>
+              Photos you protect are listed here, saved only in this browser.
+            </p>
+          )}
+          <ul>
+            {sessions.map((session) => (
+              <li key={session.id} className={styles.row}>
+                <button
+                  type="button"
+                  className={`${styles.item} ${pathname === "/" && session.id === activeId ? styles.current : ""}`}
+                  onClick={() => show(session.id)}
+                >
+                  <span>{session.title}</span>
+                </button>
+                <IconButton
+                  label={`Delete ${session.title}`}
+                  className={styles.delete}
+                  onClick={() => askToDelete([session])}
+                >
+                  <TrashIcon />
+                </IconButton>
+              </li>
+            ))}
+          </ul>
+        </section>
+        {sessions.length > 0 && (
+          <button
+            type="button"
+            className={`${styles.item} ${styles.clear}`}
+            onClick={() => askToDelete(sessions)}
+          >
             <TrashIcon />
             <span>Clear history</span>
           </button>
