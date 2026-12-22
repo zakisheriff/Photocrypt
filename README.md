@@ -74,7 +74,7 @@ Photocrypt makes that harder by **protecting a photo before it is shared**, so a
   Photocrypt runs [TAESD](https://github.com/madebyollin/taesd), a small copy of that encoder, in your browser. Over 40 rounds it nudges the pixels so the encoder reads the photo wrongly. This technique is called projected gradient descent (PGD).
 
 - **Keeping the Photo Natural**  
-  Every color change stays under a limit you choose: about 4, 6 or 10 out of 255.
+  Noise hides in busy areas such as hair and fabric. Smooth areas such as skin and sky get about a fifth as much, so they stay clean.
 
 - **Built for Real Sharing**  
   Noise is optimized at two sizes at once, because editors shrink photos before using AI. It is then applied at the photo's full resolution.
@@ -85,11 +85,11 @@ We compared protected photos with the original using Stable Diffusion's real enc
 
 | Photo sent to the encoder | At 512px | At 768px |
 |---|---|---|
-| Random noise, same limit as Balanced | 0.20 | 0.35 |
-| **Photocrypt, Balanced** | **0.62** | **0.62** |
-| **Photocrypt, Strong** | **0.73** | **0.74** |
+| Random noise, same amount as Balanced | 0.03 | 0.08 |
+| **Photocrypt, Balanced** | **0.28** | **0.30** |
+| **Photocrypt, Strong** | **0.39** | **0.41** |
 
-This is one test photo, measured on the encoder only. Complete AI edits have not been tested yet.
+This is one test photo, measured on the encoder only. Complete Stable Diffusion edits have not been tested yet. In a manual test, ChatGPT edited a protected photo normally.
 
 ---
 
@@ -115,7 +115,7 @@ This is one test photo, measured on the encoder only. Complete AI edits have not
   Protection raises the effort needed to edit a photo with AI. It cannot guarantee that nobody will succeed.
 
 - **Model Dependent**  
-  Protection built against one AI model may be weaker against others, including future ones.
+  Photocrypt targets Stable Diffusion and models that read photos the same way. **It does not stop ChatGPT**, and other AI tools may not be affected either.
 
 - **Can Be Weakened**  
   Heavy compression, screenshots, cropping or deliberate removal attempts may reduce the effect.
@@ -146,6 +146,7 @@ Photocrypt/
 │   ├── engine/                 # Protection engine
 │   │   ├── encoder.ts          # Encoder with an exact backward pass
 │   │   ├── find-noise.ts       # Searches for the noise
+│   │   ├── hiding-room.ts      # Keeps noise off smooth areas
 │   │   └── apply-noise.ts      # Adds it at full resolution
 │   ├── lib/                    # History, downloads and photo queue
 │   └── worker/                 # Runs the engine in the background
