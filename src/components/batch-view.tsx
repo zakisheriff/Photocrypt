@@ -1,5 +1,6 @@
 "use client";
 
+import { GlassButton } from "@zakisheriff/liquid-glass";
 import { useState } from "react";
 import { downloadPhotos } from "@/lib/download";
 import { retryPhoto } from "@/lib/store";
@@ -39,10 +40,14 @@ export function BatchView({ batch, sessionId }: { batch: Batch; sessionId: strin
           ))}
         </ul>
         {done.length > 1 && (
-          <button type="button" className={styles.all} onClick={() => downloadPhotos(done)}>
-            <DownloadIcon />
+          <GlassButton
+            variant="filled"
+            className={styles.all}
+            icon={<DownloadIcon />}
+            onClick={() => downloadPhotos(done)}
+          >
             Download all
-          </button>
+          </GlassButton>
         )}
       </div>
       {comparing && <CompareDialog photo={comparing} onClose={() => setComparing(undefined)} />}
