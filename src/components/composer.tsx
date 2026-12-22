@@ -30,12 +30,21 @@ export function Composer({ files, strength, onAdd, onRemove, onStrength, onSubmi
           {files.length > 0 && (
             <ul className={styles.staged} aria-label="Photos to protect">
               {files.map((file, index) => (
-                <StagedPhoto key={`${file.name}-${file.lastModified}-${index}`} file={file} onRemove={onRemove} />
+                <StagedPhoto
+                  key={`${file.name}-${file.lastModified}-${index}`}
+                  file={file}
+                  onRemove={onRemove}
+                />
               ))}
             </ul>
           )}
           <div className={styles.row}>
-            <GlassButton variant="clear" icon={<PlusIcon />} onClick={() => picker.current?.click()} type="button">
+            <GlassButton
+              variant="clear"
+              icon={<PlusIcon />}
+              onClick={() => picker.current?.click()}
+              type="button"
+            >
               {files.length ? "Add more" : "Add photos"}
             </GlassButton>
             <input
@@ -89,7 +98,12 @@ function StagedPhoto({ file, onRemove }: { file: File; onRemove: (file: File) =>
     <li>
       {/* eslint-disable-next-line @next/next/no-img-element -- local file, nothing to optimize */}
       <img ref={showPreview} alt={file.name} />
-      <button type="button" className={styles.remove} aria-label={`Remove ${file.name}`} onClick={() => onRemove(file)}>
+      <button
+        type="button"
+        className={styles.remove}
+        aria-label={`Remove ${file.name}`}
+        onClick={() => onRemove(file)}
+      >
         <CloseIcon />
       </button>
     </li>
