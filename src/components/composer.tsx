@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useCallback, useRef } from "react";
 import { STRENGTH_ORDER, STRENGTHS, type Strength } from "@/lib/strength";
 import styles from "./composer.module.css";
 import { CloseIcon, PlusIcon, UpIcon } from "./icons";
@@ -80,12 +80,19 @@ export function Composer({ files, strength, onAdd, onRemove, onStrength, onSubmi
 }
 
 function StagedPhoto({ file, onRemove }: { file: File; onRemove: (file: File) => void }) {
-  const url = useMemo(() => URL.createObjectURL(file), [file]);
-  useEffect(() => () => URL.revokeObjectURL(url), [url]);
+  // Setting the address with the element keeps it valid for as long as it is shown.
+  const showPreview = useCallback(
+    (image: HTMLImageElement) => {
+      const url = URL.createObjectURL(file);
+      image.src = url;
+      return () => URL.revokeObjectURL(url);
+    },
+    [file],
+  );
   return (
     <li>
       {/* eslint-disable-next-line @next/next/no-img-element -- local file, nothing to optimize */}
-      <img src={url} alt={file.name} />
+      <img ref={showPreview} alt={file.name} />
       <button type="button" className={styles.remove} aria-label={`Remove ${file.name}`} onClick={() => onRemove(file)}>
         <CloseIcon />
       </button>
