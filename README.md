@@ -1,6 +1,10 @@
 # <div align="center">Photocrypt</div>
 
 <div align="center">
+<img src="public/icons/icon-512.png" alt="Photocrypt logo" width="160" />
+
+<br />
+
 <strong>Free, Open-Source Photo Protection Against AI Image Editing</strong>
 </div>
 
@@ -8,9 +12,9 @@
 
 <div align="center">
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
-![Status](https://img.shields.io/badge/Status-In%20Development-orange?style=for-the-badge)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61dafb?style=for-the-badge&logo=react&logoColor=black)
+![TensorFlow.js](https://img.shields.io/badge/TensorFlow.js-4.22-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
 <br />
@@ -26,8 +30,6 @@
 > Photocrypt isn't a filter or a watermark; it's a layer of protection hidden inside the photo itself.  
 > It adds tiny pixel changes that are hard for people to notice, but that mislead AI models trying to edit the image.
 
-> 🚧 **Photocrypt is in early development.** There is no working release yet. This README describes the design and what is planned.
-
 ---
 
 ## 🌟 Vision
@@ -35,7 +37,7 @@
 Photocrypt's mission is to be:
 
 - **A completely free protection tool** — no paywalls, no subscriptions
-- **A private, on-device app** where photos never need to be uploaded
+- **A private, on-device website** where photos are never uploaded
 - **A simple experience** that anyone can use without knowing how AI works
 
 ---
@@ -43,22 +45,23 @@ Photocrypt's mission is to be:
 ## ✨ Why Photocrypt?
 
 Anyone can take a photo from the internet and use AI to place the person in it somewhere they have never been.  
-Photocrypt aims to make that harder by **protecting a photo before it is shared**, so AI edits of it come out unrealistic or unrelated to the original.
+Photocrypt makes that harder by **protecting a photo before it is shared**, so an AI model that reads it starts from the wrong information.
 
 ---
 
 ## 🎨 Apple-Inspired "Liquid Glass" Design
 
-Planned for the app interface, after the protection engine works:
+- **Real Liquid Glass**  
+  Buttons, the photo composer, sheets and compare controls use [@zakisheriff/liquid-glass](https://github.com/zakisheriff/Liquid-Glass).
 
-- **Minimalist Aesthetics**  
-  Add a photo, choose a strength, save the protected copy.
+- **Familiar Chat Layout**  
+  Add photos, get protected photos back, and find past ones in the sidebar.
 
-- **Before and After View**  
-  Compare the original and protected photo side by side.
+- **Binary Sweep**  
+  While a photo is being protected, 0s and 1s sweep across it, just like the logo.
 
-- **System Fonts**  
-  Native typography for a clean, familiar feel.
+- **Works Everywhere**  
+  Made for phones, tablets and desktops, in light and dark mode.
 
 ---
 
@@ -68,26 +71,41 @@ Planned for the app interface, after the protection engine works:
   Models like Stable Diffusion first use an encoder to compress a photo into a small set of numbers called a latent, then edit from that.
 
 - **Misleading the Encoder**  
-  Photocrypt will adjust the pixels step by step until the encoder reads the photo as something close to blank. This technique is called projected gradient descent (PGD).
+  Photocrypt runs [TAESD](https://github.com/madebyollin/taesd), a small copy of that encoder, in your browser. Over 40 rounds it nudges the pixels so the encoder reads the photo wrongly. This technique is called projected gradient descent (PGD).
 
 - **Keeping the Photo Natural**  
-  Every pixel change stays under a strict limit, so the photo still looks normal to people.
+  Every color change stays under a limit you choose: about 4, 6 or 10 out of 255.
 
 - **Built for Real Sharing**  
-  The goal is protection that better survives JPEG compression and resizing, by including them in the process.
+  Noise is optimized at two sizes at once, because editors shrink photos before using AI. It is then applied at the photo's full resolution.
+
+### Early Results
+
+We compared protected photos with the original using Stable Diffusion's real encoder, which Photocrypt does not use while protecting. Higher means the encoder was misled more.
+
+| Photo sent to the encoder | At 512px | At 768px |
+|---|---|---|
+| Random noise, same limit as Balanced | 0.20 | 0.35 |
+| **Photocrypt, Balanced** | **0.62** | **0.62** |
+| **Photocrypt, Strong** | **0.73** | **0.74** |
+
+This is one test photo, measured on the encoder only. Complete AI edits have not been tested yet.
 
 ---
 
 ## 🔐 Privacy First
 
 - **On-Device Processing**  
-  Photos are designed to be processed on your own computer.
+  Photos are processed in your browser with WebGPU or WebGL. They are never uploaded.
 
-- **No Account**  
-  No sign-up needed to protect a photo.
+- **Enforced by the Browser**  
+  In production, a content security policy blocks the page from sending data to other sites.
 
-- **Originals Stay Untouched**  
-  Photocrypt will save a new protected copy and never overwrite the original.
+- **No Account, No Database**  
+  History is saved only in your browser, and you can delete it at any time.
+
+- **Hidden Details Removed**  
+  Protected photos leave out camera and location details.
 
 ---
 
@@ -102,6 +120,9 @@ Planned for the app interface, after the protection engine works:
 - **Can Be Weakened**  
   Heavy compression, screenshots, cropping or deliberate removal attempts may reduce the effect.
 
+- **Not Face Hiding**  
+  It does not hide faces or stop face recognition.
+
 - **Not Encryption**  
   Despite the name, Photocrypt does not lock or hide a photo. Anyone who has it can still view it.
 
@@ -109,61 +130,103 @@ Planned for the app interface, after the protection engine works:
 
 ## 📁 Project Structure
 
-Current files:
-
 ```
 Photocrypt/
-├── README.md     # Project overview
-├── AGENTS.md     # Instructions for coding agents
-└── CLAUDE.md     # Instructions for Claude
+├── public/
+│   ├── icons/                  # App icons
+│   └── models/                 # TAESD encoder, 2.5 MB
+├── scripts/
+│   └── convert_model.py        # Shrinks the encoder for the browser
+├── src/
+│   ├── app/                    # Pages, favicon and web app manifest
+│   │   └── how-it-works/       # Plain-language explanation
+│   ├── components/             # Composer, photo cards, compare view, sidebar
+│   ├── engine/                 # Protection engine
+│   │   ├── encoder.ts          # Encoder with an exact backward pass
+│   │   ├── find-noise.ts       # Searches for the noise
+│   │   └── apply-noise.ts      # Adds it at full resolution
+│   ├── lib/                    # History, downloads and photo queue
+│   └── worker/                 # Runs the engine in the background
+└── tests/                      # Engine and helper tests
 ```
-
-The structure will be updated here as the app is built.
 
 ---
 
 ## 🚀 Quick Start
 
-There is nothing to install or run yet. Setup steps will be added with the first working version.
+### Prerequisites
 
-### Expected Prerequisites
+- **Node.js** (v22.18+)
+- A recent version of **Chrome, Edge or Safari**
 
-- **Python** (v3.10+)
-- **A supported GPU** — Apple Silicon or NVIDIA recommended
-
-### Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/zakisheriff/Photocrypt.git
 cd Photocrypt
 ```
 
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Run the Website
+
+```bash
+npm run dev
+```
+
+Visit **http://localhost:3000** 🎉
+
+### 4. Run the Checks
+
+```bash
+npm test
+npm run typecheck
+npm run lint
+```
+
 ---
 
-## 🎯 Planned Features
+## 🎯 Key Features
 
-### Protection Engine
+✅ **Multiple Photos** — Add, drop or paste as many as you like  
+✅ **Three Strengths** — Light, Balanced and Strong  
+✅ **Compare View** — Drag between the original and protected photo  
+✅ **Show Noise** — See exactly what was added  
+✅ **Downloads** — Save one photo, or all of them as a zip  
+✅ **Local History** — Search past photos by file name  
+✅ **Original Resolution** — Up to 16 megapixels  
 
-⬜ **Encoder Protection** — Mislead the image encoder with tiny pixel changes  
-⬜ **Adjustable Strength** — Balance protection against visible noise  
-⬜ **Compression Resistance** — Better survive JPEG and resizing  
-⬜ **Original Resolution** — Avoid shrinking photos to 512×512  
-⬜ **Multiple Models** — Protect against more than one AI encoder  
+### Planned
 
-### App Experience
-
-⬜ **Apple Silicon Support** — Run on a Mac without an NVIDIA GPU  
-⬜ **Before and After Preview** — See exactly what changed  
-⬜ **Protection Test** — Compare AI edits of the original and protected photo  
+⬜ **More AI Models** — Protect against more than one encoder  
+⬜ **Editing Tests** — Measure the effect on complete AI edits  
 
 ---
 
-## 🔧 Planned Tech Stack
+## 🔧 Tech Stack
 
-- **Python** — Core language
-- **PyTorch** — Calculates the pixel changes, with Apple MPS and NVIDIA CUDA support
-- **Hugging Face Diffusers** — Loads the AI image encoder
-- **Pillow** — Reads and saves photos
+- **Next.js** + **React** — Website
+- **TypeScript** — Protection engine and interface
+- **TensorFlow.js** — Runs the encoder on the graphics chip
+- **Liquid Glass** — Interface components
+- **IndexedDB** — History in the browser
+- **fflate** — Zip downloads
+
+---
+
+## 🌐 Deployment
+
+The website is fully static and needs no database or environment variables.
+
+1. Import the repository on [Vercel](https://vercel.com)
+2. Keep the default Next.js settings
+3. Deploy
+
+Serve it over HTTPS, because browsers only offer WebGPU, the faster option, on secure sites.
 
 ---
 
@@ -177,11 +240,13 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 Photocrypt is inspired by **[PhotoGuard](https://github.com/MadryLab/photoguard)** from **MadryLab at MIT**, created by Hadi Salman, Alaa Khaddaj, Guillaume Leclerc, Andrew Ilyas and Aleksander Madry. The core idea of protecting photos by misleading AI image models comes from their research.
 
+The encoder that runs in the browser is **[TAESD](https://github.com/madebyollin/taesd)** by Ollin Boer Bohan (MIT License).
+
 - **Paper:** [Raising the Cost of Malicious AI-Powered Image Editing](https://arxiv.org/abs/2302.06588)
 - **Blog post:** [gradientscience.org/photoguard](https://gradientscience.org/photoguard)
 - **Code:** [github.com/MadryLab/photoguard](https://github.com/MadryLab/photoguard) (MIT License)
 
-Photocrypt is an independent project and is not affiliated with or endorsed by MadryLab or MIT.
+Photocrypt is an independent project and is not affiliated with or endorsed by MadryLab, MIT or TAESD.
 
 ```bibtex
 @article{salman2023raising,
