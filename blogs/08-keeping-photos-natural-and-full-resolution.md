@@ -1,0 +1,31 @@
+---
+title: "Keeping Photos Natural: Strength Limits, Bilinear Upsampling, and Safari Canvas Limits"
+slug: "keeping-photos-natural-and-full-resolution"
+date: "2026-12-22"
+author: "Photocrypt Team"
+tags: ["image-processing", "ux", "safari", "resolution"]
+url: "https://photocrypt.theatom.lk/blog/keeping-photos-natural-and-full-resolution"
+---
+
+# Keeping Photos Natural: Strength Limits, Bilinear Upsampling, and Safari Canvas Limits
+
+A photo protection tool is only useful if you're still happy to share the protected photo. That means balancing three practical constraints: **visual quality**, **full-resolution output**, and **real-world browser limits**.
+
+## Three Strength Presets
+
+In `src/lib/strength.ts`, Photocrypt gives you three clear presets, where `limit` is the maximum amount any RGB channel can change out of `255`:
+
+- **Light (`limit: 4`)** — Hardest to notice, least protection
+- **Balanced (`limit: 6`, default)** — Faint texture up close
+- **Strong (`limit: 10`)** — Visible texture, most protection
+
+## Preserving Original Resolution (and Transparency)
+
+Many AI tools shrink every photo down to `512 × 512` and discard the original dimensions. Photocrypt takes a different approach:
+
+1. The PGD optimization runs at a manageable working size whose sides are snapped to multiples of `8` (`GRID = 8`, `MIN_SIDE = 64` in `src/engine/sizes.ts`), because the TAESD encoder downsamples by 8×.
+2. Once the optimal `noise` tensor is found, `applyNoise` (`src/engine/apply-noise.ts`) **bilinearly stretches** that noise back to the photo's full resolution and adds it directly to the original RGB pixels in place — **preserving the alpha (transparency) channel untouched**.
+
+## Respecting iPhone Safari's Canvas Limit
+
+Mobile browsers have strict memory ceilings. In particular, Safari on iPhone cannot draw canvases larger than `4096 × 4096` pixels. `limitPixels` (`MAX_PIXELS = 4096 * 4096`) automatically scales down only ultra-huge images that exceed what browsers can safely render, while leaving normal photos at their full native resolution.
