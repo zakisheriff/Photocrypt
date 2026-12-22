@@ -13,6 +13,7 @@
   --danger: #b3261e;
   --shadow: 0 0 0 1px rgb(0 0 0 / 5%), 0 6px 28px rgb(0 0 0 / 8%);
   --rail-width: 60px;
+  --lg-accent: var(--accent);
 }
 
 @media (prefers-color-scheme: dark) {

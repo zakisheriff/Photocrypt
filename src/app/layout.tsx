@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/app-shell";
+import "@zakisheriff/liquid-glass/styles.css";
 import "./globals.css";
 
 const description =
