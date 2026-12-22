@@ -1,4 +1,5 @@
 import * as tf from "@tensorflow/tfjs-core";
+import { BRIGHTNESS, findHidingRoom } from "./hiding-room.ts";
 import { chain, type Layer } from "./layer.ts";
 import { createShrink } from "./shrink.ts";
 import { workingSize } from "./sizes.ts";
@@ -20,6 +21,7 @@ const ROUNDS_PER_PAUSE = 4;
  *
  * Each round asks which way to nudge every pixel to push the encoder's result
  * further from the real one, takes a small step, and keeps it within the limit.
+ * Smooth areas get a much lower limit, so the noise hides where eyes miss it.
  * This is projected gradient descent, the approach PhotoGuard introduced.
  */
 export async function findNoise(
@@ -35,21 +37,33 @@ export async function findNoise(
     original: tf.tidy(() => look(pixels).output),
   }));
   // Noise may not push a color below black or above white.
-  const lowest = tf.tidy(() => tf.maximum(tf.neg(pixels), -limit));
-  const highest = tf.tidy(() => tf.minimum(tf.sub(1, pixels), limit));
-  const clamp = (value: tf.Tensor4D): tf.Tensor4D =>
-    tf.minimum(tf.maximum(value, lowest), highest);
+  const lowest = tf.tidy(() => tf.neg(pixels));
+  const highest = tf.tidy(() => tf.sub(1, pixels));
+  const weights = tf.tensor4d(BRIGHTNESS, [1, 1, 1, 3]);
+  const room = findHidingRoom((await pixels.data()) as Float32Array, { width, height });
+  // Brightness and color each get half, or all three channels could move
+  // together and draw visible lines.
+  const most = tf.tidy(() => tf.mul(tf.tensor4d(room, [1, height, width, 1]), limit / 2));
+  const least = tf.tidy(() => tf.neg(most));
+  const within = (value: tf.Tensor, low: tf.Tensor, high: tf.Tensor) =>
+    tf.minimum(tf.maximum(value, low), high);
+  const clamp = (value: tf.Tensor4D): tf.Tensor4D => {
+    const brightness = tf.sum(tf.mul(value, weights), 3, true);
+    const color = tf.sub(value, brightness);
+    const hidden = tf.add(within(brightness, least, most), within(color, least, most));
+    return within(hidden, lowest, highest) as tf.Tensor4D;
+  };
 
   let noise = tf.tidy(() => clamp(tf.randomUniform(pixels.shape, -limit / 2, limit / 2)));
 
   try {
     for (let round = 0; round < rounds; round++) {
       const { look, original } = views[round % views.length];
-      const step = (limit / 6) * (1 - (0.85 * round) / rounds);
+      const step = (1 / 6) * (1 - (0.85 * round) / rounds);
       const next = tf.tidy(() => {
         const seen = look(tf.add(pixels, noise));
         const awayFromOriginal = seen.back(tf.sub(seen.output, original));
-        return clamp(tf.add(noise, tf.mul(tf.sign(awayFromOriginal), step)));
+        return clamp(tf.add(noise, tf.mul(tf.sign(awayFromOriginal), tf.mul(most, step))));
       });
       noise.dispose();
       noise = next;
@@ -64,6 +78,6 @@ export async function findNoise(
     return (await noise.data()) as Float32Array;
   } finally {
     shrink.dispose();
-    tf.dispose([noise, lowest, highest, ...views.map((view) => view.original)]);
+    tf.dispose([noise, lowest, highest, weights, most, least, ...views.map((view) => view.original)]);
   }
 }
