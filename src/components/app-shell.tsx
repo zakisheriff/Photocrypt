@@ -1,10 +1,10 @@
 "use client";
 
+import { GlassButton } from "@zakisheriff/liquid-glass";
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { openSession, useStore } from "@/lib/store";
 import styles from "./app-shell.module.css";
-import { IconButton } from "./icon-button";
 import { MenuIcon, NewIcon } from "./icons";
 import { Logo } from "./logo";
 import { SearchDialog } from "./search-dialog";
@@ -21,22 +21,19 @@ export function AppShell({ children }: { children: ReactNode }) {
       <Sidebar open={menuOpen} setOpen={setMenuOpen} onSearch={() => setSearching(true)} />
       <main className={`${styles.main} ${menuOpen ? styles.shifted : ""}`}>
         <header className={styles.bar}>
-          <IconButton label="Open menu" onClick={() => setMenuOpen(true)}>
-            <MenuIcon />
-          </IconButton>
+          <GlassButton icon={<MenuIcon />} aria-label="Open menu" onClick={() => setMenuOpen(true)} />
           <span className={styles.name}>
             <Logo size={24} />
             Photocrypt
           </span>
-          <IconButton
-            label="New photos"
+          <GlassButton
+            icon={<NewIcon />}
+            aria-label="New photos"
             onClick={() => {
               openSession(null);
               router.push("/");
             }}
-          >
-            <NewIcon />
-          </IconButton>
+          />
         </header>
         {cannotSave && (
           <p className={styles.notice} role="status">
