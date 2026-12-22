@@ -18,7 +18,8 @@
     "fflate": "^0.8.4",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-markdown": "^10.1.0"
   },
   "devDependencies": {
     "@tensorflow/tfjs-backend-cpu": "^4.22.0",
