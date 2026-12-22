@@ -7,7 +7,15 @@ import { openSession, removeSessions, useStore } from "@/lib/store";
 import type { Session } from "@/lib/types";
 import { DeleteSheet } from "./delete-sheet";
 import { IconButton } from "./icon-button";
-import { HelpIcon, HistoryIcon, NewIcon, SearchIcon, SidebarIcon, TrashIcon } from "./icons";
+import {
+  BlogIcon,
+  HelpIcon,
+  HistoryIcon,
+  NewIcon,
+  SearchIcon,
+  SidebarIcon,
+  TrashIcon,
+} from "./icons";
 import { Logo } from "./logo";
 import styles from "./sidebar.module.css";
 
@@ -90,6 +98,15 @@ export function Sidebar({ open, setOpen, onSearch }: Props) {
           >
             <HelpIcon />
             <span>How it works</span>
+          </Link>
+          <Link
+            href="/blog"
+            className={`${styles.item} ${pathname.startsWith("/blog") ? styles.current : ""}`}
+            title="Blog"
+            onClick={closeOnPhone}
+          >
+            <BlogIcon />
+            <span>Blog</span>
           </Link>
         </nav>
         {open && (

@@ -46,6 +46,13 @@ export const HelpIcon = () => (
   </Icon>
 );
 
+export const BlogIcon = () => (
+  <Icon>
+    <rect x="3.8" y="3" width="12.4" height="14" rx="2.2" />
+    <path d="M7 7h6M7 10h6M7 13h3.5" />
+  </Icon>
+);
+
 export const MenuIcon = () => (
   <Icon>
     <path d="M3.5 7h13M3.5 13h8" />
