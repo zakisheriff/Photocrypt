@@ -132,6 +132,7 @@ This is one test photo, measured on the encoder only. Complete AI edits have not
 
 ```
 Photocrypt/
+├── blogs/                      # Blog posts in markdown
 ├── public/
 │   ├── icons/                  # App icons
 │   └── models/                 # TAESD encoder, 2.5 MB
@@ -139,6 +140,7 @@ Photocrypt/
 │   └── convert_model.py        # Shrinks the encoder for the browser
 ├── src/
 │   ├── app/                    # Pages, favicon and web app manifest
+│   │   ├── blog/               # Shows the posts in blogs/
 │   │   └── how-it-works/       # Plain-language explanation
 │   ├── components/             # Composer, photo cards, compare view, sidebar
 │   ├── engine/                 # Protection engine
@@ -199,6 +201,7 @@ npm run lint
 ✅ **Downloads** — Save one photo, or all of them as a zip  
 ✅ **Local History** — Search past photos by file name  
 ✅ **Original Resolution** — Up to 16 megapixels  
+✅ **Blog** — Posts on how Photocrypt works and its limits  
 
 ### Planned
 
