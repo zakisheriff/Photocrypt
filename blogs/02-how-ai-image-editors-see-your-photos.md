@@ -23,13 +23,15 @@ In Photocrypt's case, the encoder shrinks an image's spatial dimensions by a fac
 
 Neural networks are sensitive to specific patterns of pixel-level changes. Even when every red, green, and blue channel is nudged by only a few steps out of `255`, those tiny changes accumulate through convolutional layers and residual blocks.
 
-If those nudges are random, the encoder barely notices.  
-If those nudges are **deliberately computed against the encoder's gradients**, they can steer the encoder's output far away from what the photo actually contains.
+If those nudges are random, the encoder is only slightly misled.  
+If those nudges are **deliberately computed against the encoder's gradients**, they can steer the encoder's output much further from what the photo actually contains.
+
+In our test on one photo at `512 × 512`, random noise with the **Balanced** limit shifted Stable Diffusion's real encoder by a score of `0.20`. Photocrypt's noise at the same limit scored `0.62`.
 
 ## Step 3: Garbage In, Garbage Out for the Editor
 
-Once the encoder misreads the protected photo, the rest of the AI editing pipeline is working from a corrupted starting point. When someone tries to run image-to-image editing or inpainting on that protected copy, the generated edit struggles to preserve the original subject cleanly.
+Once the encoder misreads the protected photo, the rest of the AI editing pipeline is working from a corrupted starting point. When someone tries to run image-to-image editing or inpainting on that protected copy, the model has less accurate information about the original subject. We have measured this effect on the encoder, but not yet on complete AI edits.
 
 ## Why Humans Don't Notice (Much)
 
-Photocrypt enforces a strict per-channel budget on how much any pixel can change (for example, `6 / 255` in the **Balanced** preset) and clamps every pixel within valid `[0, 255]` color bounds. Because the perturbations are bounded and spread across the image, the photo remains natural to human eyes while becoming hostile to the AI encoder.
+Photocrypt limits how much noise it adds to each color channel (for example, `6 / 255` in the **Balanced** preset) and clamps every pixel within valid `[0, 255]` color bounds. Because the perturbations are bounded and spread across the image, the photo stays close to the original for people while misleading the AI encoder. The texture is easiest to spot on smooth areas such as skin and sky.

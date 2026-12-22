@@ -15,7 +15,7 @@ Here is what you should know before relying on any adversarial photo protection 
 
 ## 1. Harder, Not Impossible
 
-Adversarial perturbations disrupt automated, out-of-the-box AI editing workflows. They cannot guarantee that a determined actor with custom tools, heavy post-processing, or future models will never succeed.
+Adversarial perturbations mislead the encoder that many AI editors rely on. They cannot guarantee that a determined actor with custom tools, heavy post-processing, or future models will never succeed.
 
 ## 2. Model Dependence
 
@@ -29,6 +29,14 @@ While Photocrypt protects across multiple scales (`1×` and `2/3×` views) to be
 
 Despite the name, Photocrypt does **not** encrypt, lock, or hide your photo. Anyone who can view the image on the internet can still see it, download it, and store it. What changes is how reliably an AI encoder can interpret and edit it.
 
+## 5. Photocrypt Does Not Hide Faces
+
+It does not blur faces or stop face recognition. The noise targets the encoder used by image editors, not systems that identify people.
+
+## 6. What We Have Tested So Far
+
+On one test photo at `512 × 512`, the **Balanced** setting shifted Stable Diffusion's real encoder about three times as much as random noise with the same limit. We have not yet tested complete AI edits or other editing models.
+
 ## Why It Still Matters
 
-Raising friction matters. Most malicious AI editing relies on fast, automated, off-the-shelf pipelines. By disrupting the encoder step locally and for free, Photocrypt gives everyone an accessible layer of defense they didn't have before.
+Raising friction matters. Most malicious AI editing relies on fast, automated, off-the-shelf pipelines. By misleading the encoder step locally and for free, Photocrypt gives everyone an accessible layer of defense they didn't have before.

@@ -13,11 +13,13 @@ A photo protection tool is only useful if you're still happy to share the protec
 
 ## Three Strength Presets
 
-In `src/lib/strength.ts`, Photocrypt gives you three clear presets, where `limit` is the maximum amount any RGB channel can change out of `255`:
+In `src/lib/strength.ts`, Photocrypt gives you three clear presets, where `limit` is the most noise added to any RGB channel, out of `255`:
 
 - **Light (`limit: 4`)** — Hardest to notice, least protection
 - **Balanced (`limit: 6`, default)** — Faint texture up close
 - **Strong (`limit: 10`)** — Visible texture, most protection
+
+JPEG photos are saved again as JPEG at 95% quality, which can shift some pixels slightly past these limits. PNG and WebP photos are saved as PNG, which adds no extra changes.
 
 ## Preserving Original Resolution (and Transparency)
 
@@ -28,4 +30,4 @@ Many AI tools shrink every photo down to `512 × 512` and discard the original d
 
 ## Respecting iPhone Safari's Canvas Limit
 
-Mobile browsers have strict memory ceilings. In particular, Safari on iPhone cannot draw canvases larger than `4096 × 4096` pixels. `limitPixels` (`MAX_PIXELS = 4096 * 4096`) automatically scales down only ultra-huge images that exceed what browsers can safely render, while leaving normal photos at their full native resolution.
+Mobile browsers have strict memory ceilings. In particular, Safari on iPhone cannot draw canvases with more pixels than `4096 × 4096`, about 16.8 megapixels. `limitPixels` (`MAX_PIXELS = 4096 * 4096`) automatically scales down only ultra-huge images that exceed what browsers can safely render, while leaving normal photos at their full native resolution.
