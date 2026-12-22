@@ -1,5 +1,6 @@
 "use client";
 
+import { GlassButton, GlassCard, GlassSegmented } from "@zakisheriff/liquid-glass";
 import { useCallback, useRef } from "react";
 import { STRENGTH_ORDER, STRENGTHS, type Strength } from "@/lib/strength";
 import styles from "./composer.module.css";
@@ -18,60 +19,55 @@ export function Composer({ files, strength, onAdd, onRemove, onStrength, onSubmi
   const picker = useRef<HTMLInputElement>(null);
 
   return (
-    <div style={{ width: "100%", maxWidth: 740 }}>
-      <form
-        className={styles.composer}
-        onSubmit={(event) => {
-          event.preventDefault();
-          onSubmit();
-        }}
-      >
-        {files.length > 0 && (
-          <ul className={styles.staged} aria-label="Photos to protect">
-            {files.map((file, index) => (
-              <StagedPhoto key={`${file.name}-${file.lastModified}-${index}`} file={file} onRemove={onRemove} />
-            ))}
-          </ul>
-        )}
-        <div className={styles.row}>
-          <button type="button" className={styles.add} onClick={() => picker.current?.click()}>
-            <PlusIcon />
-            {files.length ? "Add more" : "Add photos"}
-          </button>
-          <input
-            ref={picker}
-            type="file"
-            accept="image/*"
-            multiple
-            hidden
-            onChange={(event) => {
-              onAdd([...(event.target.files ?? [])]);
-              event.target.value = "";
-            }}
-          />
-          <select
-            className={styles.strength}
-            aria-label="Protection strength"
-            value={strength}
-            onChange={(event) => onStrength(event.target.value as Strength)}
-          >
-            {STRENGTH_ORDER.map((option) => (
-              <option key={option} value={option}>
-                {STRENGTHS[option].label}
-              </option>
-            ))}
-          </select>
-          <button
-            type="submit"
-            className={styles.send}
-            disabled={files.length === 0}
-            aria-label="Protect photos"
-            title="Protect photos"
-          >
-            <UpIcon />
-          </button>
-        </div>
-      </form>
+    <div className={styles.composer}>
+      <GlassCard padding="10px" radius="32px">
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            onSubmit();
+          }}
+        >
+          {files.length > 0 && (
+            <ul className={styles.staged} aria-label="Photos to protect">
+              {files.map((file, index) => (
+                <StagedPhoto key={`${file.name}-${file.lastModified}-${index}`} file={file} onRemove={onRemove} />
+              ))}
+            </ul>
+          )}
+          <div className={styles.row}>
+            <GlassButton variant="clear" icon={<PlusIcon />} onClick={() => picker.current?.click()} type="button">
+              {files.length ? "Add more" : "Add photos"}
+            </GlassButton>
+            <input
+              ref={picker}
+              type="file"
+              accept="image/*"
+              multiple
+              hidden
+              onChange={(event) => {
+                onAdd([...(event.target.files ?? [])]);
+                event.target.value = "";
+              }}
+            />
+            <GlassSegmented
+              className={styles.strength}
+              aria-label="Protection strength"
+              options={STRENGTH_ORDER.map((option) => STRENGTHS[option].label)}
+              value={STRENGTH_ORDER.indexOf(strength)}
+              onChange={(index) => onStrength(STRENGTH_ORDER[index])}
+            />
+            <GlassButton
+              type="submit"
+              variant="filled"
+              className={styles.send}
+              icon={<UpIcon />}
+              disabled={files.length === 0}
+              aria-label="Protect photos"
+              title="Protect photos"
+            />
+          </div>
+        </form>
+      </GlassCard>
       <p className={styles.hint}>
         {STRENGTHS[strength].label}: {STRENGTHS[strength].description.toLowerCase()}.
       </p>
