@@ -7,7 +7,7 @@ import { createEncoder } from "../src/engine/encoder.ts";
 import { findNoise } from "../src/engine/find-noise.ts";
 import { parseSafetensors } from "../src/engine/safetensors.ts";
 
-test("misleads the encoder more than random noise, within the limit", async () => {
+test("misleads the encoder more than random noise of the same size, within the limit", async () => {
   await tf.setBackend("cpu");
   const file = readFileSync("public/models/taesd-encoder.safetensors");
   const encoder = createEncoder(parseSafetensors(new Uint8Array(file).buffer));
@@ -37,6 +37,7 @@ test("misleads the encoder more than random noise, within the limit", async () =
   const original = encoder(photo).output;
   const shift = (added: tf.Tensor) =>
     tf.norm(tf.sub(encoder(tf.add(photo, added)).output, original)).dataSync()[0];
-  const random = tf.mul(tf.sign(tf.randomNormal(photo.shape)), limit);
-  assert.ok(shift(tf.tensor4d(noise, photo.shape)) > shift(random) * 1.3);
+  const found = tf.tensor4d(noise, photo.shape);
+  const random = tf.mul(tf.sign(tf.randomNormal(photo.shape)), tf.abs(found));
+  assert.ok(shift(found) > shift(random) * 2);
 });
