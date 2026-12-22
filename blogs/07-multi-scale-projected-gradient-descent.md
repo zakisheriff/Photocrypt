@@ -15,8 +15,8 @@ If your protection only targets one exact pixel grid, shrinking the photo can wa
 
 ## How `findNoise` Solves This
 
-In `src/engine/protect.ts`, Photocrypt's `findNoise` function defends against resizing by optimizing across **two views** of the image:
-1. The full working resolution (`{ width, height }`)
+In `src/engine/find-noise.ts`, Photocrypt's `findNoise` function defends against resizing by optimizing across **two views** of the image:
+1. The full working size, up to 768 pixels on the longest side (512 on phones)
 2. A smaller view scaled to `2/3` of the longest side (`SMALLER_VIEW = 2 / 3`), snapped to multiples of 8 via `workingSize`
 
 Before the loop starts, Photocrypt computes the encoder's clean latent output (`original`) for both views. Then, on each optimization round, it alternates between them (`views[round % views.length]`).
@@ -24,8 +24,8 @@ Before the loop starts, Photocrypt computes the encoder's clean latent output (`
 ## Inside Each PGD Round
 
 On every round:
-1. **Measure latent drift:** Resize `pixels + noise` to the active view's size, pass it through `encoder`, and compute the squared distance from `original`: `tf.sum(tf.square(tf.sub(seen, original)))`.
-2. **Take a signed gradient step:** Differentiate with `tf.grad` and step uphill using `tf.sign(uphill)` multiplied by a decaying step size:
+1. **Measure latent drift:** Pass `pixels + noise` through the active view, which shrinks it first if needed, and compare the encoder's output with `original`: `tf.sub(seen.output, original)`.
+2. **Take a signed gradient step:** Send that difference back through the encoder with our [hand-written backward pass](./06-writing-an-exact-backward-pass.md), then step in the direction of `tf.sign(awayFromOriginal)`, multiplied by a decaying step size:
    ```ts
    const step = (limit / 6) * (1 - (0.85 * round) / rounds);
    ```
@@ -34,4 +34,4 @@ On every round:
 
 ## Keeping the Browser Responsive
 
-Running dozens of GPU passes back-to-back without yielding can freeze a browser tab. Every 4 rounds (`ROUNDS_PER_PAUSE = 4`), Photocrypt reads a single `1×1` slice from the GPU (`await marker.data()`) so the GPU queue flushes, the UI thread breathes, and the progress bar reflects real completed work.
+The engine runs in a background worker, so the page stays usable while it works. Every 4 rounds (`ROUNDS_PER_PAUSE = 4`), Photocrypt also reads a single value back from the GPU (`await marker.data()`). That waits for the queued work to finish, so the progress shown is real.
