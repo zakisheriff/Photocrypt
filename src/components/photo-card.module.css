@@ -1,0 +1,65 @@
+.card {
+  min-width: 0;
+}
+
+.frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bubble);
+  border-radius: 18px;
+  aspect-ratio: 1;
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Like the logo: the photo turns into 0s and 1s from right to left. */
+.bits {
+  position: absolute;
+  inset: 0;
+  background: url("/bits.svg") rgb(0 0 0 / 55%);
+  clip-path: inset(0 0 0 calc(100% - var(--progress) * 100%));
+  transition: clip-path 0.4s linear;
+}
+
+.done .bits {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.status {
+  padding: 8px 4px 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.failed {
+  color: var(--danger);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-top: 6px;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 20px;
+  font-size: 0.9375rem;
+}
+
+.action:hover {
+  background: var(--hover);
+}
