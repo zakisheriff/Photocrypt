@@ -1,13 +1,13 @@
 "use client";
 
+import { GlassButton, GlassSegmented } from "@zakisheriff/liquid-glass";
 import { useEffect, useRef, useState } from "react";
 import { downloadPhotos } from "@/lib/download";
 import { getFile, usePhotoUrl } from "@/lib/files";
 import { drawNoise, NOISE_BOOST } from "@/lib/noise-picture";
 import type { Photo } from "@/lib/types";
 import styles from "./compare-dialog.module.css";
-import { IconButton } from "./icon-button";
-import { CloseIcon } from "./icons";
+import { CloseIcon, DownloadIcon } from "./icons";
 
 export function CompareDialog({ photo, onClose }: { photo: Photo; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -16,12 +16,20 @@ export function CompareDialog({ photo, onClose }: { photo: Photo; onClose: () =>
   useEffect(() => dialog.current?.showModal(), []);
 
   return (
-    <dialog ref={dialog} className={styles.dialog} aria-label={`Compare ${photo.name}`} onClose={onClose}>
+    <dialog
+      ref={dialog}
+      data-theme="dark"
+      className={styles.dialog}
+      aria-label={`Compare ${photo.name}`}
+      onClose={onClose}
+    >
       <div className={styles.bar}>
         <h2>{photo.name}</h2>
-        <IconButton label="Close" onClick={() => dialog.current?.close()}>
-          <CloseIcon />
-        </IconButton>
+        <GlassButton
+          icon={<CloseIcon />}
+          aria-label="Close"
+          onClick={() => dialog.current?.close()}
+        />
       </div>
       {mode === "compare" ? <Slider photo={photo} /> : <Noise photo={photo} />}
       <div className={styles.bottom}>
@@ -30,17 +38,16 @@ export function CompareDialog({ photo, onClose }: { photo: Photo; onClose: () =>
             ? "Drag across the photo to compare."
             : `The noise added to the middle of your photo, made ${NOISE_BOOST} times stronger so you can see it.`}
         </p>
-        <div className={styles.modes}>
-          <button type="button" aria-pressed={mode === "compare"} onClick={() => setMode("compare")}>
-            Compare
-          </button>
-          <button type="button" aria-pressed={mode === "noise"} onClick={() => setMode("noise")}>
-            Show noise
-          </button>
-        </div>
-        <button type="button" className={styles.download} onClick={() => downloadPhotos([photo])}>
+        <GlassSegmented
+          className={styles.modes}
+          aria-label="View"
+          options={["Compare", "Show noise"]}
+          value={mode === "compare" ? 0 : 1}
+          onChange={(index) => setMode(index === 0 ? "compare" : "noise")}
+        />
+        <GlassButton icon={<DownloadIcon />} onClick={() => downloadPhotos([photo])}>
           Download
-        </button>
+        </GlassButton>
       </div>
     </dialog>
   );
