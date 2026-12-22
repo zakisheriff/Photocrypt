@@ -19,7 +19,7 @@ Anyone can download a photo from social media and use modern AI image-editing to
 
 Visible watermarks can be cropped or painted out, and heavy filters ruin the photo you actually wanted to share.
 
-Photocrypt works differently. It adds a layer of imperceptible, mathematically crafted pixel perturbations directly into the image. To human eyes, the protected photo looks natural. To an AI image encoder, the subtle changes push its internal representation off course — causing AI edits of the protected photo to come out distorted, unrealistic, or disconnected from the original.
+Photocrypt works differently. It adds a layer of faint, mathematically crafted pixel changes directly into the image. To human eyes, the protected photo looks almost the same, although stronger settings can leave visible texture. To an AI image encoder, the subtle changes push its internal representation off course — so an AI edit starts from the wrong information.
 
 ## Built Around Three Principles
 
@@ -27,7 +27,7 @@ Photocrypt works differently. It adds a layer of imperceptible, mathematically c
    Photocrypt is released under the MIT License at [github.com/zakisheriff/Photocrypt](https://github.com/zakisheriff/Photocrypt). There are no paywalls, no subscriptions, and no watermarks.
 
 2. **Private, On-Device Processing**  
-   Your photos never leave your device. Using TensorFlow.js (with WebGPU, WebGL, and CPU support), Photocrypt runs the entire protection engine locally inside your browser tab. No account is required, and your original photo is never overwritten.
+   Your photos never leave your device. Using TensorFlow.js (with WebGPU or WebGL), Photocrypt runs the entire protection engine locally inside your browser tab. No account is required, and your original photo is never overwritten.
 
 3. **Simple for Everyone**  
    You don't need to know Python, PyTorch, or machine learning to protect a photo. Pick an image, choose a protection strength (**Light**, **Balanced**, or **Strong**), and save the protected copy.

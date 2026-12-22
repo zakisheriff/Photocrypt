@@ -28,7 +28,7 @@ For journalists, photographers, students, and everyday people who simply want to
 Photocrypt bridges that gap by re-engineering the encoder protection pipeline to run **directly in a web browser** using TypeScript and TensorFlow.js:
 
 - **Zero installation:** Open [photocrypt.theatom.lk](https://photocrypt.theatom.lk) in a modern browser.
-- **Zero uploads:** Your photo is processed in-memory on your own CPU or GPU (WebGPU / WebGL).
+- **Zero uploads:** Your photo is processed on your own graphics chip (WebGPU or WebGL).
 - **Lightweight footprint:** Instead of downloading gigabytes of weights, the browser fetches a compact `2.3 MB` half-precision encoder.
 
 ## Crediting the shoulders we stand on

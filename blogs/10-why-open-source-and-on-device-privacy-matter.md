@@ -16,13 +16,13 @@ Photocrypt was built to reject that trade-off.
 ## You Shouldn't Have to Trust a Server
 
 When a protection tool runs entirely on-device in your browser:
-- **There is no upload to intercept or log.** Your original photo stays in your device's memory.
+- **There is no upload to intercept or log.** Your photos and history are stored only in your own browser, and you can delete them at any time.
 - **There is no account or tracking.** You don't need to hand over an email address to protect a family portrait.
-- **There is no server bill.** Because your browser provides the compute (via WebGPU, WebGL, or CPU), Photocrypt can stay **100% free** without subscriptions or usage caps.
+- **There is no server bill.** Because your browser provides the compute (via WebGPU or WebGL), Photocrypt can stay **100% free** without subscriptions or usage caps.
 
 ## Why Open Source Is Essential
 
-If a tool claims to protect your privacy, you should be able to verify how it works. Every line of Photocrypt — from the `.safetensors` parser and `tf.customGrad` encoder to the PGD loop and noise application — is open source under the **MIT License** at [github.com/zakisheriff/Photocrypt](https://github.com/zakisheriff/Photocrypt).
+If a tool claims to protect your privacy, you should be able to verify how it works. Every line of Photocrypt — from the `.safetensors` parser and hand-written encoder gradients to the PGD loop and noise application — is open source under the **MIT License** at [github.com/zakisheriff/Photocrypt](https://github.com/zakisheriff/Photocrypt).
 
 ## Join Us
 
