@@ -36,7 +36,8 @@ export default function HowItWorksPage() {
         </li>
         <li>
           You get back a photo at its original size that looks almost the same to people. An AI model
-          that reads it this way starts from the wrong information.
+          that reads it this way starts from the wrong information. Photos above 16 megapixels are
+          reduced to that size.
         </li>
       </ol>
 
