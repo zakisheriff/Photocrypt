@@ -1,0 +1,145 @@
+.sidebar {
+  position: fixed;
+  z-index: 20;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: var(--rail-width);
+  padding: 10px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  background: var(--rail);
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+  transition: width 0.2s ease;
+}
+
+.open {
+  width: 260px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 10px;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.item svg {
+  flex: none;
+}
+
+.item:hover,
+.current {
+  background: var(--hover);
+}
+
+.item span,
+.history,
+.close {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.open .item span,
+.open .history,
+.open .close {
+  opacity: 1;
+}
+
+.history {
+  flex: 1;
+  min-height: 0;
+  margin-top: 20px;
+  overflow-y: auto;
+}
+
+.history h2 {
+  padding: 0 10px 6px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.history ul {
+  padding: 0;
+  list-style: none;
+}
+
+.empty {
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.row {
+  position: relative;
+}
+
+.row .item span {
+  overflow: hidden;
+  padding-right: 32px;
+  text-overflow: ellipsis;
+}
+
+.row .delete {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--muted);
+}
+
+.row .delete:hover {
+  color: var(--danger);
+}
+
+.backdrop {
+  display: none;
+}
+
+@media (hover: hover) {
+  .row .delete {
+    opacity: 0;
+  }
+
+  .row:hover .delete,
+  .row .delete:focus-visible {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: min(300px, 84vw);
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition:
+      transform 0.22s ease,
+      visibility 0.22s;
+  }
+
+  .open {
+    visibility: visible;
+    transform: none;
+  }
+
+  .open + .backdrop {
+    position: fixed;
+    z-index: 19;
+    inset: 0;
+    display: block;
+    width: 100%;
+    background: rgb(0 0 0 / 40%);
+  }
+}
