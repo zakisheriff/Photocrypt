@@ -26,7 +26,7 @@ Neural networks are sensitive to specific patterns of pixel-level changes. Even 
 If those nudges are random, the encoder is only slightly misled.  
 If those nudges are **deliberately computed against the encoder's gradients**, they can steer the encoder's output much further from what the photo actually contains.
 
-In our test on one photo at `512 × 512`, random noise with the **Balanced** limit shifted Stable Diffusion's real encoder by a score of `0.20`. Photocrypt's noise at the same limit scored `0.62`.
+In our test on one photo at `512 × 512`, random noise as strong as our **Balanced** preset shifted Stable Diffusion's real encoder by a score of `0.03`. Photocrypt's noise scored `0.28`.
 
 ## Step 3: Garbage In, Garbage Out for the Editor
 
@@ -34,4 +34,4 @@ Once the encoder misreads the protected photo, the rest of the AI editing pipeli
 
 ## Why Humans Don't Notice (Much)
 
-Photocrypt limits how much noise it adds to each color channel (for example, `6 / 255` in the **Balanced** preset) and clamps every pixel within valid `[0, 255]` color bounds. Because the perturbations are bounded and spread across the image, the photo stays close to the original for people while misleading the AI encoder. The texture is easiest to spot on smooth areas such as skin and sky.
+Photocrypt limits how much noise it adds to each color channel (at most `8 / 255` in the **Balanced** preset) and clamps every pixel within valid `[0, 255]` color bounds. Noise is easiest to spot on smooth areas such as skin and sky, so those get only about a fifth of that limit. Most of the noise hides in busy areas such as hair, leaves and fabric.

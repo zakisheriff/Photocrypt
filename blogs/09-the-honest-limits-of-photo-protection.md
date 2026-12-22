@@ -21,6 +21,8 @@ Adversarial perturbations mislead the encoder that many AI editors rely on. They
 
 Photocrypt optimizes perturbations against **TAESD**, a compact encoder aligned with Stable Diffusion's latent space. Protection built against one family of encoders may be weaker against other architectures, proprietary closed-source editors, or future AI models.
 
+**It does not stop ChatGPT.** When we asked ChatGPT to make the person in a protected photo smile, it did so normally.
+
 ## 3. Compression, Cropping, and Screenshots
 
 While Photocrypt protects across multiple scales (`1×` and `2/3×` views) to better survive resizing, aggressive JPEG re-compression, heavy blurring, cropping, or taking a screenshot of a screenshot can weaken the perturbation.
@@ -35,7 +37,7 @@ It does not blur faces or stop face recognition. The noise targets the encoder u
 
 ## 6. What We Have Tested So Far
 
-On one test photo at `512 × 512`, the **Balanced** setting shifted Stable Diffusion's real encoder about three times as much as random noise with the same limit. We have not yet tested complete AI edits or other editing models.
+On one test photo at `512 × 512`, the **Balanced** setting shifted Stable Diffusion's real encoder by a score of `0.28`, compared with `0.03` for the same amount of random noise. We have not yet tested complete Stable Diffusion edits.
 
 ## Why It Still Matters
 

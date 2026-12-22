@@ -25,12 +25,12 @@ Before the loop starts, Photocrypt computes the encoder's clean latent output (`
 
 On every round:
 1. **Measure latent drift:** Pass `pixels + noise` through the active view, which shrinks it first if needed, and compare the encoder's output with `original`: `tf.sub(seen.output, original)`.
-2. **Take a signed gradient step:** Send that difference back through the encoder with our [hand-written backward pass](./06-writing-an-exact-backward-pass.md), then step in the direction of `tf.sign(awayFromOriginal)`, multiplied by a decaying step size:
+2. **Take a signed gradient step:** Send that difference back through the encoder with our [hand-written backward pass](./06-writing-an-exact-backward-pass.md), then step in the direction of `tf.sign(awayFromOriginal)`, multiplied by each pixel's own limit and a decaying step size:
    ```ts
-   const step = (limit / 6) * (1 - (0.85 * round) / rounds);
+   const step = (1 / 6) * (1 - (0.85 * round) / rounds);
    ```
    Early rounds take larger steps to explore; later rounds take finer steps to settle.
-3. **Clamp to valid bounds:** Every pixel's perturbation stays within `[-limit, +limit]` **and** never pushes a color channel below `0` (black) or above `1` (white).
+3. **Clamp to valid bounds:** Every pixel has its own limit, lower in smooth areas, and brightness and color changes are each held to half of it. The result also never pushes a color channel below `0` (black) or above `1` (white).
 
 ## Keeping the Browser Responsive
 
