@@ -5,7 +5,7 @@ import "@zakisheriff/liquid-glass/styles.css";
 import "./globals.css";
 
 const description =
-  "Add noise that is hard to notice but makes your photos harder for AI to edit. Free, and your photos never leave your device.";
+  "Add noise that is hard to notice but misleads Stable Diffusion and similar AI editors. Free, and your photos never leave your device.";
 
 export const metadata: Metadata = {
   title: { default: "Photocrypt", template: "%s | Photocrypt" },

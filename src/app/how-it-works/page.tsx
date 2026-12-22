@@ -31,8 +31,8 @@ export default function HowItWorksPage() {
           checks how each pixel affects the result.
         </li>
         <li>
-          It nudges the pixels 40 times, each time pushing the summary further from the truth, but
-          never past the strength you choose.
+          It nudges the pixels 40 times, each time pushing the summary further from the truth, and
+          hides most of the change in busy areas such as hair and fabric.
         </li>
         <li>
           You get back a photo at its original size that looks almost the same to people. An AI model
@@ -50,7 +50,10 @@ export default function HowItWorksPage() {
           </li>
         ))}
       </ul>
-      <p>The noise is easiest to spot on smooth areas such as skin and sky. Use Compare to check.</p>
+      <p>
+        Smooth areas such as skin and sky get about a fifth of that, because noise is easiest to spot
+        there. Use Compare to check.
+      </p>
 
       <h2>Your photos stay with you</h2>
       <p>
@@ -65,8 +68,8 @@ export default function HowItWorksPage() {
           It makes AI editing harder, not impossible. Someone determined may still get a result.
         </li>
         <li>
-          It is made for Stable Diffusion and models that read photos the same way. Other AI tools may
-          not be affected.
+          <strong>It doesn&apos;t stop ChatGPT.</strong> It is made for Stable Diffusion and models that
+          read photos the same way, so other AI tools may not be affected either.
         </li>
         <li>
           Heavy compression, screenshots, cropping and tools that clean up noise can weaken it.

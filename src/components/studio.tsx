@@ -105,8 +105,8 @@ export function Studio() {
           {skippedNotice}
           {composer}
           <p className={styles.about}>
-            Photocrypt adds faint noise that makes your photos harder for AI to edit. Everything
-            happens on this device, so your photos are never uploaded.{" "}
+            Photocrypt adds hidden noise that misleads Stable Diffusion and similar AI editors. It
+            doesn&apos;t stop ChatGPT. Your photos are never uploaded.{" "}
             <Link href="/how-it-works">See how it works</Link>
           </p>
         </div>
