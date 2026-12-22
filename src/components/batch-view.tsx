@@ -60,6 +60,6 @@ function summarize(photos: Photo[], done: Photo[], failed: Photo[]): string {
     return "Protecting your photos. Keep this page open.";
   }
   if (!done.length) return photos.length === 1 ? "This photo isn't protected yet." : "These photos aren't protected yet.";
-  if (failed.length) return `${count(done)} protected. ${count(failed)} still need another try.`;
+  if (failed.length) return `${count(done)} protected. ${count(failed)} couldn't be protected.`;
   return done.length === 1 ? "Your photo is protected." : `Your ${count(done)} are protected.`;
 }
