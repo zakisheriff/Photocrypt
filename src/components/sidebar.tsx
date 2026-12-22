@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { openSession, removeSessions, useStore } from "@/lib/store";
 import type { Session } from "@/lib/types";
 import { IconButton } from "./icon-button";
-import { CloseIcon, HelpIcon, HistoryIcon, NewIcon, SearchIcon, SidebarIcon, TrashIcon } from "./icons";
+import { HelpIcon, HistoryIcon, NewIcon, SearchIcon, SidebarIcon, TrashIcon } from "./icons";
 import { Logo } from "./logo";
 import styles from "./sidebar.module.css";
 
@@ -108,7 +108,7 @@ export function Sidebar({ open, setOpen, onSearch }: Props) {
               if (confirm("Delete all history and photos from this browser?")) removeSessions(sessions);
             }}
           >
-            <CloseIcon />
+            <TrashIcon />
             <span>Clear history</span>
           </button>
         )}
