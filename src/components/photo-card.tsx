@@ -1,5 +1,6 @@
 "use client";
 
+import { GlassButton } from "@zakisheriff/liquid-glass";
 import { explainProblem } from "@/lib/errors";
 import { downloadPhotos } from "@/lib/download";
 import { usePhotoUrl } from "@/lib/files";
@@ -17,18 +18,34 @@ export function PhotoCard({ photo, onCompare, onRetry }: Props) {
 
   return (
     <li className={`${styles.card} ${done ? styles.done : ""}`}>
-      <button
-        type="button"
-        className={styles.frame}
-        style={{ ["--progress" as string]: photo.status === "failed" ? 0 : photo.progress }}
-        disabled={!done}
-        aria-label={done ? `Compare ${photo.name} with the original` : photo.name}
-        onClick={onCompare}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element -- local file, nothing to optimize */}
-        {url && photo.problem !== "UNREADABLE" && <img src={url} alt="" />}
-        <span className={styles.bits} />
-      </button>
+      <div className={styles.stage}>
+        <button
+          type="button"
+          className={styles.frame}
+          style={{ ["--progress" as string]: photo.status === "failed" ? 0 : photo.progress }}
+          disabled={!done}
+          aria-label={photo.name}
+          tabIndex={-1}
+          onClick={onCompare}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- local file, nothing to optimize */}
+          {url && photo.problem !== "UNREADABLE" && <img src={url} alt="" />}
+          <span className={styles.bits} />
+        </button>
+        {done && (
+          <div className={styles.actions}>
+            <GlassButton icon={<DownloadIcon />} onClick={() => downloadPhotos([photo])}>
+              Download
+            </GlassButton>
+            <GlassButton
+              icon={<CompareIcon />}
+              aria-label={`Compare ${photo.name} with the original`}
+              title="Compare"
+              onClick={onCompare}
+            />
+          </div>
+        )}
+      </div>
       {photo.status === "waiting" && <p className={styles.status}>Waiting its turn</p>}
       {photo.status === "working" && (
         <p className={styles.status}>Protecting, {Math.round(photo.progress * 100)}%</p>
@@ -36,25 +53,12 @@ export function PhotoCard({ photo, onCompare, onRetry }: Props) {
       {photo.status === "failed" && (
         <>
           <p className={`${styles.status} ${styles.failed}`}>{explainProblem(photo.problem)}</p>
-          <div className={styles.actions}>
-            <button type="button" className={styles.action} onClick={onRetry}>
-              <RetryIcon />
+          {photo.problem !== "UNREADABLE" && (
+            <GlassButton size="sm" className={styles.retry} icon={<RetryIcon />} onClick={onRetry}>
               Try again
-            </button>
-          </div>
+            </GlassButton>
+          )}
         </>
-      )}
-      {done && (
-        <div className={styles.actions}>
-          <button type="button" className={styles.action} onClick={() => downloadPhotos([photo])}>
-            <DownloadIcon />
-            Download
-          </button>
-          <button type="button" className={styles.action} onClick={onCompare}>
-            <CompareIcon />
-            Compare
-          </button>
-        </div>
       )}
     </li>
   );
