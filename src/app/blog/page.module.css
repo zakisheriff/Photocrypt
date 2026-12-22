@@ -1,0 +1,50 @@
+.page {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: clamp(28px, 7vw, 72px) 20px calc(72px + env(safe-area-inset-bottom));
+}
+
+.page h1 {
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.posts {
+  margin-top: 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.posts li + li {
+  border-top: 1px solid var(--line);
+}
+
+.post {
+  display: block;
+  padding: 22px 0;
+  text-decoration: none;
+}
+
+.post h2 {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.post:hover h2 {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.post p {
+  display: -webkit-box;
+  margin-top: 6px;
+  overflow: hidden;
+  color: var(--muted);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
