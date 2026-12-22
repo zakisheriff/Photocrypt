@@ -1,0 +1,120 @@
+.composer {
+  width: 100%;
+  max-width: 740px;
+  padding: 10px;
+  background: var(--raised);
+  border-radius: 30px;
+  box-shadow: var(--shadow);
+}
+
+.staged {
+  display: flex;
+  gap: 10px;
+  padding: 4px 4px 12px;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.staged li {
+  position: relative;
+  flex: none;
+}
+
+.staged img {
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+  background: var(--bubble);
+  object-fit: cover;
+}
+
+.remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 65%);
+  color: #fff;
+}
+
+.remove svg {
+  width: 14px;
+  height: 14px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.add {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 20px;
+  color: var(--muted);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.add svg {
+  flex: none;
+  color: var(--ink);
+}
+
+.add:hover {
+  color: var(--ink);
+}
+
+.strength {
+  height: 40px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.strength:hover {
+  background: var(--hover);
+}
+
+.strength option {
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.send:disabled {
+  background: var(--hover);
+  color: var(--muted);
+}
+
+.hint {
+  padding: 10px 16px 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
