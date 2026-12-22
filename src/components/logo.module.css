@@ -1,0 +1,7 @@
+/* The logo is a mask, so it takes the text color in both themes. */
+.logo {
+  display: block;
+  flex: none;
+  background: currentColor;
+  mask: var(--logo) center / contain no-repeat;
+}
