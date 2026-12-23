@@ -9,6 +9,7 @@ import { findLocked } from "@/lib/locked-picture";
 import { createId } from "@/lib/names";
 import { unlockPhotos, type LockedPhoto, type OpenedPhoto } from "@/lib/unlock-photos";
 import { DropScreen } from "./drop-screen";
+import { EyeButton } from "./eye-button";
 import { DownloadIcon, PlusIcon, UnlockIcon } from "./icons";
 import { Logo } from "./logo";
 import { TextField } from "./text-field";
@@ -163,9 +164,7 @@ export function Unlocker() {
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
                   />
-                  <GlassButton type="button" variant="clear" onClick={() => setVisible(!visible)}>
-                    {visible ? "Hide" : "Show"}
-                  </GlassButton>
+                  <EyeButton visible={visible} onChange={setVisible} />
                 </div>
               </>
             )}

@@ -5,6 +5,7 @@ import { useCallback, useRef, useState } from "react";
 import { suggestPassword } from "@/lib/password";
 import type { Protection, StagedPhoto } from "@/lib/types";
 import styles from "./composer.module.css";
+import { EyeButton } from "./eye-button";
 import { FaceDialog } from "./face-dialog";
 import { CloseIcon, DiceIcon, PlusIcon, UpIcon } from "./icons";
 import { TextField } from "./text-field";
@@ -69,17 +70,13 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
             />
-            {password && (
-              <GlassButton type="button" variant="clear" onClick={() => setVisible(!visible)}>
-                {visible ? "Hide" : "Show"}
-              </GlassButton>
-            )}
+            {password && <EyeButton visible={visible} onChange={setVisible} />}
             <GlassButton
               type="button"
               variant="clear"
               icon={<DiceIcon />}
-              aria-label="Make a random password"
-              title="Make a random password"
+              aria-label="Make a 4-digit password"
+              title="Make a 4-digit password"
               onClick={() => {
                 setPassword(suggestPassword());
                 setVisible(true);

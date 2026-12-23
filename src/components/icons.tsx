@@ -109,3 +109,58 @@ export const DiceIcon = () => (
     <path d="M7 7v.01M13 7v.01M10 10v.01M7 13v.01M13 13v.01" strokeWidth="2.2" />
   </Icon>
 );
+
+export const EyeIcon = () => (
+  <Icon>
+    <path d="M2.2 10S5 4.8 10 4.8 17.8 10 17.8 10 15 15.2 10 15.2 2.2 10 2.2 10z" />
+    <circle cx="10" cy="10" r="2.4" />
+  </Icon>
+);
+
+export const EyeOffIcon = () => (
+  <Icon>
+    <path d="M8.1 5a7.6 7.6 0 0 1 1.9-.2c5 0 7.8 5.2 7.8 5.200a13 13 0 0 1-2 2.600M5.4 6.300A12.6 12.6 0 0 0 2.2 10S5 15.2 10 15.200a7.8 7.8 0 0 0 4.4-1.400M8.3 8.300a2.4 2.4 0 0 0 3.4 3.400M3.5 3.500l13 13" />
+  </Icon>
+);
+
+export const HomeIcon = () => (
+  <Icon>
+    <path d="M3.5 8.8 10 3.200l6.5 5.600v6.200a1.8 1.8 0 0 1-1.8 1.800h-2.500v-4.300H7.800v4.300H5.300A1.8 1.8 0 0 1 3.5 15z" />
+  </Icon>
+);
+
+/* The selected tab's icons are filled, with their details cut out. */
+export const HomeFilledIcon = () => (
+  <Icon>
+    <path
+      fill="currentColor"
+      d="M3.5 8.8 10 3.200l6.5 5.600v6.200a1.8 1.8 0 0 1-1.8 1.800h-2.500v-4.300H7.800v4.300H5.300A1.8 1.8 0 0 1 3.5 15z"
+    />
+  </Icon>
+);
+
+export const UnlockFilledIcon = () => (
+  <Icon>
+    <path d="M7 9V6.300a3 3 0 0 1 5.8-1.1" />
+    <path
+      fill="currentColor"
+      fillRule="evenodd"
+      stroke="none"
+      d="M6.2 8.200h7.600a3 3 0 0 1 3 3v3.600a3 3 0 0 1-3 3H6.200a3 3 0 0 1-3-3v-3.600a3 3 0 0 1 3-3zM10 11.400a.8.8 0 0 0-.8.8v1.700a.8.8 0 0 0 1.6 0v-1.700a.8.8 0 0 0-.8-.8z"
+    />
+  </Icon>
+);
+
+export const HelpFilledIcon = () => (
+  <Icon>
+    <circle cx="10" cy="10" r="7.5" fill="currentColor" stroke="none" />
+    <path stroke="var(--page)" d="M8 8a2 2 0 1 1 2.8 1.900c-.5.2-.8.6-.8 1.100v.3M10 13.600v.01" />
+  </Icon>
+);
+
+export const BlogFilledIcon = () => (
+  <Icon>
+    <rect x="3" y="2.2" width="14" height="15.6" rx="3" fill="currentColor" stroke="none" />
+    <path stroke="var(--page)" d="M7 7h6M7 10h6M7 13h3.5" />
+  </Icon>
+);
