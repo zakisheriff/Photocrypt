@@ -3,7 +3,7 @@
 import { GlassButton } from "@zakisheriff/liquid-glass";
 import { useState } from "react";
 import { explainProblem } from "@/lib/errors";
-import { downloadPhotos } from "@/lib/download";
+import { downloadForAi, downloadPhotos } from "@/lib/download";
 import { usePhotoUrl } from "@/lib/files";
 import { isVideo } from "@/lib/names";
 import type { Batch, Photo } from "@/lib/types";
@@ -51,7 +51,7 @@ export function PhotoCard({ photo, kind, batchId, onRetry }: Props) {
         )}
       </div>
       {done && kind !== "noise" && kind && !isVideo(photo.type) && (
-        <AiPrompt batchId={batchId} onDownload={() => downloadPhotos([photo], kind)} />
+        <AiPrompt batchId={batchId} onPdf={() => downloadForAi(photo)} />
       )}
       {photo.status === "waiting" && <p className={styles.status}>Waiting its turn</p>}
       {photo.status === "working" && <p className={styles.status}>Locking</p>}
