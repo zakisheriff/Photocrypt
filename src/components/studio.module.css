@@ -23,6 +23,12 @@
   text-wrap: balance;
 }
 
+.unlock {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 10px;
+}
+
 .about {
   max-width: 58ch;
   margin-top: 28px;

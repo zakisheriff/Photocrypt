@@ -8,6 +8,8 @@ import { addPhotos, useStore } from "@/lib/store";
 import type { StagedPhoto } from "@/lib/types";
 import { BatchView } from "./batch-view";
 import { Composer } from "./composer";
+import { UnlockIcon } from "./icons";
+import { LinkButton } from "./link-button";
 import { Logo } from "./logo";
 import styles from "./studio.module.css";
 
@@ -123,6 +125,11 @@ function Workspace() {
           <h1>Which photos should I lock?</h1>
           {skippedNotice}
           {composer}
+          <div className={styles.unlock}>
+            <LinkButton href="/unlock" variant="clear" icon={<UnlockIcon />}>
+              Unlock Photo
+            </LinkButton>
+          </div>
           <p className={styles.about}>
             <span>Your photos never leave your device.</span>{" "}
             <Link href="/how-it-works">See How It Works</Link>
