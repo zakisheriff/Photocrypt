@@ -4,11 +4,11 @@ import { GlassButton, GlassCard } from "@zakisheriff/liquid-glass";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { askToInstall, useInstallWay } from "@/lib/install";
 import { SITE } from "@/lib/site";
 import { openSession, removeSessions, renameSession, useStore } from "@/lib/store";
 import type { Session } from "@/lib/types";
 import { DeleteAlert } from "./delete-alert";
+import { useDownloadApp } from "./download-app";
 import { HistoryRow } from "./history-row";
 import { IconButton } from "./icon-button";
 import {
@@ -22,7 +22,6 @@ import {
   TrashIcon,
   UnlockIcon,
 } from "./icons";
-import { InstallAlert } from "./install-alert";
 import { Logo } from "./logo";
 import styles from "./sidebar.module.css";
 
@@ -36,8 +35,7 @@ export function Sidebar({ open, setOpen }: Props) {
   const router = useRouter();
   const [deleting, setDeleting] = useState<Session[]>([]);
   const [confirming, setConfirming] = useState(false);
-  const installWay = useInstallWay();
-  const [installing, setInstalling] = useState(false);
+  const app = useDownloadApp();
 
   useEffect(() => {
     if (!open) return;
@@ -133,15 +131,15 @@ export function Sidebar({ open, setOpen }: Props) {
             <BlogIcon />
             <span>Blog</span>
           </Link>
-          {installWay && (
+          {app.download && (
             <button
               type="button"
               className={styles.item}
-              title="Install App"
-              onClick={() => (installWay === "prompt" ? askToInstall() : setInstalling(true))}
+              title="Download App"
+              onClick={app.download}
             >
               <InstallIcon />
-              <span>Install App</span>
+              <span>Download App</span>
             </button>
           )}
         </nav>
@@ -201,7 +199,7 @@ export function Sidebar({ open, setOpen }: Props) {
           onClick={() => show(null)}
         />
       </div>
-      <InstallAlert way={installWay} open={installing} onClose={() => setInstalling(false)} />
+      {app.alert}
       <DeleteAlert
         sessions={deleting}
         open={confirming}

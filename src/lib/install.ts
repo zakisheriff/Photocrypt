@@ -9,8 +9,8 @@ declare global {
   }
 }
 
-/** "prompt" can ask right away. On "iphone" and "mac", people add the app from Safari's menus. */
-export type InstallWay = "prompt" | "iphone" | "mac" | null;
+/** "prompt" can ask right away. The others add the app from the browser's own menu. */
+export type InstallWay = "prompt" | "android" | "iphone" | "mac" | null;
 
 const isInstalled = () =>
   matchMedia("(display-mode: standalone)").matches ||
@@ -20,6 +20,7 @@ function installWay(): InstallWay {
   if (isInstalled()) return null;
   if (window.installEvent) return "prompt";
   const agent = navigator.userAgent;
+  if (agent.includes("Android")) return "android";
   const isMac = agent.includes("Macintosh");
   // iPads say they are Macs, but only iPads have a touch screen.
   if (/iPhone|iPad/.test(agent) || (isMac && navigator.maxTouchPoints > 1)) return "iphone";

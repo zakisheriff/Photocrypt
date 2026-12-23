@@ -1,5 +1,6 @@
 "use client";
 
+import { GlassButton } from "@zakisheriff/liquid-glass";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { isLocked } from "@/lib/locked-file";
@@ -8,8 +9,9 @@ import { addPhotos, useStore } from "@/lib/store";
 import type { StagedPhoto } from "@/lib/types";
 import { BatchView } from "./batch-view";
 import { Composer } from "./composer";
+import { useDownloadApp } from "./download-app";
 import { DropScreen } from "./drop-screen";
-import { UnlockIcon } from "./icons";
+import { InstallIcon, UnlockIcon } from "./icons";
 import { LinkButton } from "./link-button";
 import { Logo } from "./logo";
 import styles from "./studio.module.css";
@@ -23,6 +25,7 @@ function Workspace() {
   const { sessions, activeId } = useStore();
   const [photos, setPhotos] = useState<StagedPhoto[]>([]);
   const [skipped, setSkipped] = useState<"none" | "other" | "locked">("none");
+  const app = useDownloadApp();
   const end = useRef<HTMLDivElement>(null);
   const session = sessions.find(({ id }) => id === activeId);
   const batchCount = session?.batches.length ?? 0;
@@ -94,15 +97,21 @@ function Workspace() {
           <h1>Which photos should I lock?</h1>
           {skippedNotice}
           {composer}
-          <div className={styles.unlock}>
+          <div className={styles.actions}>
             <LinkButton href="/unlock" variant="filled" tint="var(--unlock)" icon={<UnlockIcon />}>
               Unlock Photo
             </LinkButton>
+            {app.download && (
+              <GlassButton type="button" icon={<InstallIcon />} onClick={app.download}>
+                Download App
+              </GlassButton>
+            )}
           </div>
           <p className={styles.about}>
             <span>We never store your photos.</span>{" "}
             <Link href="/how-it-works">See How It Works</Link>
           </p>
+          {app.alert}
         </div>
       )}
       <DropScreen label="Drop your photos here" onFiles={add} />

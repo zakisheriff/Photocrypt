@@ -51,9 +51,9 @@ export const FAQ = [
       "Nobody can open the locked file for you, because the password is never saved. Keep your original photo somewhere safe.",
   },
   {
-    question: "Can I install Photocrypt as an app?",
+    question: "Can I download Photocrypt as an app?",
     answer:
-      "Yes. Open the menu and choose Install App. On iPhone and iPad, open your browser's menu, tap Share, then View More and Add to Home Screen. After you open the installed app once, it can lock and unlock photos without internet.",
+      "Yes, on Android, iPhone, iPad and computers. Press Download App on the home page or in the menu. On iPhone and iPad, open your browser's menu, tap Share, then View More and Add to Home Screen. After you open the installed app once, it can lock and unlock photos without internet.",
   },
   {
     question: "Is Photocrypt free?",

@@ -23,7 +23,9 @@
   text-wrap: balance;
 }
 
-.unlock {
+.actions {
+  display: grid;
+  gap: 10px;
   width: 100%;
   max-width: 480px;
   margin-top: 10px;
