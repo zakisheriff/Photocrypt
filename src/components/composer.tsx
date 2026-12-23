@@ -1,6 +1,6 @@
 "use client";
 
-import { GlassButton, GlassCard, GlassSegmented } from "@zakisheriff/liquid-glass";
+import { GlassButton, GlassSegmented } from "@zakisheriff/liquid-glass";
 import { useCallback, useRef, useState } from "react";
 import { suggestPassword } from "@/lib/password";
 import type { Protection, StagedPhoto } from "@/lib/types";
@@ -38,91 +38,89 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
 
   return (
     <div className={styles.composer}>
-      <GlassCard padding="10px" radius="32px">
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            submit();
-          }}
-        >
-          {photos.length > 0 && (
-            <ul className={styles.staged} aria-label="Photos to lock">
-              {photos.map((photo) => (
-                <Staged
-                  key={photo.id}
-                  photo={photo}
-                  onMark={kind === "face" ? () => setMarkingId(photo.id) : undefined}
-                  onRemove={() => onChange(photos.filter(({ id }) => id !== photo.id))}
-                />
-              ))}
-            </ul>
-          )}
-          {photos.length > 0 && (
-            <div className={styles.password}>
-              <TextField
-                type={visible ? "text" : "password"}
-                aria-label="Password to unlock the photo"
-                placeholder="Choose a password"
-                autoComplete="new-password"
-                autoCapitalize="none"
-                spellCheck={false}
-                required
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          submit();
+        }}
+      >
+        {photos.length > 0 && (
+          <ul className={styles.staged} aria-label="Photos to lock">
+            {photos.map((photo) => (
+              <Staged
+                key={photo.id}
+                photo={photo}
+                onMark={kind === "face" ? () => setMarkingId(photo.id) : undefined}
+                onRemove={() => onChange(photos.filter(({ id }) => id !== photo.id))}
               />
-              <GlassButton
-                type="button"
-                variant="clear"
-                onClick={() => {
-                  if (password) return setVisible(!visible);
-                  setPassword(suggestPassword());
-                  setVisible(true);
-                }}
-              >
-                {password ? (visible ? "Hide" : "Show") : "Suggest One"}
-              </GlassButton>
-            </div>
-          )}
-          <div className={styles.row}>
+            ))}
+          </ul>
+        )}
+        {photos.length > 0 && (
+          <div className={styles.password}>
+            <TextField
+              type={visible ? "text" : "password"}
+              aria-label="Password to unlock the photo"
+              placeholder="Choose a password"
+              autoComplete="new-password"
+              autoCapitalize="none"
+              spellCheck={false}
+              required
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+            />
             <GlassButton
-              variant="clear"
-              className={styles.add}
-              icon={<PlusIcon />}
-              onClick={() => picker.current?.click()}
               type="button"
-            >
-              {photos.length ? "Add More" : "Add Photos"}
-            </GlassButton>
-            <input
-              ref={picker}
-              type="file"
-              accept="image/*"
-              multiple
-              hidden
-              onChange={(event) => {
-                onAdd([...(event.target.files ?? [])]);
-                event.target.value = "";
+              variant="clear"
+              onClick={() => {
+                if (password) return setVisible(!visible);
+                setPassword(suggestPassword());
+                setVisible(true);
               }}
-            />
-            <GlassSegmented
-              className={styles.kind}
-              aria-label="What to lock"
-              options={KINDS.map(({ label }) => label)}
-              value={KINDS.findIndex((option) => option.kind === kind)}
-              onChange={(index) => setKind(KINDS[index].kind)}
-            />
-            {photos.length > 0 && (
-              <GlassButton
-                type="submit"
-                variant="filled"
-                icon={<UpIcon />}
-                aria-label="Lock Photos"
-                title="Lock Photos"
-              />
-            )}
+            >
+              {password ? (visible ? "Hide" : "Show") : "Suggest One"}
+            </GlassButton>
           </div>
-        </form>
-      </GlassCard>
+        )}
+        <div className={styles.row}>
+          <GlassButton
+            variant="clear"
+            className={styles.add}
+            icon={<PlusIcon />}
+            onClick={() => picker.current?.click()}
+            type="button"
+          >
+            {photos.length ? "Add More" : "Add Photos"}
+          </GlassButton>
+          <input
+            ref={picker}
+            type="file"
+            accept="image/*"
+            multiple
+            hidden
+            onChange={(event) => {
+              onAdd([...(event.target.files ?? [])]);
+              event.target.value = "";
+            }}
+          />
+          <GlassSegmented
+            className={styles.kind}
+            aria-label="What to lock"
+            options={KINDS.map(({ label }) => label)}
+            value={KINDS.findIndex((option) => option.kind === kind)}
+            onChange={(index) => setKind(KINDS[index].kind)}
+          />
+          {photos.length > 0 && (
+            <GlassButton
+              type="submit"
+              variant="filled"
+              icon={<UpIcon />}
+              aria-label="Lock Photos"
+              title="Lock Photos"
+            />
+          )}
+        </div>
+      </form>
       <p className={styles.hint}>{explain(kind, photos)}</p>
       {marking && (
         <FaceDialog
@@ -168,11 +166,7 @@ function Staged({ photo: { file, faces }, onMark, onRemove }: StagedProps) {
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- local file, nothing to optimize */}
         <img ref={showPreview} alt="" />
-        {onMark && (
-          <span>
-            {faces.length ? `${faces.length} hidden` : "Mark Face"}
-          </span>
-        )}
+        {onMark && <span>{faces.length ? `${faces.length} hidden` : "Mark Face"}</span>}
       </button>
       <button
         type="button"
