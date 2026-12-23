@@ -113,3 +113,37 @@
   text-align: center;
   text-wrap: pretty;
 }
+
+/* Busy buttons say what is happening, so their text has to stay readable. */
+.card :global(.lg-button--clear):disabled {
+  color: var(--ink);
+}
+
+.card :global(.lg-button--filled):disabled {
+  color: #fff;
+}
+
+.card .waiting {
+  opacity: 0.5;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 3s;
+  }
+}
