@@ -11,7 +11,7 @@ url: "https://photocrypt.theatom.lk/blog/can-chatgpt-edit-a-locked-photo"
 
 They can edit the picture, but they can't get the hidden face from it. In a locked photo, the face has been replaced with 0s and 1s, and what they hold is encrypted, so there is no visible face for any AI to copy.
 
-That answer has limits, and they matter.
+Photocrypt is mainly for [sharing photos privately](./16-share-private-photos-on-any-app.md). Keeping them from AI is one of the benefits, and it has limits that matter.
 
 ## What we learned from trying to hide noise
 

@@ -10,7 +10,7 @@ url: "https://photocrypt.theatom.lk/blog/how-ai-image-editors-see-your-photos"
 
 # How AI Image Editors Actually "See" Your Photos (and Why We Can Mislead Them)
 
-> **Update, 23 December 2026:** Photocrypt no longer adds noise, because ChatGPT still edited the photos. It now [locks faces and photos behind a password](https://photocrypt.theatom.lk/how-it-works). This post describes the earlier version.
+> **Update, 23 December 2026:** Photocrypt no longer adds noise, because ChatGPT still edited the photos. It now [locks photos with a password, so you can share them privately on any app](https://photocrypt.theatom.lk/how-it-works). This post describes the earlier version.
 
 When you look at a photograph, you see faces, lighting, textures, and context. When an AI image editor like Stable Diffusion looks at that same photograph, it sees something completely different: a compressed grid of numbers called a **latent representation**.
 

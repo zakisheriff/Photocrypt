@@ -10,7 +10,7 @@ url: "https://photocrypt.theatom.lk/blog/from-photoguard-to-the-browser"
 
 # From MIT's PhotoGuard to the Browser: Bringing Adversarial Protection to Everyone
 
-> **Update, 23 December 2026:** Photocrypt no longer adds noise, because ChatGPT still edited the photos. It now [locks faces and photos behind a password](https://photocrypt.theatom.lk/how-it-works). This post describes the earlier version.
+> **Update, 23 December 2026:** Photocrypt no longer adds noise, because ChatGPT still edited the photos. It now [locks photos with a password, so you can share them privately on any app](https://photocrypt.theatom.lk/how-it-works). This post describes the earlier version.
 
 Photocrypt is directly inspired by **[PhotoGuard](https://github.com/MadryLab/photoguard)**, the groundbreaking 2023 research from **MadryLab at MIT** by Hadi Salman, Alaa Khaddaj, Guillaume Leclerc, Andrew Ilyas, and Aleksander Madry (*"Raising the Cost of Malicious AI-Powered Image Editing"*).
 

@@ -10,7 +10,7 @@ url: "https://photocrypt.theatom.lk/blog/the-honest-limits-of-photo-protection"
 
 # The Honest Limits of Photo Protection: What Photocrypt Can and Cannot Do
 
-> **Update, 23 December 2026:** Photocrypt no longer adds noise, because ChatGPT still edited the photos. It now [locks faces and photos behind a password](https://photocrypt.theatom.lk/how-it-works). This post describes the earlier version.
+> **Update, 23 December 2026:** Photocrypt no longer adds noise, because ChatGPT still edited the photos. It now [locks photos with a password, so you can share them privately on any app](https://photocrypt.theatom.lk/how-it-works). This post describes the earlier version.
 
 Security tools earn trust by being honest about their threat model. Photocrypt is designed to **raise the cost** of unauthorized AI image editing — not to make it mathematically impossible.
 

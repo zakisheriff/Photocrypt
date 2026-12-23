@@ -2,13 +2,14 @@
 
 Articles about Photocrypt ([photocrypt.theatom.lk](https://photocrypt.theatom.lk)). The website shows the newest first.
 
-## Locking faces and photos
+## Sharing and locking photos
 
 11. [How to Hide a Face in a Photo With a Password](./11-how-to-hide-a-face-in-a-photo-with-a-password.md)
 12. [Is Blurring a Face Enough to Hide It?](./12-is-blurring-a-face-enough.md)
 13. [Can ChatGPT or Gemini Edit a Locked Photo?](./13-can-chatgpt-edit-a-locked-photo.md)
 14. [Inside a Locked Photo: How the Original Is Encrypted in a PNG](./14-how-a-locked-photo-works.md)
 15. [How to Share a Locked Photo So It Can Still Be Unlocked](./15-how-to-share-a-locked-photo.md)
+16. [How to Share Private Photos on Instagram, WhatsApp and Pinterest](./16-share-private-photos-on-any-app.md)
 
 ## The earlier noise version
 

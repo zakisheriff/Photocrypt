@@ -10,7 +10,7 @@ url: "https://photocrypt.theatom.lk/blog/why-open-source-and-on-device-privacy-m
 
 # Why Open-Source and On-Device Privacy Matter for AI Defense Tools
 
-> **Update, 23 December 2026:** Photocrypt no longer adds noise, because ChatGPT still edited the photos. It now [locks faces and photos behind a password](https://photocrypt.theatom.lk/how-it-works). This post describes the earlier version.
+> **Update, 23 December 2026:** Photocrypt no longer adds noise, because ChatGPT still edited the photos. It now [locks photos with a password, so you can share them privately on any app](https://photocrypt.theatom.lk/how-it-works). This post describes the earlier version.
 
 There is an obvious irony in many "AI photo protection" services: to protect your private photos from unauthorized AI use, they ask you to **upload your unprotected photos to their cloud servers** — often behind a paywall or an account wall.
 

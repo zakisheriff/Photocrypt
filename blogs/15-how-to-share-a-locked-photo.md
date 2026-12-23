@@ -11,6 +11,8 @@ url: "https://photocrypt.theatom.lk/blog/how-to-share-a-locked-photo"
 
 You can share a locked photo like any other picture. Copies that apps have compressed can usually still be unlocked, and so can clear screenshots. To pass on the exact original, send the file itself as a document or email attachment.
 
+This post is about picture quality. To start from the beginning, read [how to share private photos on any app](./16-share-private-photos-on-any-app.md).
+
 ## Why compressed copies still open
 
 A photo locked with [Photocrypt](https://photocrypt.theatom.lk) holds the original twice, encrypted both times. The exact file is stored next to the picture, and a smaller copy is in the 0s and 1s you can see.

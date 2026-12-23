@@ -10,7 +10,7 @@ url: "https://photocrypt.theatom.lk/blog/introducing-photocrypt"
 
 # Introducing Photocrypt: Free, Open-Source Photo Protection in Your Browser
 
-> **Update, 23 December 2026:** Photocrypt no longer adds noise, because ChatGPT still edited the photos. It now [locks faces and photos behind a password](https://photocrypt.theatom.lk/how-it-works). This post describes the earlier version.
+> **Update, 23 December 2026:** Photocrypt no longer adds noise, because ChatGPT still edited the photos. It now [locks photos with a password, so you can share them privately on any app](https://photocrypt.theatom.lk/how-it-works). This post describes the earlier version.
 
 > **"Your photos should stay yours."**
 

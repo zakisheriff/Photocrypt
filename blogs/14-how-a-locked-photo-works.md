@@ -11,7 +11,7 @@ url: "https://photocrypt.theatom.lk/blog/how-a-locked-photo-works"
 
 A locked photo is an ordinary PNG that holds the original twice, encrypted both times. The exact file sits in an extra part of the PNG. A smaller copy is in the 0s and 1s themselves, so it can survive apps that compress photos.
 
-Here is how [Photocrypt](https://photocrypt.theatom.lk) builds one, all in your browser.
+That is what lets you [share a private photo on any app](./16-share-private-photos-on-any-app.md). Here is how [Photocrypt](https://photocrypt.theatom.lk) builds one, all in your browser.
 
 ## 1. Draw the public picture
 
@@ -68,7 +68,7 @@ A photo that is hidden completely holds about 16 kB this way. That's enough for 
 ## What this design can't do
 
 - **It can't survive everything.** A copy that is cropped, very small or heavily edited may not open. A compressed copy also comes back less sharp than the original.
-- **It can't fix a weak password.** Someone with the file can try passwords for as long as they like. A suggested password has 16 random characters, which is far too many combinations to try.
+- **It can't fix a weak password.** Someone with the file can try passwords for as long as they like. The dice gives a 4-digit code, which has only 10,000 combinations, so use a long password for anything that matters.
 - **It doesn't hide that a photo is locked.** The chunk is easy to spot, and the downloaded file name ends in `-locked`.
 
 You can read the code in [`locked-file.ts`](https://github.com/zakisheriff/Photocrypt/blob/main/src/lib/locked-file.ts) and [`picture-code.ts`](https://github.com/zakisheriff/Photocrypt/blob/main/src/lib/picture-code.ts). It uses the encryption built into your browser, not our own.

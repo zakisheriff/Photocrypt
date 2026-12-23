@@ -11,7 +11,7 @@ url: "https://photocrypt.theatom.lk/blog/how-to-hide-a-face-in-a-photo-with-a-pa
 
 To hide a face in a photo with a password, add the photo to [Photocrypt](https://photocrypt.theatom.lk), choose **Lock Face**, draw a box over the face and set a password. The face is replaced with 0s and 1s, and only the password brings it back.
 
-It's free, needs no account, and your photo never leaves your device.
+You can then post or send the picture anywhere, and only the people you choose can see the face. It's free, needs no account, and your photo is never uploaded to Photocrypt.
 
 ## Lock a face
 
@@ -41,5 +41,5 @@ From the locked file, you get back the exact photo you started with. A copy that
 ## Three things to remember
 
 - **Save the password somewhere safe.** Photocrypt never stores it, so nobody can recover it for you.
-- **Send the file as a document for full quality.** Social and chat apps often shrink pictures, which leaves only the smaller copy. [This post](./15-how-to-share-a-locked-photo.md) explains how to share it.
+- **Send the file as a document for full quality.** Social and chat apps often shrink pictures, which leaves only the smaller copy. [This post](./15-how-to-share-a-locked-photo.md) explains what survives, and [this one](./16-share-private-photos-on-any-app.md) covers Instagram, WhatsApp and Pinterest.
 - **Share the password separately.** If the photo and the password travel in the same message, anyone who sees the message has both.

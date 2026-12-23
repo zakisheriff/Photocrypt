@@ -10,7 +10,7 @@ url: "https://photocrypt.theatom.lk/blog/why-a-2-3mb-model-changes-everything"
 
 # Why a 2.3 MB Model Changes Everything: Inside TAESD and Half-Precision Weights
 
-> **Update, 23 December 2026:** Photocrypt no longer adds noise, because ChatGPT still edited the photos. It now [locks faces and photos behind a password](https://photocrypt.theatom.lk/how-it-works). This post describes the earlier version.
+> **Update, 23 December 2026:** Photocrypt no longer adds noise, because ChatGPT still edited the photos. It now [locks photos with a password, so you can share them privately on any app](https://photocrypt.theatom.lk/how-it-works). This post describes the earlier version.
 
 If you want an AI defense tool to run inside a browser tab on a laptop or phone, you cannot ask the user to download a 300 MB VAE — let alone a 4 GB diffusion checkpoint.
 

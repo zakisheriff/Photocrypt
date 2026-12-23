@@ -10,7 +10,7 @@ url: "https://photocrypt.theatom.lk/blog/multi-scale-projected-gradient-descent"
 
 # Multi-Scale Projected Gradient Descent: Protecting Photos Against Resizing
 
-> **Update, 23 December 2026:** Photocrypt no longer adds noise, because ChatGPT still edited the photos. It now [locks faces and photos behind a password](https://photocrypt.theatom.lk/how-it-works). This post describes the earlier version.
+> **Update, 23 December 2026:** Photocrypt no longer adds noise, because ChatGPT still edited the photos. It now [locks photos with a password, so you can share them privately on any app](https://photocrypt.theatom.lk/how-it-works). This post describes the earlier version.
 
 One of the easiest ways for an adversarial perturbation to lose its bite is **resizing**. Social media platforms and AI image editors routinely downscale photos before feeding them into an encoder.
 
