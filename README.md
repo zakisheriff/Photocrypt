@@ -192,6 +192,7 @@ npm run lint
 ✅ **Downloads** — Save one photo, or all of them as a zip  
 ✅ **Local History** — Search past photos by file name  
 ✅ **Blog** — Posts on how Photocrypt works and its limits  
+✅ **Easy to Find** — Sitemap, structured data and `llms.txt` for search engines and AI assistants  
 
 ---
 
