@@ -5,7 +5,7 @@ import "@zakisheriff/liquid-glass/styles.css";
 import "./globals.css";
 
 const description =
-  "Add noise that is hard to notice but misleads Stable Diffusion and similar AI editors. Free, and your photos never leave your device.";
+  "Hide a face or a whole photo behind a password before you share it. Free, and your photos never leave your device.";
 
 export const metadata: Metadata = {
   title: { default: "Photocrypt", template: "%s | Photocrypt" },

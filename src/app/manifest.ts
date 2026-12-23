@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Photocrypt",
     short_name: "Photocrypt",
-    description: "Protect your photos from AI editing, right in your browser.",
+    description: "Lock faces and photos behind a password, right in your browser.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
