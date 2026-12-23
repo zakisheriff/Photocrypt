@@ -5,7 +5,7 @@
 
 <br />
 
-<strong>Free, Open-Source Photo Protection Against AI Image Editing</strong>
+<strong>Free, Open-Source Password Lock for Faces and Photos</strong>
 </div>
 
 <br />
@@ -27,8 +27,8 @@
 
 > **"Your photos should stay yours."**
 >
-> Photocrypt isn't a filter or a watermark; it's a layer of protection hidden inside the photo itself.  
-> It adds tiny pixel changes that are hard for people to notice, but that mislead AI models trying to edit the image.
+> Photocrypt isn't a filter or a watermark; it takes the face out of the picture you share.  
+> The original stays encrypted inside the same file, and only your password brings it back.
 
 ---
 
@@ -45,7 +45,7 @@ Photocrypt's mission is to be:
 ## ✨ Why Photocrypt?
 
 Anyone can take a photo from the internet and use AI to place the person in it somewhere they have never been.  
-Photocrypt makes that harder by **protecting a photo before it is shared**, so an AI model that reads it starts from the wrong information.
+Photocrypt lets you **hide a face, or the whole photo, before it is shared**. Someone who downloads or screenshots it gets random 0s and 1s, not the face.
 
 ---
 
@@ -65,7 +65,25 @@ Photocrypt makes that harder by **protecting a photo before it is shared**, so a
 
 ---
 
-## 🤖 How the Protection Works
+## 🔒 How the Lock Works
+
+- **The Face Is Removed, Not Blurred**  
+  Each marked area is replaced with random 0s and 1s that aren't made from the photo, so there is nothing to sharpen or undo.
+
+- **The Original Is Encrypted Inside**  
+  The original file is encrypted with AES-256-GCM and stored in a private chunk of the PNG. The key comes from your password through PBKDF2 with 600,000 rounds.
+
+- **Only the Password Opens It**  
+  The Unlock page gives back the exact original. Passwords are never saved, so a forgotten one can't be recovered.
+
+- **A Note for AI Companies**  
+  Locked files carry standard XMP metadata asking not to be used for AI. It is only a request.
+
+---
+
+## 🤖 How the Noise Works
+
+Noise is a separate option for photos that must look normal. It only targets Stable Diffusion and similar models.
 
 - **AI Models See Photos Differently**  
   Models like Stable Diffusion first use an encoder to compress a photo into a small set of numbers called a latent, then edit from that.
@@ -104,27 +122,30 @@ This is one test photo, measured on the encoder only. Complete Stable Diffusion 
 - **No Account, No Database**  
   History is saved only in your browser, and you can delete it at any time.
 
-- **Hidden Details Removed**  
-  Protected photos leave out camera and location details.
+- **Hidden Details**  
+  Shared pictures leave out camera and location details. A locked original keeps them, encrypted, until it is unlocked.
 
 ---
 
 ## ⚠️ Honest Limits
 
-- **Harder, Not Impossible**  
-  Protection raises the effort needed to edit a photo with AI. It cannot guarantee that nobody will succeed.
+- **A Visible Face Can Be Copied**  
+  No tool can stop screenshots of a normal photo, or of a locked one after it is opened. Locking works because the face isn't there to copy.
 
-- **Model Dependent**  
-  Photocrypt targets Stable Diffusion and models that read photos the same way. **It does not stop ChatGPT**, and other AI tools may not be affected either.
+- **Unlocking Needs the Original File**  
+  Social apps usually compress photos and remove the encrypted original. The face stays hidden, but send the file as a document to anyone who should unlock it.
 
-- **Can Be Weakened**  
+- **AI Can Still Invent a Face**  
+  It can fill the hidden area with a made-up face, and edit anything left visible. It can't get the real face from that photo.
+
+- **Noise Is Model Dependent**  
+  Noise targets Stable Diffusion and models that read photos the same way. **It does not stop ChatGPT**, and other AI tools may not be affected either.
+
+- **Noise Can Be Weakened**  
   Heavy compression, screenshots, cropping or deliberate removal attempts may reduce the effect.
 
-- **Not Face Hiding**  
-  It does not hide faces or stop face recognition.
-
-- **Not Encryption**  
-  Despite the name, Photocrypt does not lock or hide a photo. Anyone who has it can still view it.
+- **Noise Doesn't Hide Anything**  
+  It does not hide faces, lock the photo or stop face recognition. Use a lock for that.
 
 ---
 
@@ -141,14 +162,17 @@ Photocrypt/
 ├── src/
 │   ├── app/                    # Pages, favicon and web app manifest
 │   │   ├── blog/               # Shows the posts in blogs/
-│   │   └── how-it-works/       # Plain-language explanation
+│   │   ├── how-it-works/       # Plain-language explanation
+│   │   └── unlock/             # Opens locked photos
 │   ├── components/             # Composer, photo cards, compare view, sidebar
-│   ├── engine/                 # Protection engine
+│   ├── engine/                 # Noise engine
 │   │   ├── encoder.ts          # Encoder with an exact backward pass
 │   │   ├── find-noise.ts       # Searches for the noise
 │   │   ├── hiding-room.ts      # Keeps noise off smooth areas
 │   │   └── apply-noise.ts      # Adds it at full resolution
-│   ├── lib/                    # History, downloads and photo queue
+│   ├── lib/                    # Locking, history, downloads and photo queue
+│   │   ├── locked-file.ts      # Encrypts the original into a PNG
+│   │   └── lock-photo.ts       # Replaces faces with 0s and 1s
 │   └── worker/                 # Runs the engine in the background
 └── tests/                      # Engine and helper tests
 ```
@@ -195,8 +219,11 @@ npm run lint
 
 ## 🎯 Key Features
 
+✅ **Lock Face** — Hide one or more faces behind a password  
+✅ **Lock Photo** — Hide the whole photo behind a password  
+✅ **Unlock Page** — Get the exact original back  
 ✅ **Multiple Photos** — Add, drop or paste as many as you like  
-✅ **Three Strengths** — Light, Balanced and Strong  
+✅ **Three Noise Strengths** — Light, Balanced and Strong  
 ✅ **Compare View** — Drag between the original and protected photo  
 ✅ **Show Noise** — See exactly what was added  
 ✅ **Downloads** — Save one photo, or all of them as a zip  
@@ -217,6 +244,7 @@ npm run lint
 - **TypeScript** — Protection engine and interface
 - **TensorFlow.js** — Runs the encoder on the graphics chip
 - **Liquid Glass** — Interface components
+- **Web Crypto** — Encrypts locked photos
 - **IndexedDB** — History in the browser
 - **fflate** — Zip downloads
 
@@ -230,7 +258,7 @@ The website is fully static and needs no database or environment variables.
 2. Keep the default Next.js settings
 3. Deploy
 
-Serve it over HTTPS, because browsers only offer WebGPU, the faster option, on secure sites.
+Serve it over HTTPS, because browsers only allow encryption and WebGPU on secure sites.
 
 ---
 
