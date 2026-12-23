@@ -34,7 +34,7 @@ Tools that sharpen a blurred face mostly guess. They draw a believable face that
 | Solid black box | No | No, unless you kept a copy |
 | Photocrypt | Only in encrypted form | Yes, with the password |
 
-A solid black box hides a face just as well, as long as it's saved into the picture and not just placed on top in an editor. The difference is that Photocrypt keeps the original, encrypted, inside the same picture. You can [post it on any app](./16-share-private-photos-on-any-app.md), and the people with the password can still see the face.
+A solid black box hides a face just as well, as long as it's saved into the picture and not just placed on top in an editor. The difference is that Photocrypt keeps the original, encrypted, inside the same picture. It does this in your browser, and [we never get the photo](./17-no-database-no-uploads.md). You can [post it on any app](./16-share-private-photos-on-any-app.md), and the people with the password can still see the face.
 
 ## What still gives people away
 

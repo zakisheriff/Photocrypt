@@ -51,4 +51,4 @@ If you want everyone to see your face, don't lock the photo. Your followers woul
 
 ## Keep your own copy
 
-Keep the original photo somewhere safe as well. If you lose the password, nobody can open the locked file, and clearing your browser's data also deletes your Photocrypt history.
+Keep the original photo somewhere safe as well. We have [no database](./17-no-database-no-uploads.md), so we don't have a copy. If you lose the password, nobody can open the locked file, and clearing your browser's data also deletes your Photocrypt history.

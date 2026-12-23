@@ -11,7 +11,7 @@ url: "https://photocrypt.theatom.lk/blog/how-a-locked-photo-works"
 
 A locked photo is an ordinary PNG that holds the original twice, encrypted both times. The exact file sits in an extra part of the PNG. A smaller copy is in the 0s and 1s themselves, so it can survive apps that compress photos.
 
-That is what lets you [share a private photo on any app](./16-share-private-photos-on-any-app.md). Here is how [Photocrypt](https://photocrypt.theatom.lk) builds one, all in your browser.
+That is what lets you [share a private photo on any app](./16-share-private-photos-on-any-app.md). Here is how [Photocrypt](https://photocrypt.theatom.lk) builds one, all in your browser. Nothing is sent to us, and [we have no database](./17-no-database-no-uploads.md).
 
 ## 1. Draw the public picture
 

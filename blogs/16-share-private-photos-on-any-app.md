@@ -38,7 +38,7 @@ They save the picture or take a clear screenshot, open the [Unlock page](https:/
 
 ## What makes it private
 
-Your photo is encrypted with AES-256 in your own browser, and unlocked in theirs. The app in between only carries the locked picture. Photocrypt never receives the photo or the password.
+Your photo is encrypted with AES-256 in your own browser, and unlocked in theirs. The app in between only carries the locked picture. Photocrypt has [no database](./17-no-database-no-uploads.md) and never receives the photo or the password.
 
 ## Use a longer password in public
 

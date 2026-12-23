@@ -39,6 +39,10 @@ No. A screenshot of a locked photo shows the same 0s and 1s. It can be unlocked,
 
 After someone unlocks the photo, though, they see a normal picture. They can screenshot it, share it or give it to an AI. No website can prevent that, so only share the password with people you trust.
 
+## Does Photocrypt give photos to AI?
+
+No. We [never get your photos](./17-no-database-no-uploads.md), and we have no database to keep them in. Everything happens in your browser.
+
 ## So when is it useful?
 
 Lock a photo when you want to share or store it, but the face should only be seen by people you choose. If everyone should see your face, a lock can't help, because a face people can see is a face AI can use. We don't know of any tool that reliably prevents that.
