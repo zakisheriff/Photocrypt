@@ -92,8 +92,14 @@
   transition-property: opacity, transform;
 }
 
-.sidebar:not(.open) {
+.sidebar:not(.open),
+.sidebar:not(.open) .logo {
   cursor: e-resize;
+}
+
+/* The same icon closes the open menu. */
+.sidebar.open .close {
+  cursor: w-resize;
 }
 
 /* Hidden parts of the narrow desktop menu can't be clicked or reached by keyboard. */
