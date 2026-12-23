@@ -11,6 +11,7 @@ Articles about Photocrypt ([photocrypt.theatom.lk](https://photocrypt.theatom.lk
 15. [How to Share a Locked Photo So It Can Still Be Unlocked](./15-how-to-share-a-locked-photo.md)
 16. [How to Share Private Photos on Instagram, WhatsApp and Pinterest](./16-share-private-photos-on-any-app.md)
 17. [We Have No Database: Why Photocrypt Can't See Your Photos](./17-no-database-no-uploads.md)
+18. [How to Lock a Video With a Password and Still Post It](./18-lock-a-video-with-a-password.md)
 
 ## The earlier noise version
 

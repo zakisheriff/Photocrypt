@@ -95,6 +95,15 @@ export default function HowItWorksPage() {
         back smaller and less sharp. Cropping or heavy editing can stop it from working.
       </p>
 
+      <h2>Locking a video</h2>
+      <p>
+        Videos of up to 1 minute work the same way. The exact original is encrypted inside the file, and
+        a smaller copy is spread over the moving 0s and 1s, with spare pieces in case an app damages
+        some. After posting, the copy comes back much blurrier than your video, and shorter videos come
+        back clearer. The whole video is locked, because faces move.{" "}
+        <Link href="/blog/lock-a-video-with-a-password">Read more about locked videos</Link>.
+      </p>
+
       <h2>What locking can&apos;t do</h2>
       <ul>
         <li>

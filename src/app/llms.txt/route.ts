@@ -17,7 +17,7 @@ export function GET() {
   const text = [
     `# ${SITE.name}`,
     `> ${SITE.description}`,
-    "Photocrypt is for sharing photos privately. A photo is encrypted in the browser, shared on any app as a picture of 0s and 1s, and opened only by people who have the password. Photocrypt has no database, and photos and passwords are never sent to it. An earlier version added noise to photos to mislead AI. That was removed on 23 December 2026.",
+    "Photocrypt is for sharing photos and videos privately. A photo is encrypted in the browser, shared on any app as a picture of 0s and 1s, and opened only by people who have the password. Photocrypt has no database, and photos and passwords are never sent to it. An earlier version added noise to photos to mislead AI. That was removed on 23 December 2026. Videos of up to 1 minute can be locked the same way.",
     "## Pages",
     [
       link("Lock a photo", "/", "Lock a photo or a face with a password before sharing it."),

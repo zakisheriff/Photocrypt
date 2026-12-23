@@ -46,6 +46,11 @@ export const FAQ = [
       "Usually yes. A smaller encrypted copy is stored in the 0s and 1s, so it can survive the compression apps use, and clear screenshots too. It comes back less sharp than the original. Cropped, very small or heavily edited copies may not open.",
   },
   {
+    question: "Can I lock a video?",
+    answer:
+      "Yes, up to 1 minute long and 200 MB. Everyone sees moving 0s and 1s, and the password opens the video with its sound. Send the locked file itself to pass on the exact original. A copy that an app has compressed can usually still be unlocked, but it comes back much smaller and blurrier, and shorter videos come back clearer.",
+  },
+  {
     question: "What happens if I forget the password?",
     answer:
       "Nobody can open the locked file for you, because the password is never saved. Keep your original photo somewhere safe.",

@@ -52,6 +52,7 @@ export const homeData = () =>
         "Share private photos on any app or social network",
         "Lock a whole photo with a password",
         "Lock only the faces in a photo",
+        "Lock videos up to 1 minute long",
         "Unlock compressed copies and screenshots",
         "Unlock many photos at once",
         "AES-256 encryption in the browser",

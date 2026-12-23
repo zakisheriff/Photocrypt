@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Photocrypt",
     short_name: "Photocrypt",
-    description: "Lock photos with a password and share them privately on any app.",
+    description: "Lock photos and videos with a password and share them privately on any app.",
     id: "/",
     start_url: "/",
     scope: "/",

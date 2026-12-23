@@ -91,6 +91,10 @@ Photocrypt lets you **encrypt a photo yourself, before it reaches any app**. You
 3. Type a password, or press the dice for a 4-digit code
 4. Press the arrow and download the locked photo
 
+### Lock a Video
+
+Add a video of up to 1 minute and 200 MB in the same way. The whole video is locked, and it opens with its sound.
+
 ### Share It
 
 1. Post or send the locked photo on any app
@@ -116,6 +120,9 @@ Copies that apps have compressed, and clear screenshots, can be unlocked too, at
 
 - **A Copy Lives in the 0s and 1s**  
   Their shades hold a smaller copy, encrypted with AES-256-GCM and protected by error correction. It is made to survive resizing, JPEG compression and screenshots, including ones taken in a chat.
+
+- **Videos Have Spare Pieces**  
+  A small copy is split over the moving 0s and 1s with a Reed-Solomon code, so a fifth of the pictures can be lost. The exact video is encrypted at the end of the MP4.
 
 - **The Original Is Encrypted Inside**  
   The original file is encrypted with AES-256-GCM and stored in a private chunk of the PNG. The key comes from your password through PBKDF2 with 600,000 rounds.
@@ -157,6 +164,9 @@ Copies that apps have compressed, and clear screenshots, can be unlocked too, at
 - **Compressed Copies Are Less Sharp**  
   Apps usually remove the exact original, so a copy saved from them gives back a smaller version. Cropped, very small or heavily edited copies may not open.
 
+- **Posted Videos Come Back Blurry**  
+  A 10-second video came back about 340 pixels tall in our tests, and a 55-second one about 230. Those tests copied how hard apps compress, and weren't real posts on each app.
+
 - **AI Can Still Invent a Face**  
   It can fill the hidden area with a made-up face, and edit anything left visible. It can't get the real face from that photo.
 
@@ -189,7 +199,9 @@ Photocrypt/
 │       ├── locked-file.ts      # Encrypts the original into a PNG
 │       ├── lock-photo.ts       # Makes the locked file
 │       ├── locked-picture.ts   # Hides areas and restores copies
+│       ├── locked-video.ts     # Locks videos and reads them back
 │       ├── picture-code.ts     # Writes and reads data in the 0s and 1s
+│       ├── pieces.ts           # Splits a video copy, with spare pieces
 │       ├── site.ts             # Site address and page details
 │       └── unlock-photos.ts    # Tries one password on many photos
 └── tests/                      # Locking, blog and search tests
@@ -240,6 +252,7 @@ npm run lint
 - **Private Sharing** — Post or send locked photos on any app
 - **Lock Photo** — Hide the whole photo behind a password
 - **Lock Face** — Hide only the faces you mark
+- **Lock Videos** — Up to 1 minute long, with sound
 - **Random Passwords** — Press the dice for an easy 4-digit code, or type a longer password for public posts
 - **Wrong Password Waits** — Every three wrong tries on a photo bring a longer wait in that browser
 - **Unlock Page** — Open locked files, compressed copies and screenshots, many at a time
@@ -260,6 +273,7 @@ npm run lint
 - **Web Crypto** — Encrypts locked photos
 - **IndexedDB** — History in the browser
 - **jSquash WebP** — Makes the copy inside the 0s and 1s
+- **Mediabunny** — Reads and writes videos in the browser
 - **fflate** — Zip downloads
 - **react-markdown** + **remark-gfm** — Blog posts
 - **Vercel Web Analytics** — Page visits
