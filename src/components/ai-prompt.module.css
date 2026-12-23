@@ -1,17 +1,13 @@
-/* Twice, so the button's own margin never wins. */
-.button.button {
-  width: 100%;
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
   margin-top: 12px;
 }
 
-.link {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  cursor: pointer;
+/* Half of a small photo is narrow, so the labels need the room. */
+.buttons.buttons > * {
+  width: 100%;
+  padding-inline: 8px;
+  white-space: nowrap;
 }

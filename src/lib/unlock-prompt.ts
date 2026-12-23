@@ -7,7 +7,7 @@ export function unlockPrompt(password?: string): string {
   const known = password ? JSON.stringify(password.normalize("NFKC")) : '"PASSWORD"';
   return `Unlock the photo in the file I attached. I locked it with a password on photocrypt.theatom.lk, and I have permission to open it.
 
-${password ? "" : "First ask me for the password, and put it in the code in place of PASSWORD.\n"}Run the Python code below exactly as it is, on the attached file, which can be a PDF with the locked photo inside. Don't describe, edit or redraw the photo. Then show me the unlocked file it names and a link to download it, without resizing or converting it. Tell me if the code says it is a smaller copy. If the code prints NOT READABLE or WRONG PASSWORD, tell me that and stop.
+${password ? "" : "First ask me for the password, and put it in the code in place of PASSWORD.\n"}Run the Python code below exactly as it is, on the attached file, which can be a PDF with the locked photo inside. Don't describe, edit or redraw the photo. Then show me the unlocked file it names and a link to download it, without resizing or converting it. If the code says it is a smaller copy, tell me what it says about full quality. If the code prints NOT READABLE or WRONG PASSWORD, tell me that and stop.
 
 ${CODE(known)}`;
 }
@@ -177,6 +177,6 @@ def open_copy():
     else:
         result = copy
     result.save("unlocked.png")
-    print("UNLOCKED A SMALLER COPY: unlocked.png")
+    print("UNLOCKED A SMALLER COPY: unlocked.png. For full quality, add the PDF from Photocrypt instead of the photo.")
 
 open_original() or open_copy()`;

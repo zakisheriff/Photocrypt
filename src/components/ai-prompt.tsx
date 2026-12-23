@@ -8,7 +8,7 @@ import styles from "./ai-prompt.module.css";
 
 type Props = { batchId: string; onPdf: () => void };
 
-/** Copies a message that lets ChatGPT or Gemini unlock a photo, after a strict warning. */
+/** Saves a PDF for ChatGPT or Gemini, and copies a message that lets them unlock it, after a strict warning. */
 export function AiPrompt({ batchId, onPdf }: Props) {
   const [open, setOpen] = useState(false);
   const [result, setResult] = useState<"copied" | "failed">();
@@ -28,9 +28,12 @@ export function AiPrompt({ batchId, onPdf }: Props) {
 
   return (
     <>
-      <GlassButton className={styles.button} onClick={() => setOpen(true)}>
-        {result === "copied" ? "Prompt Copied" : result === "failed" ? "Couldn't Copy" : "Copy Prompt"}
-      </GlassButton>
+      <div className={styles.buttons}>
+        <GlassButton onClick={onPdf}>Save PDF</GlassButton>
+        <GlassButton onClick={() => setOpen(true)}>
+          {result === "copied" ? "Copied" : result === "failed" ? "Couldn't Copy" : "Copy Prompt"}
+        </GlassButton>
+      </div>
       <GlassAlert
         open={open}
         onClose={() => setOpen(false)}
@@ -41,12 +44,8 @@ export function AiPrompt({ batchId, onPdf }: Props) {
             up to 30 days.
             <br />
             <br />
-            For other photos, open a <b>temporary chat</b>, add the locked photo, and paste the prompt. For
-            full quality, add{" "}
-            <button type="button" className={styles.link} onClick={onPdf}>
-              this PDF
-            </button>{" "}
-            instead.
+            For other photos, open a <b>temporary chat</b>, add <b>the PDF, not the photo</b>, and paste the
+            prompt. Photos lose quality there.
           </>
         }
         actions={[
