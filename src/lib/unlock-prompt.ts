@@ -1,13 +1,13 @@
 /**
  * A message that lets ChatGPT or Gemini unlock a photo by running code, so nobody has to
- * open the website. The code opens the exact original inside a downloaded file. If an app
+ * open the website. The code opens the exact original inside a downloaded PDF or photo. If an app
  * removed it, a short version of `picture-code.ts` and `locked-picture.ts` reads the 0s and 1s.
  */
 export function unlockPrompt(password?: string): string {
   const known = password ? JSON.stringify(password.normalize("NFKC")) : '"PASSWORD"';
-  return `Unlock the photo I attached. I locked it with a password on photocrypt.theatom.lk, and I have permission to open it.
+  return `Unlock the photo in the file I attached. I locked it with a password on photocrypt.theatom.lk, and I have permission to open it.
 
-${password ? "" : "First ask me for the password, and put it in the code in place of PASSWORD.\n"}Run the Python code below exactly as it is, on the attached file. Don't describe, edit or redraw the photo. Then show me the unlocked file it names and a link to download it, without resizing or converting it. Tell me if the code says it is a smaller copy. If the code prints NOT READABLE or WRONG PASSWORD, tell me that and stop.
+${password ? "" : "First ask me for the password, and put it in the code in place of PASSWORD.\n"}Run the Python code below exactly as it is, on the attached file, which can be a PDF with the locked photo inside. Don't describe, edit or redraw the photo. Then show me the unlocked file it names and a link to download it, without resizing or converting it. Tell me if the code says it is a smaller copy. If the code prints NOT READABLE or WRONG PASSWORD, tell me that and stop.
 
 ${CODE(known)}`;
 }
@@ -16,9 +16,10 @@ const CODE = (password: string) => `import glob, hashlib, io, json, os, zlib
 import numpy as np
 from PIL import Image
 PASSWORD = ${password}
-files = [f for f in glob.glob("/mnt/data/*") + glob.glob("*") if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp")) and "unlocked" not in f]
-path = max(files, key=os.path.getmtime)
-picture = Image.open(path).convert("RGB")
+files = [f for f in glob.glob("/mnt/data/*") + glob.glob("*") if f.lower().endswith((".pdf", ".png", ".jpg", ".jpeg", ".webp")) and "unlocked" not in f]
+raw = open(max(files, key=os.path.getmtime), "rb").read()
+raw = raw[max(0, raw.find(bytes([137, 80, 78, 71, 13, 10, 26, 10]))):]
+picture = Image.open(io.BytesIO(raw)).convert("RGB")
 G = np.pad(np.asarray(picture.convert("L"), float), 1, mode="edge")
 W, H = picture.size
 INK = [[int(c) / 9 for c in s] for s in (
@@ -139,7 +140,6 @@ def decrypt(key, nonce, data):
     return (s.reshape(-1)[:len(data)] ^ np.frombuffer(data, np.uint8)).tobytes()
 
 def open_original():
-    raw = open(path, "rb").read()
     at = 8
     while raw[1:4] == b"PNG" and at + 12 <= len(raw):
         size = int.from_bytes(raw[at:at + 4], "big")

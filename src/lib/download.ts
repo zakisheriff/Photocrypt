@@ -1,6 +1,7 @@
 import { zip } from "fflate";
 import { getFile } from "./files.ts";
 import { lockedName, protectedName, uniqueNames } from "./names.ts";
+import { pdfWith } from "./pdf.ts";
 import type { Batch, Photo } from "./types.ts";
 
 export async function downloadPhotos(photos: Photo[], kind: Batch["kind"]) {
@@ -13,6 +14,25 @@ export async function downloadPhotos(photos: Photo[], kind: Batch["kind"]) {
     return [new File([blob], name, { type: blob.type })];
   });
   await downloadFiles(files);
+}
+
+/** The locked photo in a PDF, which reaches ChatGPT unchanged and so keeps the exact original. */
+export async function downloadForAi(photo: Photo) {
+  const locked = await getFile(photo.id, "protected");
+  if (!locked) return;
+  const bitmap = await createImageBitmap(locked);
+  const canvas = document.createElement("canvas");
+  const { width, height } = bitmap;
+  canvas.width = width;
+  canvas.height = height;
+  canvas.getContext("2d")?.drawImage(bitmap, 0, 0);
+  bitmap.close();
+  const jpeg = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.8));
+  if (!jpeg) return;
+  const [picture, file] = await Promise.all([jpeg.arrayBuffer(), locked.arrayBuffer()]);
+  const pdf = pdfWith({ jpeg: new Uint8Array(picture), width, height }, new Uint8Array(file));
+  const name = lockedName(photo.name, "image/png").replace(/\.png$/, ".pdf");
+  await downloadFiles([new File([pdf], name, { type: "application/pdf" })]);
 }
 
 /**
