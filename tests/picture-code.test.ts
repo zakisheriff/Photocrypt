@@ -54,6 +54,23 @@ test("reads a message from a screenshot with space around the picture", () => {
   assert.deepEqual(readMessage(copy(pixels, 0.9, 310))?.message, message);
 });
 
+test("reads a message from a chat screenshot with rounded corners and a time stamp", () => {
+  const { pixels, message } = picture({ left: 0, top: 0, width: WIDTH, height: HEIGHT });
+  const { data, width, height } = copy(pixels, 0.7);
+  const screen = { width: 1080, height: 2000, data: new Float32Array(1080 * 2000).fill(235) };
+  const radius = 36;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const dx = Math.max(radius - x, x - (width - 1 - radius), 0);
+      const dy = Math.max(radius - y, y - (height - 1 - radius), 0);
+      if (Math.hypot(dx, dy) > radius) continue;
+      const isStamp = x > width - 150 && x < width - 20 && y > height - 50 && y < height - 18;
+      screen.data[(y + 430) * screen.width + x + 210] = isStamp ? 250 : data[y * width + x];
+    }
+  }
+  assert.deepEqual(readMessage(screen)?.message, message);
+});
+
 test("reads the larger squares used for wide photos", () => {
   const { pixels, message } = picture(face, 5);
   assert.deepEqual(readMessage(copy(pixels, 0.5))?.message, message);

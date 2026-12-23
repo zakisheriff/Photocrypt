@@ -97,7 +97,7 @@ Copies that apps have compressed, and clear screenshots, can be unlocked too, at
   Each marked area is replaced with 0s and 1s. Without the password they look random, so there is nothing to sharpen or undo.
 
 - **A Copy Lives in the 0s and 1s**  
-  Their shades hold a smaller copy, encrypted with AES-256-GCM and protected by error correction. It is made to survive resizing, JPEG compression and screenshots.
+  Their shades hold a smaller copy, encrypted with AES-256-GCM and protected by error correction. It is made to survive resizing, JPEG compression and screenshots, including ones taken in a chat.
 
 - **The Original Is Encrypted Inside**  
   The original file is encrypted with AES-256-GCM and stored in a private chunk of the PNG. The key comes from your password through PBKDF2 with 600,000 rounds.

@@ -132,23 +132,59 @@ export function readMessage(
   for (const start of findGrids(picture)) {
     const grid = refine(picture, start);
     const scores = scoreDigits(picture, grid);
-    for (const least of [0.55, 0.45, 0.65]) {
-      const digits = scores.filter(
-        (digit) =>
-          digit.score > least &&
-          // A lone match is part of the photo, not of a hidden area.
-          scores.some(
-            (other) =>
-              other.score > least &&
-              Math.abs(other.column - digit.column) + Math.abs(other.row - digit.row) === 1,
-          ),
-      );
-      if (capacity(digits.length) < 1) continue;
+    const tried = new Set<string>();
+    for (const digits of likelyDigits(scores)) {
+      const name = digits.map(({ column, row }) => `${column},${row}`).join();
+      if (tried.has(name) || capacity(digits.length) < 1) continue;
+      tried.add(name);
       const message = recover(readShades(picture, grid, digits));
       if (message) return { message, grid, digits };
     }
   }
   return undefined;
+}
+
+type Scored = Digit & { score: number };
+
+/** The digits must be exactly the ones that were drawn, so try a few ways to tell. */
+function* likelyDigits(scores: Scored[]): Generator<Scored[]> {
+  for (const least of [0.55, 0.4, 0.65]) {
+    const good = scores.filter(({ score }) => score > least);
+    const has = new Set(good.map(({ column, row }) => row * SQUARES + column));
+    const beside = ({ column, row }: Digit) =>
+      [row * SQUARES + column - 1, row * SQUARES + column + 1, (row - 1) * SQUARES + column, (row + 1) * SQUARES + column]
+        .filter((place) => has.has(place)).length;
+    // A lone match is part of the photo, and a lone gap is a covered digit.
+    yield scores.filter((digit) => (digit.score > least ? beside(digit) > 0 : beside(digit) > 2));
+  }
+  // Rounded corners, time stamps and stickers can cover digits at the edge of an area.
+  const good = scores.filter(({ score }) => score > 0.55);
+  const left = new Set(good);
+  const boxes: { left: number; right: number; top: number; bottom: number }[] = [];
+  while (left.size) {
+    const group = [left.values().next().value!];
+    left.delete(group[0]);
+    for (const digit of group) {
+      for (const other of left) {
+        if (Math.abs(other.column - digit.column) + Math.abs(other.row - digit.row) === 1) {
+          left.delete(other);
+          group.push(other);
+        }
+      }
+    }
+    if (group.length < 2) continue;
+    const columns = group.map(({ column }) => column);
+    const rows = group.map(({ row }) => row);
+    boxes.push({
+      left: Math.min(...columns),
+      right: Math.max(...columns),
+      top: Math.min(...rows),
+      bottom: Math.max(...rows),
+    });
+  }
+  yield scores.filter(({ column, row }) =>
+    boxes.some((b) => column >= b.left && column <= b.right && row >= b.top && row <= b.bottom),
+  );
 }
 
 /** Double up the bits so mistakes can be fixed, and spread them over the picture. */
@@ -282,8 +318,8 @@ function scoreDigit(picture: Gray, grid: Grid, column: number, row: number): num
   return (lit / n - (sum / n) * (count / n)) / Math.sqrt(variation);
 }
 
-function scoreDigits(picture: Gray, grid: Grid): (Digit & { score: number })[] {
-  const scores: (Digit & { score: number })[] = [];
+function scoreDigits(picture: Gray, grid: Grid): Scored[] {
+  const scores: Scored[] = [];
   for (let row = 0; row < SQUARES / DIGIT_HEIGHT; row++) {
     for (let column = 0; column < SQUARES / DIGIT_WIDTH; column++) {
       const right = grid.left + (column + 1) * DIGIT_WIDTH * grid.square;
@@ -295,9 +331,9 @@ function scoreDigits(picture: Gray, grid: Grid): (Digit & { score: number })[] {
   return scores;
 }
 
-function readShades(picture: Gray, grid: Grid, digits: Digit[]): Float32Array {
+function readShades(picture: Gray, grid: Grid, digits: Scored[]): Float32Array {
   const size = digits.length * DIGIT_SQUARES;
-  /** Each square's shade, followed by those of the eight squares around it. */
+  /** Each square's shade, followed by those of the squares around it. */
   const around = new Float64Array(size * TERMS);
   const lit = new Uint8Array(size);
   const total = [0, 0];
@@ -325,29 +361,32 @@ function readShades(picture: Gray, grid: Grid, digits: Digit[]): Float32Array {
   weights[TERMS - 1] = 1.5 * SHADE_STEP - dark * contrast;
 
   const levels = new Float32Array(size);
-  let noise = 1;
+  // A digit that matches less than most is probably covered, so its shades mean little.
+  const usual = digits.map(({ score }) => score).sort((a, b) => a - b)[digits.length >> 1];
+  const trust = digits.map(({ score }) => Math.min(1, Math.max(0.01, (score / usual - 0.7) / 0.2)));
+  const noise = new Float64Array(digits.length);
   // Shrinking blends squares together. Learn how from the best guesses, then undo it.
   for (let round = 0; round < 5; round++) {
     const products = Array.from({ length: TERMS }, () => new Float64Array(TERMS + 1));
-    noise = 0;
+    noise.fill(0);
     for (let place = 0; place < size; place++) {
       let shade = 0;
       for (let t = 0; t < TERMS; t++) shade += weights[t] * around[place * TERMS + t];
       const level = (shade - lit[place] * LIGHTER) / SHADE_STEP;
       const guess = Math.min(3, Math.max(0, Math.round(level)));
       levels[place] = level;
-      noise += Math.min(1, (level - guess) ** 2);
+      const digit = Math.floor(place / DIGIT_SQUARES);
+      noise[digit] += Math.min(1, (level - guess) ** 2) / DIGIT_SQUARES;
       const target = guess * SHADE_STEP + lit[place] * LIGHTER;
       for (let a = 0; a < TERMS; a++) {
-        const value = around[place * TERMS + a];
+        const value = around[place * TERMS + a] * trust[digit];
         for (let b = a; b < TERMS; b++) products[a][b] += value * around[place * TERMS + b];
         products[a][TERMS] += value * target;
       }
     }
     if (round < 4) weights = solve(products);
   }
-  const certainty = 1 / Math.max(0.005, noise / size);
-
+  const average = noise.reduce((sum, value) => sum + value, 0) / digits.length;
   const likely = new Float32Array(size * 2);
   for (let place = 0; place < size; place++) {
     const closest = [9e9, 9e9, 9e9, 9e9];
@@ -356,15 +395,16 @@ function readShades(picture: Gray, grid: Grid, digits: Digit[]): Float32Array {
       closest[bits >> 1] = Math.min(closest[bits >> 1], distance);
       closest[2 + (bits & 1)] = Math.min(closest[2 + (bits & 1)], distance);
     });
-    likely[place * 2] = (closest[0] - closest[1]) * certainty;
-    likely[place * 2 + 1] = (closest[2] - closest[3]) * certainty;
+    const digit = Math.floor(place / DIGIT_SQUARES);
+    const weight = trust[digit] / (0.01 + noise[digit] + average);
+    likely[place * 2] = (closest[0] - closest[1]) * weight;
+    likely[place * 2 + 1] = (closest[2] - closest[3]) * weight;
   }
   return likely;
 }
 
-const NEARBY = [
-  [0, 0], [-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1],
-];
+/** The square itself, then the others in the five by five around it. */
+const NEARBY = Array.from({ length: 25 }, (_, i) => [((i + 12) % 25) % 5 - 2, Math.floor(((i + 12) % 25) / 5) - 2]);
 const TERMS = NEARBY.length + 1;
 
 /** Least squares, from the upper half of a symmetric table with the answers last. */
@@ -398,78 +438,107 @@ function* findGrids(picture: Gray): Generator<Grid> {
     if (matches(picture, whole) >= 4) yield whole;
   }
   // Otherwise it may be a screenshot, with other things around the picture.
-  for (const square of findSizes(picture)) {
-    const grid = findPlace(picture, square);
-    if (grid && matches(picture, grid) >= 4) yield grid;
+  const seen: Grid[] = [];
+  for (const patch of findPatches(picture)) {
+    let grid = findPlace(picture, patch);
+    // Each round matches digits further from where the search began.
+    for (let round = 0; round < 5; round++) grid = refine(picture, grid);
+    const isSame = (other: Grid) =>
+      Math.abs(other.square / grid.square - 1) < 0.002 &&
+      Math.hypot(other.left - grid.left, other.top - grid.top) < grid.square;
+    if (seen.some(isSame)) continue;
+    seen.push(grid);
+    if (matches(picture, grid) >= 4) yield grid;
   }
 }
 
 const matches = (picture: Gray, grid: Grid) =>
   scoreDigits(picture, grid).filter(({ score }) => score > 0.5).length;
 
-/** Digits repeat at an even distance, which shows how large one square is. */
-function findSizes(picture: Gray): number[] {
+/** A part of the picture that seems to hold digits, and how large its squares are. */
+type Patch = { left: number; top: number; size: number; square: number };
+
+/** Digits repeat at an even distance, both across and down, which little else does. */
+function findPatches(picture: Gray): Patch[] {
   const { data, width, height } = picture;
-  const columns = new Float64Array(width);
-  const rows = new Float64Array(height);
-  // Edges count more than large bright and dark areas of a photo.
-  for (let y = 1; y < height; y++) {
-    for (let x = 1; x < width; x++) {
-      const i = y * width + x;
-      columns[x] += Math.min(60, Math.abs(data[i] - data[i - 1]));
-      rows[y] += Math.min(60, Math.abs(data[i] - data[i - width]));
+  const squares: number[] = [];
+  for (let square = 1.5; square < 8; square *= 1.01) squares.push(square);
+  const found: (Patch & { score: number })[] = [];
+  for (const size of [160, 320]) {
+    if (size > Math.min(width, height)) continue;
+    // Fade out toward the edges, so a patch's own border doesn't look like a pattern.
+    const fade = Float64Array.from({ length: size }, (_, i) => Math.sin((Math.PI * (i + 0.5)) / size) ** 2);
+    const waves = squares.map((square) =>
+      [DIGIT_WIDTH, DIGIT_HEIGHT].map((length) => {
+        const angle = (2 * Math.PI) / (length * square);
+        return {
+          cos: Float64Array.from({ length: size }, (_, i) => Math.cos(angle * i) * fade[i]),
+          sin: Float64Array.from({ length: size }, (_, i) => Math.sin(angle * i) * fade[i]),
+        };
+      }),
+    );
+    const steps = (length: number) =>
+      Array.from({ length: Math.ceil((length - size) / (size / 2)) + 1 }, (_, i) =>
+        Math.min(length - size, (i * size) / 2),
+      );
+    for (const top of steps(height)) {
+      for (const left of steps(width)) {
+        const lines = [new Float64Array(size), new Float64Array(size)];
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            const shade = data[(top + y) * width + left + x];
+            lines[0][x] += shade;
+            lines[1][y] += shade;
+          }
+        }
+        const powers = lines.map((line) => {
+          const middle = line.reduce((sum, value) => sum + value, 0) / size;
+          return line.reduce((sum, value, i) => {
+            line[i] = value - middle;
+            return sum + line[i] ** 2;
+          }, 1e4);
+        });
+        let best = { square: 0, score: 0 };
+        waves.forEach((pair, index) => {
+          let score = 1;
+          pair.forEach(({ cos, sin }, axis) => {
+            let re = 0;
+            let im = 0;
+            for (let i = 0; i < size; i++) {
+              re += lines[axis][i] * cos[i];
+              im += lines[axis][i] * sin[i];
+            }
+            score *= (re * re + im * im) / powers[axis] / size;
+          });
+          // A few repeats can happen by chance, but many rarely do.
+          score /= squares[index] ** 2;
+          if (score > best.score) best = { square: squares[index], score };
+        });
+        found.push({ left, top, size, ...best });
+      }
     }
   }
-  const strength = (line: Float64Array, period: number) => {
-    let re = 0;
-    let im = 0;
-    let all = 0;
-    const reach = Math.round(period);
-    for (let i = reach; i < line.length; i++) {
-      const change = line[i] - line[i - Math.round(reach / 2)];
-      const angle = (2 * Math.PI * i) / period;
-      re += change * Math.cos(angle);
-      im += change * Math.sin(angle);
-      all += change * change;
-    }
-    return (re * re + im * im) / (all * line.length + 1);
-  };
-  const found: { square: number; score: number }[] = [];
-  const largest = Math.max(width, height) / 60;
-  for (let square = 1.6; square < Math.min(12, largest); square *= 1.0008) {
-    const score =
-      strength(columns, square * DIGIT_WIDTH) * strength(rows, square * DIGIT_HEIGHT);
-    found.push({ square, score });
-  }
-  found.sort((a, b) => b.score - a.score);
-  const sizes: number[] = [];
-  for (const { square } of found) {
-    if (sizes.every((size) => Math.abs(size / square - 1) > 0.004)) sizes.push(square);
-    if (sizes.length === 8) break;
-  }
-  return sizes;
+  return found.sort((a, b) => b.score - a.score).slice(0, 14);
 }
 
-/** Slide the digit pattern over the picture to find where it starts. */
-function findPlace(picture: Gray, square: number): Grid | undefined {
-  const across = Math.floor(picture.width / square);
-  const down = Math.floor(picture.height / square);
-  const size = 2 ** Math.ceil(Math.log2(Math.max(across, down) + SQUARES / 2));
-  if (size > 2048) return undefined;
+/** Slide the digit pattern over a patch to find which part of it this is. */
+function findPlace(picture: Gray, { left, top, size: length, square }: Patch): Grid {
+  const size = 512;
+  const across = Math.min(size - SQUARES, Math.floor(length / square));
   const re = new Float64Array(size * size);
   const im = new Float64Array(size * size);
-  const origin = { left: 0, top: 0, square };
-  for (let y = 0; y < down; y++) {
-    for (let x = 0; x < across; x++) {
-      // Compare with the neighbors, so bright parts of a photo don't win.
-      const shade = shadeAt(picture, origin, x, y);
-      re[y * size + x] =
-        shade - (shadeAt(picture, origin, x - 3, y) + shadeAt(picture, origin, x + 3, y)) / 2;
-    }
+  const origin = { left, top, square };
+  let sum = 0;
+  for (let y = 0; y < across; y++) {
+    for (let x = 0; x < across; x++) sum += re[y * size + x] = shadeAt(picture, origin, x, y);
+  }
+  const middle = sum / across ** 2;
+  for (let y = 0; y < across; y++) {
+    for (let x = 0; x < across; x++) re[y * size + x] -= middle;
   }
   // The pattern goes in the second half of the numbers, so one pass handles both.
-  for (let y = 0; y < SQUARES && y < size; y++) {
-    for (let x = 0; x < SQUARES && x < size; x++) {
+  for (let y = 0; y < SQUARES; y++) {
+    for (let x = 0; x < SQUARES; x++) {
       const glyph = glyphAt(Math.floor(x / DIGIT_WIDTH), Math.floor(y / DIGIT_HEIGHT));
       im[y * size + x] = glyph[(y % DIGIT_HEIGHT) * DIGIT_WIDTH + (x % DIGIT_WIDTH)] - 0.2;
     }
@@ -496,8 +565,8 @@ function findPlace(picture: Gray, square: number): Grid | undefined {
   const x = best % size;
   const y = Math.floor(best / size);
   return {
-    left: (x > across ? x - size : x) * square,
-    top: (y > down ? y - size : y) * square,
+    left: left + (x > across ? x - size : x) * square,
+    top: top + (y > across ? y - size : y) * square,
     square,
   };
 }
@@ -510,21 +579,30 @@ function refine(picture: Gray, start: Grid): Grid {
   const some = chosen.filter((_, i) => i % Math.ceil(chosen.length / 150) === 0);
   const total = (grid: Grid) =>
     some.reduce((sum, { column, row }) => sum + scoreDigit(picture, grid, column, row), 0);
+  // Resize around the digits that match, so they stay in place while others line up.
+  const mean = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / (values.length || 1);
+  const middle = {
+    x: (mean(some.map(({ column }) => column)) + 0.5) * DIGIT_WIDTH,
+    y: (mean(some.map(({ row }) => row)) + 0.5) * DIGIT_HEIGHT,
+  };
+  const reach = Math.max(
+    20,
+    ...some.map(({ column }) => Math.abs((column + 0.5) * DIGIT_WIDTH - middle.x)),
+    ...some.map(({ row }) => Math.abs((row + 0.5) * DIGIT_HEIGHT - middle.y)),
+  );
   let grid = start;
   let best = total(grid);
   for (let step = start.square / 2; step > start.square / 40; step /= 2) {
     for (let improved = true, tries = 0; improved && tries < 12; tries++) {
       improved = false;
-      const size = step / 200;
+      const size = step / reach;
       for (const [dx, dy, ds] of [
         [step, 0, 0],
         [-step, 0, 0],
         [0, step, 0],
         [0, -step, 0],
-        [0, 0, size],
-        [0, 0, -size],
-        [-step, -step, size],
-        [step, step, -size],
+        [-size * middle.x, -size * middle.y, size],
+        [size * middle.x, size * middle.y, -size],
       ]) {
         const moved = { left: grid.left + dx, top: grid.top + dy, square: grid.square + ds };
         const score = total(moved);
