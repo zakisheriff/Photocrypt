@@ -34,13 +34,6 @@ export function BatchView({ batch, sessionId }: { batch: Batch; sessionId: strin
             />
           ))}
         </ul>
-        {locked && done.length > 0 && (
-          <p className={styles.note}>
-            You can post this anywhere, and the hidden part stays hidden. To let someone unlock it,
-            send them this file as a document, because social apps usually remove the locked
-            original. Share the password separately, and keep it safe. Nobody can recover it.
-          </p>
-        )}
         {done.length > 1 && (
           <GlassButton
             variant="filled"

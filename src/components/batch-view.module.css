@@ -33,11 +33,5 @@
 }
 
 .all {
-  justify-self: start;
-}
-
-.note {
-  max-width: 62ch;
-  color: var(--muted);
-  text-wrap: pretty;
+  width: 100%;
 }
