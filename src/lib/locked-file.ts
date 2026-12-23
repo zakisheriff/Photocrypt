@@ -29,6 +29,18 @@ export async function lockInside(
   original: OriginalPhoto,
   password: string,
 ): Promise<Uint8Array<ArrayBuffer>> {
+  const end = findChunk(cover, "IEND");
+  if (!end) throw new Error("NOT_LOCKED");
+  return join([
+    cover.subarray(0, end.start),
+    makeChunk("iTXt", new TextEncoder().encode(`XML:com.adobe.xmp\0\0\0\0\0${NO_AI}`)),
+    makeChunk(CHUNK, await seal(original, password)),
+    cover.subarray(end.start),
+  ]);
+}
+
+/** Encrypt a file with its name, so only the password brings them back. */
+export async function seal(original: OriginalPhoto, password: string): Promise<Uint8Array<ArrayBuffer>> {
   const header = new Uint8Array(HEADER);
   header[0] = VERSION;
   new DataView(header.buffer).setUint32(1, ROUNDS);
@@ -43,23 +55,18 @@ export async function lockInside(
 
   const key = await makeKey(password, saltOf(header), ROUNDS);
   const encrypted = await crypto.subtle.encrypt(settings(header), key, secret);
-
-  const end = findChunk(cover, "IEND");
-  if (!end) throw new Error("NOT_LOCKED");
-  return join([
-    cover.subarray(0, end.start),
-    makeChunk("iTXt", new TextEncoder().encode(`XML:com.adobe.xmp\0\0\0\0\0${NO_AI}`)),
-    makeChunk(CHUNK, join([header, new Uint8Array(encrypted)])),
-    cover.subarray(end.start),
-  ]);
+  return join([header, new Uint8Array(encrypted)]);
 }
 
 export async function unlock(file: Uint8Array, password: string): Promise<OriginalPhoto> {
   const chunk = findChunk(file, CHUNK);
-  if (!chunk || chunk.data.length <= HEADER || chunk.data[0] !== VERSION) {
-    throw new Error("NOT_LOCKED");
-  }
-  const header = chunk.data.slice(0, HEADER);
+  if (!chunk) throw new Error("NOT_LOCKED");
+  return unseal(chunk.data, password);
+}
+
+export async function unseal(sealed: Uint8Array, password: string): Promise<OriginalPhoto> {
+  if (sealed.length <= HEADER || sealed[0] !== VERSION) throw new Error("NOT_LOCKED");
+  const header = sealed.slice(0, HEADER);
   const rounds = new DataView(header.buffer).getUint32(1);
   if (rounds < 1 || rounds > MOST_ROUNDS) throw new Error("NOT_LOCKED");
 
@@ -67,7 +74,7 @@ export async function unlock(file: Uint8Array, password: string): Promise<Origin
   let secret: Uint8Array<ArrayBuffer>;
   try {
     secret = new Uint8Array(
-      await crypto.subtle.decrypt(settings(header), key, chunk.data.slice(HEADER)),
+      await crypto.subtle.decrypt(settings(header), key, sealed.slice(HEADER)),
     );
   } catch {
     throw new Error("WRONG_PASSWORD");

@@ -10,6 +10,8 @@ export const LONGEST_SIDE = 1600;
 /** Apps limit the width, so wide pictures shrink more and need larger squares. */
 export const SMALL_SQUARE = 4;
 export const LARGE_SQUARE = 5;
+/** Videos are compressed much more, so they need the largest squares. */
+export const VIDEO_SQUARE = 7.5;
 const SQUARES = LONGEST_SIDE / SMALL_SQUARE;
 /** One digit with the space around it, in squares. */
 export const DIGIT_WIDTH = 8;
@@ -166,11 +168,16 @@ export function drawMessage(
         (levels[i + across] * (1 - dx) + levels[i + across + 1] * dx) * dy)
     );
   };
+  const wide = DIGIT_WIDTH * square;
+  const inks = [0, 1].map((digit) =>
+    Float32Array.from({ length: wide * DIGIT_HEIGHT * square }, (_, i) =>
+      inkAt(digit, ((i % wide) + 0.5) / square, (Math.floor(i / wide) + 0.5) / square, square),
+    ),
+  );
   const paint = (left: number, top: number, right: number, bottom: number, digit?: number) => {
     for (let y = top; y < Math.min(bottom, height); y++) {
       for (let x = left; x < Math.min(right, width); x++) {
-        const ink =
-          digit === undefined ? 0 : inkAt(digit, (x - left + 0.5) / square, (y - top + 0.5) / square, square);
+        const ink = digit === undefined ? 0 : inks[digit][(y - top) * wide + x - left];
         const at = (y * width + x) * 4;
         pixels[at] = pixels[at + 1] = pixels[at + 2] = shade(x, y) * (1 - ink) + 255 * ink;
         pixels[at + 3] = 255;
@@ -195,8 +202,9 @@ function randomBytes(size: number): Uint8Array {
 /** Find and read a message, or nothing if there is none or too much is damaged. */
 export function readMessage(
   picture: Gray,
+  isVideo = false,
 ): { message: Uint8Array<ArrayBuffer>; grid: Grid; digits: Digit[] } | undefined {
-  for (const start of findGrids(picture)) {
+  for (const start of isVideo ? videoGrid(picture) : findGrids(picture)) {
     const grid = refine(picture, start);
     const scores = scoreDigits(picture, grid);
     const tried = new Set<string>();
@@ -534,6 +542,13 @@ function solve(table: Float64Array[]): Float64Array<ArrayBuffer> {
 }
 
 /** Likely grids, best first. Most copies are the whole picture at another size. */
+/** Apps never put anything around a video, and searching every picture of one is slow. */
+function* videoGrid(picture: Gray): Generator<Grid> {
+  const square = (Math.max(picture.width, picture.height) * VIDEO_SQUARE) / LONGEST_SIDE;
+  const whole = { left: 0, top: 0, square };
+  if (matches(picture, whole) >= 4) yield whole;
+}
+
 function* findGrids(picture: Gray): Generator<Grid> {
   const { width, height } = picture;
   for (const size of [SMALL_SQUARE, LARGE_SQUARE]) {
