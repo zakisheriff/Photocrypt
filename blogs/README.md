@@ -1,8 +1,18 @@
 # Photocrypt Blog Series
 
-Ten articles covering Photocrypt ([photocrypt.theatom.lk](https://photocrypt.theatom.lk)) — its mission, browser-based architecture, TensorFlow.js engine, and honest threat model.
+Articles about Photocrypt ([photocrypt.theatom.lk](https://photocrypt.theatom.lk)). The website shows the newest first.
 
-The posts describe the earlier version, which added noise to photos. Photocrypt now locks faces and photos behind a password instead.
+## Locking faces and photos
+
+11. [How to Hide a Face in a Photo With a Password](./11-how-to-hide-a-face-in-a-photo-with-a-password.md)
+12. [Is Blurring a Face Enough to Hide It?](./12-is-blurring-a-face-enough.md)
+13. [Can ChatGPT or Gemini Edit a Locked Photo?](./13-can-chatgpt-edit-a-locked-photo.md)
+14. [Inside a Locked Photo: How the Original Is Encrypted in a PNG](./14-how-a-locked-photo-works.md)
+15. [How to Share a Locked Photo So It Can Still Be Unlocked](./15-how-to-share-a-locked-photo.md)
+
+## The earlier noise version
+
+These posts describe the first version, which added noise to photos. It was removed on 23 December 2026.
 
 1. [Introducing Photocrypt: Free, Open-Source Photo Protection in Your Browser](./01-introducing-photocrypt.md)
 2. [How AI Image Editors Actually "See" Your Photos (and Why We Can Mislead Them)](./02-how-ai-image-editors-see-your-photos.md)

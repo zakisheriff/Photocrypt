@@ -7,7 +7,7 @@ export const metadata = pageMetadata({
   path: "/blog",
   title: "Blog",
   description:
-    "How Photocrypt was built, how AI image editors read photos, and what photo protection can and cannot do.",
+    "How to hide faces in photos with a password, why blur is not always enough, and what photo protection can and cannot do.",
 });
 
 export default function BlogPage() {
@@ -15,7 +15,7 @@ export default function BlogPage() {
     <div className={styles.page}>
       <h1>Blog</h1>
       <ul className={styles.posts}>
-        {getPosts().map((post) => (
+        {getPosts().reverse().map((post) => (
           <li key={post.slug}>
             <Link href={`/blog/${post.slug}`} className={styles.post}>
               <h2>{post.title}</h2>
