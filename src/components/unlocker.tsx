@@ -19,6 +19,7 @@ export function Unlocker() {
   const [locked, setLocked] = useState<LockedPhoto[]>([]);
   const [opened, setOpened] = useState<OpenedPhoto[]>([]);
   const [password, setPassword] = useState("");
+  const [visible, setVisible] = useState(false);
   const [problem, setProblem] = useState<string>();
   const [busy, setBusy] = useState(false);
   const [checking, setChecking] = useState(false);
@@ -70,6 +71,7 @@ export function Unlocker() {
     );
     setLocked(result.left);
     setPassword("");
+    if (!result.left.length) setVisible(false);
     setBusy(false);
     if (result.problem === "WRONG_PASSWORD" && locked.length > 1) {
       setProblem(
@@ -138,16 +140,23 @@ export function Unlocker() {
                 <p className={styles.name}>
                   {locked.length === 1 ? locked[0].name : `${count(locked.length)} to unlock`}
                 </p>
-                <TextField
-                  type="password"
-                  aria-label="Password"
-                  placeholder="Enter the password"
-                  autoComplete="off"
-                  autoFocus
-                  required
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                />
+                <div className={styles.password}>
+                  <TextField
+                    type={visible ? "text" : "password"}
+                    aria-label="Password"
+                    placeholder="Enter the password"
+                    autoComplete="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    autoFocus
+                    required
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                  />
+                  <GlassButton type="button" variant="clear" onClick={() => setVisible(!visible)}>
+                    {visible ? "Hide" : "Show"}
+                  </GlassButton>
+                </div>
               </>
             )}
             <div className={styles.actions}>
