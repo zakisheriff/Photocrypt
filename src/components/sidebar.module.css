@@ -338,22 +338,20 @@
     visibility: inherit;
   }
 
-  /* Everything but the bottom row glides in together. */
+  /* Everything fades in where it is, together with the blur. */
   .top,
   .sidebar > nav,
   .history {
     width: 230px;
     opacity: 0;
-    transform: translateX(-90px);
-    transition: var(--drawer-motion);
-    transition-property: opacity, transform;
+    transform: none;
+    transition: opacity var(--drawer-motion);
   }
 
   .open .top,
   .open > nav,
   .open .history {
     opacity: 1;
-    transform: none;
   }
 
   .name,
