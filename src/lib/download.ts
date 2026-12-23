@@ -3,20 +3,25 @@ import { getFile } from "./files.ts";
 import { lockedName, protectedName, uniqueNames } from "./names.ts";
 import type { Batch, Photo } from "./types.ts";
 
+export async function downloadPhotos(photos: Photo[], kind: Batch["kind"]) {
+  const blobs = await Promise.all(photos.map((photo) => getFile(photo.id, "protected")));
+  const isLock = kind === "face" || kind === "photo";
+  const files = photos.flatMap((photo, i) => {
+    const blob = blobs[i];
+    if (!blob) return [];
+    const name = isLock ? lockedName(photo.name) : protectedName(photo.name, photo.type);
+    return [new File([blob], name, { type: blob.type })];
+  });
+  await downloadFiles(files);
+}
+
 /**
  * Phones get the share sheet, which can save to the photo library.
- * Computers get a normal download.
+ * Computers get a normal download, as a zip when there are several files.
  */
-export async function downloadPhotos(photos: Photo[], kind: Batch["kind"] = "noise") {
-  const names = uniqueNames(
-    photos.map((photo) =>
-      kind === "noise" ? protectedName(photo.name, photo.type) : lockedName(photo.name),
-    ),
-  );
-  const blobs = await Promise.all(photos.map((photo) => getFile(photo.id, "protected")));
-  const files = blobs.flatMap((blob, i) =>
-    blob ? [new File([blob], names[i], { type: blob.type })] : [],
-  );
+export async function downloadFiles(chosen: File[]) {
+  const names = uniqueNames(chosen.map((file) => file.name));
+  const files = chosen.map((file, i) => new File([file], names[i], { type: file.type }));
   if (!files.length) return;
 
   if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files })) {
@@ -42,7 +47,7 @@ async function zipFiles(files: File[]): Promise<Blob> {
   });
 }
 
-export function saveAs(file: Blob, name: string) {
+function saveAs(file: Blob, name: string) {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(file);
   link.download = name;

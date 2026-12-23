@@ -1,37 +1,47 @@
 "use client";
 
 import { GlassButton, GlassCard } from "@zakisheriff/liquid-glass";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { saveAs } from "@/lib/download";
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
+import { downloadFiles } from "@/lib/download";
 import { explainProblem } from "@/lib/errors";
-import { isLocked, unlock } from "@/lib/locked-file";
+import { isLocked } from "@/lib/locked-file";
+import { createId } from "@/lib/names";
+import { unlockPhotos, type LockedPhoto, type OpenedPhoto } from "@/lib/unlock-photos";
 import { DownloadIcon, PlusIcon, UnlockIcon } from "./icons";
 import { Logo } from "./logo";
-import styles from "./unlocker.module.css";
 import { TextField } from "./text-field";
+import styles from "./unlocker.module.css";
 
-type Opened = { name: string; file: Blob; url: string };
+const count = (amount: number) => (amount === 1 ? "1 photo" : `${amount} photos`);
 
 export function Unlocker() {
   const picker = useRef<HTMLInputElement>(null);
-  const [locked, setLocked] = useState<{ name: string; bytes: Uint8Array }>();
+  const [locked, setLocked] = useState<LockedPhoto[]>([]);
+  const [opened, setOpened] = useState<OpenedPhoto[]>([]);
   const [password, setPassword] = useState("");
   const [problem, setProblem] = useState<string>();
   const [busy, setBusy] = useState(false);
-  const [opened, setOpened] = useState<Opened>();
 
-  useEffect(() => {
-    if (opened) return () => URL.revokeObjectURL(opened.url);
-  }, [opened]);
-
-  const choose = async (file?: File) => {
-    if (!file) return;
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    const good = isLocked(bytes);
-    setOpened(undefined);
-    setPassword("");
-    setLocked(good ? { name: file.name, bytes } : undefined);
-    setProblem(good ? undefined : "NOT_LOCKED");
+  const choose = async (files: File[]) => {
+    if (!files.length || busy) return;
+    const read = await Promise.all(
+      files.map(async (file) => ({
+        id: createId(),
+        name: file.name,
+        bytes: new Uint8Array(await file.arrayBuffer()),
+      })),
+    );
+    const good = read.filter(({ bytes }) => isLocked(bytes));
+    const bad = read.filter((photo) => !good.includes(photo));
+    // With nothing left to unlock, new photos start a new round.
+    if (good.length && !locked.length) setOpened([]);
+    setLocked((current) => [...current, ...good]);
+    if (!bad.length) setProblem(undefined);
+    else if (read.length === 1) setProblem(explainProblem("NOT_LOCKED"));
+    else {
+      const names = bad.map(({ name }) => name).join(", ");
+      setProblem(`These files have no locked photo inside, so they were left out: ${names}`);
+    }
   };
   const chooseFromPage = useEffectEvent(choose);
 
@@ -39,7 +49,7 @@ export function Unlocker() {
     const onDrag = (event: DragEvent) => event.preventDefault();
     const onDrop = (event: DragEvent) => {
       event.preventDefault();
-      void chooseFromPage(event.dataTransfer?.files[0]);
+      void chooseFromPage([...(event.dataTransfer?.files ?? [])]);
     };
     addEventListener("dragover", onDrag);
     addEventListener("drop", onDrop);
@@ -50,66 +60,79 @@ export function Unlocker() {
   }, []);
 
   const open = async () => {
-    if (!locked || busy) return;
     setBusy(true);
     setProblem(undefined);
-    try {
-      const { name, type, bytes } = await unlock(locked.bytes, password);
-      // Only ever treat the contents as a picture, whatever the file claims to be.
-      const file = new Blob([bytes], { type: /^image\/(?!svg)/.test(type) ? type : "" });
-      setOpened({ name, file, url: URL.createObjectURL(file) });
-      setPassword("");
-    } catch (error) {
-      setProblem(error instanceof Error ? error.message : "UNKNOWN");
-    }
+    const result = await unlockPhotos(locked, password, (photo) =>
+      setOpened((current) => [...current, photo]),
+    );
+    setLocked(result.left);
+    setPassword("");
     setBusy(false);
+    if (result.problem === "WRONG_PASSWORD" && locked.length > 1) {
+      setProblem(
+        `That password doesn't open ${count(result.left.length)}. Try another password for ${result.left.length === 1 ? "it" : "them"}.`,
+      );
+    } else if (result.problem) setProblem(explainProblem(result.problem));
   };
 
   return (
     <div className={styles.page}>
-      {opened ? (
-        // eslint-disable-next-line @next/next/no-img-element -- local file, nothing to optimize
-        <img className={styles.photo} src={opened.url} alt={opened.name} />
+      {opened.length > 0 ? (
+        <ul className={styles.photos}>
+          {opened.map((photo) => (
+            <Opened key={photo.id} photo={photo} single={opened.length === 1} />
+          ))}
+        </ul>
       ) : (
         <Logo size={88} />
       )}
-      <h1>{opened ? "Photo unlocked" : "Unlock a photo"}</h1>
+      <h1>
+        {opened.length === 0
+          ? "Unlock your photos"
+          : opened.length === 1
+            ? "Photo unlocked"
+            : `${opened.length} photos unlocked`}
+      </h1>
       <input
         ref={picker}
         type="file"
         accept="image/*"
+        multiple
         hidden
         onChange={(event) => {
-          void choose(event.target.files?.[0]);
+          void choose([...(event.target.files ?? [])]);
           event.target.value = "";
         }}
       />
-      {opened && (
+      {opened.length > 0 && (
         <div className={styles.actions}>
           <GlassButton
             variant="filled"
             icon={<DownloadIcon />}
-            onClick={() => saveAs(opened.file, opened.name)}
+            onClick={() => downloadFiles(opened.map(({ file }) => file))}
           >
-            Download original
+            {opened.length === 1 ? "Download Original" : "Download All"}
           </GlassButton>
-          <GlassButton onClick={() => picker.current?.click()}>Unlock another</GlassButton>
+          {locked.length === 0 && (
+            <GlassButton onClick={() => picker.current?.click()}>Unlock Another</GlassButton>
+          )}
         </div>
       )}
-      {!opened && (
+      {(locked.length > 0 || opened.length === 0) && (
         <div className={styles.card}>
           <GlassCard padding="10px" radius="32px">
             <form
               onSubmit={(event) => {
                 event.preventDefault();
-                void open();
+                if (locked.length && !busy) void open();
               }}
             >
-              {locked && (
+              {locked.length > 0 && (
                 <>
-                  <p className={styles.name}>{locked.name}</p>
+                  <p className={styles.name}>
+                    {locked.length === 1 ? locked[0].name : `${count(locked.length)} to unlock`}
+                  </p>
                   <TextField
-                    key={locked.name}
                     type="password"
                     aria-label="Password"
                     placeholder="Enter the password"
@@ -124,15 +147,16 @@ export function Unlocker() {
               <div className={styles.actions}>
                 <GlassButton
                   type="button"
-                  variant={locked ? "clear" : "filled"}
+                  variant={locked.length ? "clear" : "filled"}
                   icon={<PlusIcon />}
+                  disabled={busy}
                   onClick={() => picker.current?.click()}
                 >
-                  {locked ? "Choose another" : "Choose a locked photo"}
+                  {locked.length ? "Add More" : "Choose Locked Photos"}
                 </GlassButton>
-                {locked && (
+                {locked.length > 0 && (
                   <GlassButton type="submit" variant="filled" icon={<UnlockIcon />} disabled={busy}>
-                    {busy ? "Unlocking" : "Unlock"}
+                    {busy ? "Unlocking" : locked.length === 1 ? "Unlock" : "Unlock All"}
                   </GlassButton>
                 )}
               </div>
@@ -142,14 +166,42 @@ export function Unlocker() {
       )}
       {problem && (
         <p className={styles.problem} role="alert">
-          {explainProblem(problem)}
+          {problem}
         </p>
       )}
       <p className={styles.about}>
-        {opened
-          ? "This is the exact original. Anyone who can see it can also screenshot it, so only share the password with people you trust."
-          : "Unlocking happens in your browser. The photo and password are never uploaded."}
+        {opened.length
+          ? "These are the exact originals. Anyone who can see them can also screenshot them, so only share the password with people you trust."
+          : "Unlocking happens in your browser. Your photos and password are never uploaded."}
       </p>
     </div>
+  );
+}
+
+function Opened({ photo: { file }, single }: { photo: OpenedPhoto; single: boolean }) {
+  // Setting the address with the element keeps it valid for as long as it is shown.
+  const showPhoto = useCallback(
+    (image: HTMLImageElement) => {
+      const url = URL.createObjectURL(file);
+      image.src = url;
+      return () => URL.revokeObjectURL(url);
+    },
+    [file],
+  );
+  return (
+    <li className={single ? styles.single : undefined}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- local file, nothing to optimize */}
+      <img ref={showPhoto} alt={file.name} />
+      {!single && (
+        <GlassButton
+          className={styles.download}
+          icon={<DownloadIcon />}
+          aria-label={`Download ${file.name}`}
+          onClick={() => downloadFiles([file])}
+        >
+          Download
+        </GlassButton>
+      )}
+    </li>
   );
 }
