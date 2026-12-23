@@ -3,20 +3,22 @@
 }
 
 @media (max-width: 700px) {
+  /* Keeps space for the bar at the end of the page. */
   .tabs {
-    position: sticky;
-    z-index: 8;
-    bottom: 0;
     display: block;
+    flex: none;
     height: var(--tabs-height);
-    pointer-events: none;
   }
 
   /* The space above is for the pill, which grows when pressed. */
   .tabs .bar {
     --lg-agent-fade: color-mix(in srgb, var(--page) 96%, transparent);
-    height: 100%;
+    position: fixed;
+    z-index: 8;
+    inset: auto 0 0;
+    height: var(--tabs-height);
     padding-top: 8px;
+    pointer-events: none;
   }
 
   /* There is nothing to type here, so only the tabs show. */
@@ -45,8 +47,14 @@
     top: -40px;
   }
 
+  /* One blur instead of three, because phones redraw each of them on every frame of a scroll. */
+  .tabs .bar :global(.lg-agent__fade) > i:not(:last-child) {
+    display: none;
+  }
+
   /* Full strength by the top of the bar. */
   .tabs .bar :global(.lg-agent__fade) > i:last-child {
+    --b: 12px;
     --from: 5%;
     --to: 34%;
     background: linear-gradient(transparent, var(--lg-agent-fade) 34%);
