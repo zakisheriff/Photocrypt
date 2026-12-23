@@ -259,6 +259,8 @@ npm run lint
 - **Multiple Photos** — Add, drop or paste as many as you like
 - **Downloads** — Save one photo, or all of them as a zip
 - **Local History** — Past photos stay in your browser until you delete them, and you can rename them
+- **Living 0s and 1s** — Light flows through tiny digits while photos and videos lock and unlock
+- **ChatGPT and Gemini Prompt** — Copy a prompt with the code to unlock a photo in a chat. The AI company then gets the photo and its password, so never use it for sensitive photos
 - **Installable App** — Press Download App on Android, iPhone, iPad or a computer, and lock and unlock photos without internet
 - **Blog** — Posts on how Photocrypt works and its limits
 - **Easy to Find** — Sitemap, structured data and `llms.txt` for search engines and AI assistants
