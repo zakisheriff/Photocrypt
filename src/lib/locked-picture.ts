@@ -19,7 +19,7 @@ import {
 const DETAILS = 8 * 2;
 const TAG = 16;
 /** Small faces have little room, so a strip of digits is added to reach this many. */
-const FEWEST_DIGITS = 200;
+const FEWEST_DIGITS = 260;
 /** Pixels around the digits that are replaced when unlocking, and saved when locking. */
 const REPLACED = 6;
 const SAVED = 14;
@@ -86,12 +86,20 @@ export async function drawLocked(photo: ImageBitmap, password: string, faces: Bo
   return canvas;
 }
 
+const toName = (bytes: Uint8Array) => Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+
 /** Look for a locked photo in a file, and return a way to open it. */
 export async function findLocked(
   file: File,
-): Promise<((password: string) => Promise<OriginalPhoto>) | undefined> {
+): Promise<{ photo: string; open: (password: string) => Promise<OriginalPhoto> } | undefined> {
   const bytes = new Uint8Array(await file.arrayBuffer());
-  if (isLocked(bytes)) return (password) => unlock(bytes, password);
+  if (isLocked(bytes)) {
+    const hash = await crypto.subtle.digest("SHA-256", bytes);
+    return {
+      photo: toName(new Uint8Array(hash, 0, SALT)),
+      open: (password) => unlock(bytes, password),
+    };
+  }
 
   const bitmap = await createImageBitmap(file);
   const scale = Math.min(1, LONGEST_READ / Math.max(bitmap.width, bitmap.height));
@@ -109,8 +117,8 @@ export async function findLocked(
   const found = readMessage({ data: gray, width: canvas.width, height: canvas.height });
   if (!found) return undefined;
 
-  return async (password) => {
-    const { message, grid, digits } = found;
+  const { message, grid, digits } = found;
+  const open = async (password: string) => {
     const key = await makeKey(password, message.slice(0, SALT), ROUNDS);
     const plain = await crypto.subtle.decrypt(SETTINGS, key, message.slice(SALT)).catch(() => {
       throw new Error("WRONG_PASSWORD");
@@ -151,6 +159,7 @@ export async function findLocked(
       bytes: new Uint8Array(await photo.arrayBuffer()),
     };
   };
+  return { photo: toName(message.subarray(0, SALT)), open };
 }
 
 type Size = { width: number; height: number };

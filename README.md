@@ -214,7 +214,8 @@ npm run lint
 
 - **Lock Photo** — Hide the whole photo behind a password
 - **Lock Face** — Hide only the faces you mark
-- **Suggested Passwords** — Get a strong password with one tap
+- **Random Passwords** — Press the dice for a strong password
+- **Wrong Password Waits** — Every three wrong tries on a photo bring a longer wait in that browser
 - **Unlock Page** — Open locked files, compressed copies and screenshots, many at a time
 - **Multiple Photos** — Add, drop or paste as many as you like
 - **Downloads** — Save one photo, or all of them as a zip

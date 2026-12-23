@@ -2,6 +2,8 @@ import type { OriginalPhoto } from "./locked-file.ts";
 
 export type LockedPhoto = {
   id: string;
+  /** The same for every copy of a locked photo, to count wrong passwords. */
+  photo?: string;
   name: string;
   open: (password: string) => Promise<OriginalPhoto>;
 };

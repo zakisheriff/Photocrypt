@@ -2,6 +2,7 @@
 
 import { GlassButton } from "@zakisheriff/liquid-glass";
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
+import { countWrong, forgetWrong, waitFor } from "@/lib/attempts";
 import { downloadFiles } from "@/lib/download";
 import { explainProblem } from "@/lib/errors";
 import { findLocked } from "@/lib/locked-picture";
@@ -12,6 +13,10 @@ import { Logo } from "./logo";
 import { TextField } from "./text-field";
 import styles from "./unlocker.module.css";
 
+const shortestWait = (photos: LockedPhoto[]) =>
+  photos.length ? Math.min(...photos.map(({ photo }) => (photo ? waitFor(photo) : 0))) : 0;
+const clock = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 const count = (amount: number) => (amount === 1 ? "1 photo" : `${amount} photos`);
 
 export function Unlocker() {
@@ -23,6 +28,14 @@ export function Unlocker() {
   const [problem, setProblem] = useState<string>();
   const [busy, setBusy] = useState(false);
   const [checking, setChecking] = useState(false);
+  /** Seconds until another password can be tried. */
+  const [wait, setWait] = useState(0);
+
+  useEffect(() => {
+    if (!wait) return;
+    const timer = setTimeout(() => setWait(shortestWait(locked)), 1000);
+    return () => clearTimeout(timer);
+  }, [wait, locked]);
 
   const choose = async (files: File[]) => {
     if (!files.length || busy || checking) return;
@@ -32,14 +45,15 @@ export function Unlocker() {
     const bad: File[] = [];
     // One at a time, because searching a picture takes a lot of memory.
     for (const file of files) {
-      const open = await findLocked(file).catch(() => undefined);
-      if (open) good.push({ id: createId(), name: file.name, open });
+      const found = await findLocked(file).catch(() => undefined);
+      if (found) good.push({ id: createId(), name: file.name, ...found });
       else bad.push(file);
     }
     setChecking(false);
     // With nothing left to unlock, new photos start a new round.
     if (good.length && !locked.length) setOpened([]);
     setLocked((current) => [...current, ...good]);
+    setWait(shortestWait([...locked, ...good]));
     if (!bad.length) setProblem(undefined);
     else if (files.length === 1) setProblem(explainProblem("NOT_LOCKED"));
     else {
@@ -66,12 +80,22 @@ export function Unlocker() {
   const open = async () => {
     setBusy(true);
     setProblem(undefined);
-    const result = await unlockPhotos(locked, password, (photo) =>
+    const ready = locked.filter(({ photo }) => !photo || !waitFor(photo));
+    const result = await unlockPhotos(ready, password, (photo) =>
       setOpened((current) => [...current, photo]),
     );
-    setLocked(result.left);
+    const left = locked.filter((photo) => !ready.includes(photo) || result.left.includes(photo));
+    // A password that opens some of the photos is no guess, so the others don't count it.
+    const isWrong = result.problem === "WRONG_PASSWORD" && result.left.length === ready.length;
+    for (const one of ready) {
+      if (!one.photo) continue;
+      if (!result.left.includes(one)) forgetWrong(one.photo);
+      else if (isWrong) countWrong(one.photo);
+    }
+    setLocked(left);
+    setWait(shortestWait(left));
     setPassword("");
-    if (!result.left.length) setVisible(false);
+    if (!left.length) setVisible(false);
     setBusy(false);
     if (result.problem === "WRONG_PASSWORD" && locked.length > 1) {
       setProblem(
@@ -132,7 +156,7 @@ export function Unlocker() {
           <form
             onSubmit={(event) => {
               event.preventDefault();
-              if (locked.length && !busy) void open();
+              if (locked.length && !busy && !wait) void open();
             }}
           >
             {locked.length > 0 && (
@@ -163,6 +187,7 @@ export function Unlocker() {
               <GlassButton
                 type="button"
                 variant={locked.length ? "clear" : "filled"}
+                tint="var(--unlock)"
                 icon={<PlusIcon />}
                 disabled={busy || checking}
                 onClick={() => picker.current?.click()}
@@ -170,7 +195,13 @@ export function Unlocker() {
                 {checking ? "Checking" : locked.length ? "Add More" : "Choose Locked Photos"}
               </GlassButton>
               {locked.length > 0 && (
-                <GlassButton type="submit" variant="filled" icon={<UnlockIcon />} disabled={busy}>
+                <GlassButton
+                  type="submit"
+                  variant="filled"
+                  tint="var(--unlock)"
+                  icon={<UnlockIcon />}
+                  disabled={busy || wait > 0}
+                >
                   {busy ? "Unlocking" : locked.length === 1 ? "Unlock" : "Unlock All"}
                 </GlassButton>
               )}
@@ -183,6 +214,7 @@ export function Unlocker() {
           {problem}
         </p>
       )}
+      {wait > 0 && <p className={styles.problem}>Too many wrong tries. Try again in {clock(wait)}.</p>}
       {opened.length === 0 && (
         <p className={styles.about}>
           Unlocking happens in your browser. Your photos and password are never uploaded.
