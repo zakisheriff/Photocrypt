@@ -217,6 +217,17 @@
   width: 44px;
   height: 44px;
   place-items: center;
+  transition: color 0.15s ease;
+}
+
+/* Only the icon changes color, because a circle would fill one end of the pill. */
+.tools > a:hover {
+  color: var(--muted);
+}
+
+.tools > button:hover {
+  background: none;
+  color: var(--danger);
 }
 
 .row {
