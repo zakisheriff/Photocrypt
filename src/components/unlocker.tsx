@@ -1,6 +1,6 @@
 "use client";
 
-import { GlassButton, GlassCard } from "@zakisheriff/liquid-glass";
+import { GlassButton } from "@zakisheriff/liquid-glass";
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 import { downloadFiles } from "@/lib/download";
 import { explainProblem } from "@/lib/errors";
@@ -120,48 +120,46 @@ export function Unlocker() {
       )}
       {(locked.length > 0 || opened.length === 0) && (
         <div className={styles.card}>
-          <GlassCard padding="10px" radius="32px">
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                if (locked.length && !busy) void open();
-              }}
-            >
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (locked.length && !busy) void open();
+            }}
+          >
+            {locked.length > 0 && (
+              <>
+                <p className={styles.name}>
+                  {locked.length === 1 ? locked[0].name : `${count(locked.length)} to unlock`}
+                </p>
+                <TextField
+                  type="password"
+                  aria-label="Password"
+                  placeholder="Enter the password"
+                  autoComplete="off"
+                  autoFocus
+                  required
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                />
+              </>
+            )}
+            <div className={styles.actions}>
+              <GlassButton
+                type="button"
+                variant={locked.length ? "clear" : "filled"}
+                icon={<PlusIcon />}
+                disabled={busy}
+                onClick={() => picker.current?.click()}
+              >
+                {locked.length ? "Add More" : "Choose Locked Photos"}
+              </GlassButton>
               {locked.length > 0 && (
-                <>
-                  <p className={styles.name}>
-                    {locked.length === 1 ? locked[0].name : `${count(locked.length)} to unlock`}
-                  </p>
-                  <TextField
-                    type="password"
-                    aria-label="Password"
-                    placeholder="Enter the password"
-                    autoComplete="off"
-                    autoFocus
-                    required
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                  />
-                </>
-              )}
-              <div className={styles.actions}>
-                <GlassButton
-                  type="button"
-                  variant={locked.length ? "clear" : "filled"}
-                  icon={<PlusIcon />}
-                  disabled={busy}
-                  onClick={() => picker.current?.click()}
-                >
-                  {locked.length ? "Add More" : "Choose Locked Photos"}
+                <GlassButton type="submit" variant="filled" icon={<UnlockIcon />} disabled={busy}>
+                  {busy ? "Unlocking" : locked.length === 1 ? "Unlock" : "Unlock All"}
                 </GlassButton>
-                {locked.length > 0 && (
-                  <GlassButton type="submit" variant="filled" icon={<UnlockIcon />} disabled={busy}>
-                    {busy ? "Unlocking" : locked.length === 1 ? "Unlock" : "Unlock All"}
-                  </GlassButton>
-                )}
-              </div>
-            </form>
-          </GlassCard>
+              )}
+            </div>
+          </form>
         </div>
       )}
       {problem && (
@@ -169,11 +167,11 @@ export function Unlocker() {
           {problem}
         </p>
       )}
-      <p className={styles.about}>
-        {opened.length
-          ? "These are the exact originals. Anyone who can see them can also screenshot them, so only share the password with people you trust."
-          : "Unlocking happens in your browser. Your photos and password are never uploaded."}
-      </p>
+      {opened.length === 0 && (
+        <p className={styles.about}>
+          Unlocking happens in your browser. Your photos and password are never uploaded.
+        </p>
+      )}
     </div>
   );
 }
