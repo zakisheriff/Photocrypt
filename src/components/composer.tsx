@@ -6,7 +6,7 @@ import { suggestPassword } from "@/lib/password";
 import type { Protection, StagedPhoto } from "@/lib/types";
 import styles from "./composer.module.css";
 import { FaceDialog } from "./face-dialog";
-import { CloseIcon, PlusIcon, UpIcon } from "./icons";
+import { CloseIcon, DiceIcon, PlusIcon, UpIcon } from "./icons";
 import { TextField } from "./text-field";
 
 const KINDS: { kind: Protection["kind"]; label: string }[] = [
@@ -69,28 +69,33 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
             />
+            {password && (
+              <GlassButton type="button" variant="clear" onClick={() => setVisible(!visible)}>
+                {visible ? "Hide" : "Show"}
+              </GlassButton>
+            )}
             <GlassButton
               type="button"
               variant="clear"
+              icon={<DiceIcon />}
+              aria-label="Make a random password"
+              title="Make a random password"
               onClick={() => {
-                if (password) return setVisible(!visible);
                 setPassword(suggestPassword());
                 setVisible(true);
               }}
-            >
-              {password ? (visible ? "Hide" : "Show") : "Suggest One"}
-            </GlassButton>
+            />
           </div>
         )}
         <div className={styles.row}>
           <GlassButton
-            variant="filled"
+            variant={photos.length ? "clear" : "filled"}
             className={styles.add}
             icon={<PlusIcon />}
             onClick={() => picker.current?.click()}
             type="button"
           >
-            {photos.length ? "Add More" : "Add Photos"}
+            {photos.length ? "Add More" : "Lock Photos"}
           </GlassButton>
           <input
             ref={picker}

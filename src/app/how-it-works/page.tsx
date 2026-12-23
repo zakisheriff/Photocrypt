@@ -63,7 +63,7 @@ export default function HowItWorksPage() {
         <li>With Lock face, everything outside the boxes stays visible and can still be edited.</li>
         <li>AI can invent a new face in the empty space. It just can&apos;t get yours from this photo.</li>
         <li>It can&apos;t protect other photos of you that are already online.</li>
-        <li>A weak password can be guessed. Use the suggested one if you can.</li>
+        <li>A weak password can be guessed. Press the dice for a strong one.</li>
         <li>If you forget the password, nobody can open the locked file for you.</li>
       </ul>
 
