@@ -91,6 +91,10 @@
     justify-content: space-between;
   }
 
+  .add {
+    flex: 1;
+  }
+
   .kind {
     order: 1;
     width: 100%;

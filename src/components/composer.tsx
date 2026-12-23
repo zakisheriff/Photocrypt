@@ -86,6 +86,7 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
           <div className={styles.row}>
             <GlassButton
               variant="clear"
+              className={styles.add}
               icon={<PlusIcon />}
               onClick={() => picker.current?.click()}
               type="button"
@@ -110,14 +111,15 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
               value={KINDS.findIndex((option) => option.kind === kind)}
               onChange={(index) => setKind(KINDS[index].kind)}
             />
-            <GlassButton
-              type="submit"
-              variant="filled"
-              icon={<UpIcon />}
-              disabled={photos.length === 0}
-              aria-label="Lock Photos"
-              title="Lock Photos"
-            />
+            {photos.length > 0 && (
+              <GlassButton
+                type="submit"
+                variant="filled"
+                icon={<UpIcon />}
+                aria-label="Lock Photos"
+                title="Lock Photos"
+              />
+            )}
           </div>
         </form>
       </GlassCard>
