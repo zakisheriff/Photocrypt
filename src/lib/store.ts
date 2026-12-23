@@ -8,11 +8,13 @@ import type { Batch, Photo, Protection, Session, StagedPhoto } from "./types.ts"
 type State = {
   sessions: Session[];
   activeId: string | null;
+  /** Goes up each time someone starts over, so photos not locked yet are cleared. */
+  fresh: number;
   /** The browser refused to save, so history will be lost on closing the page. */
   cannotSave: boolean;
 };
 
-const empty: State = { sessions: [], activeId: null, cannotSave: false };
+const empty: State = { sessions: [], activeId: null, fresh: 0, cannotSave: false };
 let state = empty;
 let loading: Promise<void> | undefined;
 /** Passwords by batch, kept only until the page closes and never saved. */
@@ -70,8 +72,9 @@ function save(work: Promise<void>) {
   work.catch(() => update({ cannotSave: true }));
 }
 
+/** Open past photos, or start over with none. */
 export function openSession(id: string | null) {
-  update({ activeId: id });
+  update({ activeId: id, fresh: id ? state.fresh : state.fresh + 1 });
 }
 
 /** Add photos to the open session, or start a new one, and protect them. */

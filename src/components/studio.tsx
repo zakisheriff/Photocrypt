@@ -12,6 +12,11 @@ import { Logo } from "./logo";
 import styles from "./studio.module.css";
 
 export function Studio() {
+  const { fresh } = useStore();
+  return <Workspace key={fresh} />;
+}
+
+function Workspace() {
   const { sessions, activeId } = useStore();
   const [photos, setPhotos] = useState<StagedPhoto[]>([]);
   const [dragging, setDragging] = useState(false);
