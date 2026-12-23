@@ -45,7 +45,7 @@ Photocrypt's mission is to be:
 
 - **A completely free protection tool** — no paywalls, no subscriptions
 - **A private, on-device website** where photos are never uploaded
-- **A simple experience** that anyone can use without knowing how AI works
+- **A simple experience** that anyone can use without knowing about encryption
 
 ---
 
@@ -59,16 +59,35 @@ Photocrypt lets you **hide a face, or the whole photo, before it is shared**. So
 ## 🎨 Apple-Inspired "Liquid Glass" Design
 
 - **Real Liquid Glass**  
-  Buttons, the photo composer, sheets and text fields use [@zakisheriff/liquid-glass](https://github.com/zakisheriff/Liquid-Glass).
+  Buttons, switches between options, pop-up sheets and text fields use [@zakisheriff/liquid-glass](https://github.com/zakisheriff/Liquid-Glass).
 
 - **Familiar Chat Layout**  
-  Add photos, get locked photos back, and find past ones in the sidebar.
+  Add photos, get locked photos back, and find past ones in the sidebar. On phones, the page slides aside to show the menu.
 
 - **Made of 0s and 1s**  
   Hidden areas are filled with 0s and 1s, just like the logo.
 
 - **Works Everywhere**  
   Made for phones, tablets and desktops, in light and dark mode.
+
+---
+
+## 🪄 How to Use It
+
+### Lock a Photo
+
+1. Open [photocrypt.theatom.lk](https://photocrypt.theatom.lk) and add one or more photos
+2. Keep **Lock Photo** to hide everything, or choose **Lock Face** and mark each face
+3. Choose a password, or let Photocrypt suggest one
+4. Press the arrow and download the locked photo
+
+### Unlock a Photo
+
+1. Open the [Unlock page](https://photocrypt.theatom.lk/unlock) and add the locked files
+2. Enter the password
+3. Download the originals
+
+Send locked photos as files or documents, because social apps usually remove the encrypted original.
 
 ---
 
@@ -131,16 +150,19 @@ Photocrypt/
 ├── public/
 │   └── icons/                  # App icons
 ├── src/
-│   ├── app/                    # Pages, favicon and web app manifest
+│   ├── app/                    # Pages, icons, sitemap and share image
 │   │   ├── blog/               # Shows the posts in blogs/
-│   │   ├── how-it-works/       # Plain-language explanation
+│   │   ├── how-it-works/       # Plain-language explanation and questions
+│   │   ├── llms.txt/           # Summary for AI assistants
 │   │   └── unlock/             # Opens locked photos
 │   ├── components/             # Composer, face marking, unlock page, sidebar
 │   └── lib/                    # Locking, history and downloads
+│       ├── faq.ts              # Questions and answers
 │       ├── locked-file.ts      # Encrypts the original into a PNG
 │       ├── lock-photo.ts       # Replaces faces with 0s and 1s
+│       ├── site.ts             # Site address and page details
 │       └── unlock-photos.ts    # Tries one password on many photos
-└── tests/                      # Locking and helper tests
+└── tests/                      # Locking, blog and search tests
 ```
 
 ---
@@ -185,8 +207,9 @@ npm run lint
 
 ## 🎯 Key Features
 
-✅ **Lock Face** — Hide one or more faces behind a password  
 ✅ **Lock Photo** — Hide the whole photo behind a password  
+✅ **Lock Face** — Hide only the faces you mark  
+✅ **Suggested Passwords** — Get a strong password with one tap  
 ✅ **Unlock Page** — Get the exact originals back, many at a time  
 ✅ **Multiple Photos** — Add, drop or paste as many as you like  
 ✅ **Downloads** — Save one photo, or all of them as a zip  
@@ -204,6 +227,7 @@ npm run lint
 - **Web Crypto** — Encrypts locked photos
 - **IndexedDB** — History in the browser
 - **fflate** — Zip downloads
+- **react-markdown** — Blog posts
 - **Vercel Web Analytics** — Page visits
 
 ---
@@ -215,6 +239,8 @@ The website is fully static and needs no database or environment variables.
 1. Import the repository on [Vercel](https://vercel.com)
 2. Keep the default Next.js settings
 3. Deploy
+
+For your own copy, change the address in `src/lib/site.ts` so search engines and shared links point to your site.
 
 Serve it over HTTPS, because browsers only allow encryption on secure sites.
 
