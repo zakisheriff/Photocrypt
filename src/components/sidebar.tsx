@@ -4,6 +4,7 @@ import { GlassButton, GlassCard } from "@zakisheriff/liquid-glass";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { askToInstall, useInstallWay } from "@/lib/install";
 import { SITE } from "@/lib/site";
 import { openSession, removeSessions, useStore } from "@/lib/store";
 import type { Session } from "@/lib/types";
@@ -14,11 +15,13 @@ import {
   GitHubIcon,
   HelpIcon,
   HomeIcon,
+  InstallIcon,
   NewIcon,
   SidebarIcon,
   TrashIcon,
   UnlockIcon,
 } from "./icons";
+import { InstallAlert } from "./install-alert";
 import { Logo } from "./logo";
 import styles from "./sidebar.module.css";
 
@@ -32,6 +35,8 @@ export function Sidebar({ open, setOpen }: Props) {
   const router = useRouter();
   const [deleting, setDeleting] = useState<Session[]>([]);
   const [confirming, setConfirming] = useState(false);
+  const installWay = useInstallWay();
+  const [installing, setInstalling] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -127,6 +132,17 @@ export function Sidebar({ open, setOpen }: Props) {
             <BlogIcon />
             <span>Blog</span>
           </Link>
+          {installWay && (
+            <button
+              type="button"
+              className={styles.item}
+              title="Install App"
+              onClick={() => (installWay === "prompt" ? askToInstall() : setInstalling(true))}
+            >
+              <InstallIcon />
+              <span>Install App</span>
+            </button>
+          )}
         </nav>
         <section className={styles.history}>
           <h2>History</h2>
@@ -192,6 +208,7 @@ export function Sidebar({ open, setOpen }: Props) {
           onClick={() => show(null)}
         />
       </div>
+      <InstallAlert way={installWay} open={installing} onClose={() => setInstalling(false)} />
       <DeleteAlert
         sessions={deleting}
         open={confirming}

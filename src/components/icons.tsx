@@ -39,6 +39,13 @@ export const BlogIcon = () => (
   </Icon>
 );
 
+export const InstallIcon = () => (
+  <Icon>
+    <rect x="5" y="2.8" width="10" height="14.4" rx="2.4" />
+    <path d="M10 6.2v5.6M7.8 9.7l2.2 2.2 2.2-2.2M8.8 14.6h2.4" />
+  </Icon>
+);
+
 export const MenuIcon = () => (
   <Icon>
     <path d="M3.5 7h13" />
