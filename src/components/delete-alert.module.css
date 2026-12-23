@@ -23,9 +23,18 @@
   animation: appear 0.2s ease;
 }
 
-/* The card fades by itself, because fading the whole alert would turn off its glass. */
-.card {
+/* The card itself never fades: that would turn off its blur until the end. Its glass, words and
+   shadow fade instead. */
+.card::before {
+  animation: appear 0.12s ease;
+}
+
+.content {
   animation: appear 0.2s ease;
+}
+
+.card {
+  animation: lift 0.2s ease;
 }
 
 .closing[open] {
@@ -33,8 +42,13 @@
 }
 
 .closing::backdrop,
-.closing .card {
+.closing .card::before,
+.closing .content {
   animation: disappear 0.18s ease forwards;
+}
+
+.closing .card {
+  animation: drop 0.18s ease forwards;
 }
 
 .content {
@@ -102,6 +116,18 @@
   }
 }
 
+@keyframes lift {
+  from {
+    box-shadow: none;
+  }
+}
+
+@keyframes drop {
+  to {
+    box-shadow: none;
+  }
+}
+
 @keyframes appear {
   from {
     opacity: 0;
@@ -117,7 +143,9 @@
 @media (prefers-reduced-motion: reduce) {
   .alert[open],
   .alert::backdrop,
-  .card {
+  .card,
+  .card::before,
+  .content {
     animation-duration: 0.01ms;
   }
 }
