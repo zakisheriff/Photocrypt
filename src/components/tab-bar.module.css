@@ -35,13 +35,6 @@
     height: 24px;
   }
 
-  /* Safari tears the icons when it bends them, so there they are only enlarged. */
-  @supports (font: -apple-system-body) {
-    .tabs .bar :global(.lg-mirror__viewport) {
-      filter: none !important;
-    }
-  }
-
   /* The blur starts above the bar, so the page fades into it softly. */
   .tabs .bar :global(.lg-agent__fade) {
     top: -40px;
