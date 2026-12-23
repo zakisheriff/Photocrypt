@@ -62,7 +62,32 @@
   bottom: 0;
   margin-top: 24px;
   padding: 28px 0 calc(16px + env(safe-area-inset-bottom));
-  background: linear-gradient(transparent, var(--page) 55%);
+  pointer-events: none;
+}
+
+.start > * {
+  pointer-events: auto;
+}
+
+/* The page scrolls under the button and blurs more the lower it gets. */
+.start::before,
+.start::after {
+  position: absolute;
+  z-index: -1;
+  inset: -28px -20px 0;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  -webkit-mask-image: linear-gradient(transparent, #000 45%);
+  mask-image: linear-gradient(transparent, #000 45%);
+  content: "";
+}
+
+.start::after {
+  background: linear-gradient(transparent 30%, color-mix(in srgb, var(--page) 97%, transparent) 80%);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  -webkit-mask-image: linear-gradient(transparent 25%, #000 75%);
+  mask-image: linear-gradient(transparent 25%, #000 75%);
 }
 
 /* On phones the tab bar is below. */
@@ -73,6 +98,6 @@
 
   .start {
     bottom: var(--tabs-height);
-    padding-bottom: 4px;
+    padding-bottom: 7px;
   }
 }
