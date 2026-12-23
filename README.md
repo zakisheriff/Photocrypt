@@ -245,7 +245,7 @@ npm run lint
 - **Unlock Page** — Open locked files, compressed copies and screenshots, many at a time
 - **Multiple Photos** — Add, drop or paste as many as you like
 - **Downloads** — Save one photo, or all of them as a zip
-- **Local History** — Past photos stay in your browser until you delete them
+- **Local History** — Past photos stay in your browser until you delete them, and you can rename them
 - **Installable App** — Add it to Android, iPhone, iPad or a computer, and lock and unlock photos without internet
 - **Blog** — Posts on how Photocrypt works and its limits
 - **Easy to Find** — Sitemap, structured data and `llms.txt` for search engines and AI assistants

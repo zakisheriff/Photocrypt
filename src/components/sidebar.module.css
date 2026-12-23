@@ -220,15 +220,32 @@
 
 .row .item span {
   overflow: hidden;
-  padding-right: 32px;
+  padding-right: 72px;
   text-overflow: ellipsis;
 }
 
-.row .delete {
+.actions {
   position: absolute;
   top: 0;
   right: 0;
+  display: flex;
   color: var(--muted);
+}
+
+.actions > :hover {
+  color: var(--ink);
+}
+
+.rename {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 24px;
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  background: transparent;
+  color: var(--ink);
 }
 
 .row .delete:hover {
@@ -236,13 +253,18 @@
 }
 
 @media (hover: hover) {
-  .row .delete {
+  .actions {
     opacity: 0;
   }
 
-  .row:hover .delete,
-  .row .delete:focus-visible {
+  .row:hover .actions,
+  .actions:focus-within {
     opacity: 1;
+  }
+
+  /* Names use the whole row until the buttons show. */
+  .row:not(:hover, :focus-within) .item span {
+    padding-right: 0;
   }
 }
 
@@ -357,8 +379,13 @@
     font-size: 0.875rem;
   }
 
-  .row .delete {
+  .actions > * {
     height: 38px;
+  }
+
+  /* Room for the name beside its two buttons. */
+  .history {
+    width: min(290px, 100%);
   }
 
   .bottom {

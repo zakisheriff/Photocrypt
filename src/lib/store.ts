@@ -173,6 +173,16 @@ function updatePhoto(sessionId: string, photoId: string, changes: Partial<Photo>
   });
 }
 
+/** Give past photos a new name in the history. An empty name keeps the old one. */
+export function renameSession(id: string, name: string) {
+  const title = name.trim();
+  const session = state.sessions.find((session) => session.id === id);
+  if (!session || !title || title === session.title) return;
+  const renamed = { ...session, title };
+  update({ sessions: state.sessions.map((session) => (session.id === id ? renamed : session)) });
+  save(saveSession(renamed));
+}
+
 export function removeSessions(sessions: Session[]) {
   const ids = new Set(sessions.map((session) => session.id));
   for (const photo of sessions.flatMap((s) => s.batches.flatMap((batch) => batch.photos))) {

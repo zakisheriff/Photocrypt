@@ -97,6 +97,12 @@ export const TrashIcon = () => (
   </Icon>
 );
 
+export const RenameIcon = () => (
+  <Icon>
+    <path d="M12.9 4.2a1.7 1.7 0 0 1 2.5 0l.4.4a1.7 1.7 0 0 1 0 2.5l-8.6 8.6-3.6.7.7-3.6zM11.4 5.7l2.9 2.9" />
+  </Icon>
+);
+
 export const RetryIcon = () => (
   <Icon>
     <path d="M16.5 10a6.5 6.5 0 1 1-2-4.7l2 1.9" />

@@ -6,9 +6,10 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { askToInstall, useInstallWay } from "@/lib/install";
 import { SITE } from "@/lib/site";
-import { openSession, removeSessions, useStore } from "@/lib/store";
+import { openSession, removeSessions, renameSession, useStore } from "@/lib/store";
 import type { Session } from "@/lib/types";
 import { DeleteAlert } from "./delete-alert";
+import { HistoryRow } from "./history-row";
 import { IconButton } from "./icon-button";
 import {
   BlogIcon,
@@ -153,22 +154,14 @@ export function Sidebar({ open, setOpen }: Props) {
           )}
           <ul>
             {sessions.map((session) => (
-              <li key={session.id} className={styles.row}>
-                <button
-                  type="button"
-                  className={`${styles.item} ${pathname === "/" && session.id === activeId ? styles.current : ""}`}
-                  onClick={() => show(session.id)}
-                >
-                  <span>{session.title}</span>
-                </button>
-                <IconButton
-                  label={`Delete ${session.title}`}
-                  className={styles.delete}
-                  onClick={() => askToDelete([session])}
-                >
-                  <TrashIcon />
-                </IconButton>
-              </li>
+              <HistoryRow
+                key={session.id}
+                session={session}
+                current={pathname === "/" && session.id === activeId}
+                onOpen={() => show(session.id)}
+                onRename={(title) => renameSession(session.id, title)}
+                onDelete={() => askToDelete([session])}
+              />
             ))}
           </ul>
         </section>
