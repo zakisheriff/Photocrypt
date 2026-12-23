@@ -53,7 +53,7 @@ export const FAQ = [
   {
     question: "Can I download Photocrypt as an app?",
     answer:
-      "Yes, on Android, iPhone, iPad and computers. Press Download App on the home page or in the menu. On iPhone and iPad, open your browser's menu, tap Share, then View More and Add to Home Screen. After you open the installed app once, it can lock and unlock photos without internet.",
+      "Yes, on Android, iPhone, iPad and computers. Press Download App on the home page or in the menu. On iPhone and iPad, open your browser's menu, tap Share, View More, Add to Home Screen, then Add. After you open the installed app once, it can lock and unlock photos without internet.",
   },
   {
     question: "Is Photocrypt free?",

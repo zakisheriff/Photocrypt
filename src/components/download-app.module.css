@@ -1,0 +1,18 @@
+.steps {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+  padding-left: 1.35em;
+}
+
+.steps b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.steps svg {
+  display: inline;
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+}

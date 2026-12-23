@@ -46,6 +46,13 @@ export const InstallIcon = () => (
   </Icon>
 );
 
+/** Apple's Share symbol, so people can spot it in Safari. */
+export const ShareIcon = () => (
+  <Icon>
+    <path d="M10 12.2V2.8M7 5.6l3-2.8 3 2.8M7 8.2H5.6A1.6 1.6 0 0 0 4 9.8v5.8a1.6 1.6 0 0 0 1.6 1.6h8.8a1.6 1.6 0 0 0 1.6-1.6V9.8a1.6 1.6 0 0 0-1.6-1.6H13" />
+  </Icon>
+);
+
 export const MenuIcon = () => (
   <Icon>
     <path d="M3.5 7h13" />
