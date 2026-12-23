@@ -13,6 +13,11 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { cannotSave } = useStore();
   const router = useRouter();
+  const startOver = () => {
+    openSession(null);
+    router.push("/");
+    setMenuOpen(false);
+  };
 
   return (
     <>
@@ -26,17 +31,14 @@ export function AppShell({ children }: { children: ReactNode }) {
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(!menuOpen)}
           />
-          <span className={styles.name}>
+          <button type="button" className={styles.name} aria-label="Photocrypt home" onClick={startOver}>
             <Logo size={24} />
             Photocrypt
-          </span>
+          </button>
           <GlassButton
             icon={<NewIcon />}
             aria-label="New Photos"
-            onClick={() => {
-              openSession(null);
-              router.push("/");
-            }}
+            onClick={startOver}
           />
         </header>
         {cannotSave && (

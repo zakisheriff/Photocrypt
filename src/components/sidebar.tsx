@@ -68,7 +68,9 @@ export function Sidebar({ open, setOpen }: Props) {
               <SidebarIcon />
             </span>
           </IconButton>
-          <span className={styles.name}>Photocrypt</span>
+          <button type="button" className={styles.name} onClick={() => show(null)}>
+            Photocrypt
+          </button>
           <IconButton label="Close menu" className={styles.close} onClick={() => setOpen(false)}>
             <SidebarIcon />
           </IconButton>
