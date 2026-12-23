@@ -67,6 +67,7 @@
   text-align: center;
 }
 
-.about a {
+.about a,
+.about span {
   white-space: nowrap;
 }

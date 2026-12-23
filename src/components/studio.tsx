@@ -124,7 +124,7 @@ function Workspace() {
           {skippedNotice}
           {composer}
           <p className={styles.about}>
-            Your photos never leave your device.{" "}
+            <span>Your photos never leave your device.</span>{" "}
             <Link href="/how-it-works">See How It Works</Link>
           </p>
         </div>
