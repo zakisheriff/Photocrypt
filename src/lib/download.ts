@@ -9,7 +9,7 @@ export async function downloadPhotos(photos: Photo[], kind: Batch["kind"]) {
   const files = photos.flatMap((photo, i) => {
     const blob = blobs[i];
     if (!blob) return [];
-    const name = isLock ? lockedName(photo.name) : protectedName(photo.name, photo.type);
+    const name = isLock ? lockedName(photo.name, blob.type) : protectedName(photo.name, photo.type);
     return [new File([blob], name, { type: blob.type })];
   });
   await downloadFiles(files);

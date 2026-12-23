@@ -58,7 +58,8 @@ export async function workOffline() {
     await navigator.serviceWorker.register(`/sw.js?v=${process.env.NEXT_PUBLIC_RELEASE}`);
     if (!isInstalled()) return;
     await navigator.serviceWorker.ready;
-    // Locking loads this part the first time it is used, so the app uses it once while online.
+    // Locking loads these parts the first time they are used, so the app uses them once while online.
+    await import("mediabunny");
     const { default: encode } = await import("@jsquash/webp/encode");
     await encode(new ImageData(1, 1));
   } catch {

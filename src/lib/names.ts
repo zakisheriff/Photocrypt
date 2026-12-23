@@ -13,8 +13,8 @@ export function protectedName(fileName: string, type: string): string {
   return `${withoutExtension(fileName)}-protected.${type === "image/png" ? "png" : "jpg"}`;
 }
 
-export function lockedName(fileName: string): string {
-  return `${withoutExtension(fileName)}-locked.png`;
+export function lockedName(fileName: string, type = "image/png"): string {
+  return `${withoutExtension(fileName)}-locked.${isVideo(type) ? "mp4" : "png"}`;
 }
 
 /** Number repeated names so files in one download do not replace each other. */
@@ -29,6 +29,16 @@ export function uniqueNames(names: string[]): string[] {
     taken.add(candidate);
     return candidate;
   });
+}
+
+export const isVideo = (type: string) => type.startsWith("video/");
+
+/** "1 photo", "2 videos", or "3 photos and videos" when there are both. */
+export function countFiles(types: string[]): string {
+  const videos = types.filter(isVideo).length;
+  const one = videos ? "video" : "photo";
+  if (types.length === 1) return `1 ${one}`;
+  return `${types.length} ${videos && videos < types.length ? "photos and videos" : `${one}s`}`;
 }
 
 export function withoutExtension(fileName: string): string {

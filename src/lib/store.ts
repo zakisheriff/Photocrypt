@@ -1,7 +1,8 @@
 import { useSyncExternalStore } from "react";
 import { forgetFiles, getFile, keepFile } from "./files.ts";
 import { lockPhoto } from "./lock-photo.ts";
-import { createId, sessionTitle } from "./names.ts";
+import { lockVideo } from "./locked-video.ts";
+import { createId, isVideo, sessionTitle } from "./names.ts";
 import { deleteSessions, loadSessions, saveSession } from "./storage.ts";
 import type { Batch, Photo, Protection, Session, StagedPhoto } from "./types.ts";
 
@@ -125,19 +126,20 @@ async function run(sessionId: string, photo: Photo, batch: Batch) {
   try {
     const result = await inTurn(() => {
       updatePhoto(sessionId, photoId, { status: "working" });
-      return lock(photo, batch);
+      return lock(photo, batch, (progress) => updatePhoto(sessionId, photoId, { progress }));
     });
     if (!hasSession(sessionId)) return;
     await keepFile(photoId, "protected", result.file).catch(() => update({ cannotSave: true }));
     updatePhoto(sessionId, photoId, {
       status: "done",
+      progress: undefined,
       type: result.file.type,
       width: result.width,
       height: result.height,
     });
   } catch (error) {
     const problem = error instanceof Error ? error.message : "UNKNOWN";
-    updatePhoto(sessionId, photoId, { status: "failed", problem });
+    updatePhoto(sessionId, photoId, { status: "failed", progress: undefined, problem });
   }
   const session = state.sessions.find(({ id }) => id === sessionId);
   if (session) save(saveSession(session));
@@ -152,11 +154,12 @@ function inTurn<T>(work: () => Promise<T>): Promise<T> {
   return result;
 }
 
-async function lock(photo: Photo, batch: Batch) {
+async function lock(photo: Photo, batch: Batch, onProgress: (share: number) => void) {
   const password = passwords.get(batch.id);
   if (!password) throw new Error("NO_PASSWORD");
   const original = await getFile(photo.id, "original").catch(() => undefined);
   if (!original) throw new Error("MISSING");
+  if (isVideo(original.type)) return lockVideo(original, photo.name, password, onProgress);
   // Without a marked face, everything is hidden, so a face can never slip through.
   return lockPhoto(original, photo.name, password, photo.faces ?? []);
 }

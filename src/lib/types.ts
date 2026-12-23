@@ -10,6 +10,8 @@ export type Photo = {
   name: string;
   type: string;
   status: "waiting" | "working" | "done" | "failed";
+  /** How much of a video is locked, from 0 to 1. */
+  progress?: number;
   /** Why it failed, as a code from `errors.ts`. */
   problem?: string;
   /** Where the faces are, when only faces are locked. */

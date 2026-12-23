@@ -8,7 +8,7 @@ const cover = new Uint8Array(readFileSync("public/icons/icon-192.png"));
 const locked = async (id: string, password: string, type = "image/jpeg") => {
   const original = { name: `${id}.jpg`, type, bytes: new Uint8Array([1, 2]) };
   const file = await lockInside(cover, original, password);
-  return { id, name: `${id}-locked.png`, open: (attempt: string) => unlock(file, attempt) };
+  return { id, name: `${id}-locked.png`, type: "image/png", open: (attempt: string) => unlock(file, attempt) };
 };
 
 test("opens every photo that fits the password and keeps the rest", async () => {

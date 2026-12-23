@@ -5,6 +5,7 @@ export type LockedPhoto = {
   /** The same for every copy of a locked photo, to count wrong passwords. */
   photo?: string;
   name: string;
+  type: string;
   open: (password: string) => Promise<OriginalPhoto>;
 };
 export type OpenedPhoto = { id: string; file: File; isCopy: boolean };
@@ -24,8 +25,8 @@ export async function unlockPhotos(
   for (const photo of photos) {
     try {
       const { name, type, bytes, isCopy = false } = await photo.open(password);
-      // Only ever treat the contents as a picture, whatever the file claims to be.
-      const safeType = /^image\/(?!svg)/.test(type) ? type : "";
+      // Only ever treat the contents as a picture or video, whatever the file claims to be.
+      const safeType = /^(image\/(?!svg)|video\/)/.test(type) ? type : "";
       onOpened({ id: photo.id, file: new File([bytes], name, { type: safeType }), isCopy });
     } catch (error) {
       left.push(photo);
