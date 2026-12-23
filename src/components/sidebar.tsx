@@ -77,7 +77,7 @@ export function Sidebar({ open, setOpen }: Props) {
         <nav>
           <button
             type="button"
-            className={styles.item}
+            className={`${styles.item} ${pathname === "/" && !activeId ? styles.current : ""}`}
             title="New Photos"
             onClick={() => show(null)}
           >
