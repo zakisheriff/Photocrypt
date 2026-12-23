@@ -126,7 +126,7 @@ function Workspace() {
           {skippedNotice}
           {composer}
           <div className={styles.unlock}>
-            <LinkButton href="/unlock" variant="clear" icon={<UnlockIcon />}>
+            <LinkButton href="/unlock" variant="filled" tint="var(--unlock)" icon={<UnlockIcon />}>
               Unlock Photo
             </LinkButton>
           </div>
