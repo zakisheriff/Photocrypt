@@ -1,11 +1,12 @@
 "use client";
 
-import { GlassCard, GlassInput } from "@zakisheriff/liquid-glass";
+import { GlassCard } from "@zakisheriff/liquid-glass";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { openSession, useStore } from "@/lib/store";
 import type { Session } from "@/lib/types";
 import styles from "./search-dialog.module.css";
+import { TextField } from "./text-field";
 
 const photosIn = (session: Session) => session.batches.flatMap((batch) => batch.photos);
 
@@ -33,7 +34,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
       onClick={(event) => event.target === dialog.current && dialog.current.close()}
     >
       <GlassCard padding="10px" radius="28px">
-        <GlassInput
+        <TextField
           type="search"
           aria-label="Search by file name"
           placeholder="Search by file name"

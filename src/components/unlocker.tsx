@@ -1,6 +1,6 @@
 "use client";
 
-import { GlassButton, GlassCard, GlassInput } from "@zakisheriff/liquid-glass";
+import { GlassButton, GlassCard } from "@zakisheriff/liquid-glass";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { saveAs } from "@/lib/download";
 import { explainProblem } from "@/lib/errors";
@@ -8,6 +8,7 @@ import { isLocked, unlock } from "@/lib/locked-file";
 import { DownloadIcon, PlusIcon, UnlockIcon } from "./icons";
 import { Logo } from "./logo";
 import styles from "./unlocker.module.css";
+import { TextField } from "./text-field";
 
 type Opened = { name: string; file: Blob; url: string };
 
@@ -107,7 +108,7 @@ export function Unlocker() {
               {locked && (
                 <>
                   <p className={styles.name}>{locked.name}</p>
-                  <GlassInput
+                  <TextField
                     key={locked.name}
                     type="password"
                     aria-label="Password"

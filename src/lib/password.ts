@@ -1,5 +1,3 @@
-export const SHORTEST_PASSWORD = 8;
-
 /** 32 characters that are hard to mix up, so there is no 0, 1, l or o. */
 const LETTERS = "abcdefghijkmnpqrstuvwxyz23456789";
 

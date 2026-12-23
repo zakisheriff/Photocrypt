@@ -1,13 +1,14 @@
 "use client";
 
-import { GlassButton, GlassCard, GlassInput, GlassSegmented } from "@zakisheriff/liquid-glass";
+import { GlassButton, GlassCard, GlassSegmented } from "@zakisheriff/liquid-glass";
 import { useCallback, useRef, useState } from "react";
-import { SHORTEST_PASSWORD, suggestPassword } from "@/lib/password";
+import { suggestPassword } from "@/lib/password";
 import { DEFAULT_STRENGTH, STRENGTH_ORDER, STRENGTHS, type Strength } from "@/lib/strength";
 import type { Protection, StagedPhoto } from "@/lib/types";
 import styles from "./composer.module.css";
 import { FaceDialog } from "./face-dialog";
 import { CloseIcon, PlusIcon, UpIcon } from "./icons";
+import { TextField } from "./text-field";
 
 const KINDS: { kind: Protection["kind"]; label: string }[] = [
   { kind: "face", label: "Lock face" },
@@ -62,14 +63,13 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
           )}
           {photos.length > 0 && kind !== "noise" && (
             <div className={styles.password}>
-              <GlassInput
+              <TextField
                 type={visible ? "text" : "password"}
                 aria-label="Password to unlock the photo"
                 placeholder="Choose a password"
                 autoComplete="new-password"
                 autoCapitalize="none"
                 spellCheck={false}
-                minLength={SHORTEST_PASSWORD}
                 required
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
