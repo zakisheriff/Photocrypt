@@ -18,8 +18,10 @@ export default function HowItWorksPage() {
   return (
     <article className={styles.page}>
       <StructuredData data={howItWorksData()} />
-      <Logo size={72} />
-      <h1>AI can&apos;t copy a face it never gets.</h1>
+      <header className={styles.top}>
+        <Logo size={72} />
+        <h1>AI can&apos;t copy a face it never gets.</h1>
+      </header>
       <p>
         Deepfakes start with a clear photo of someone. Photocrypt takes the face, or the whole photo,
         out of the picture you share and locks the original behind a password.
