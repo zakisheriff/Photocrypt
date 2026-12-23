@@ -2,6 +2,7 @@
 title: "Parsing Safetensors and IEEE 754 Half-Floats in Pure TypeScript"
 slug: "parsing-safetensors-in-typescript"
 date: "2026-12-22"
+updated: "2026-12-23"
 author: "Photocrypt Team"
 tags: ["typescript", "safetensors", "engineering", "browser"]
 url: "https://photocrypt.theatom.lk/blog/parsing-safetensors-in-typescript"

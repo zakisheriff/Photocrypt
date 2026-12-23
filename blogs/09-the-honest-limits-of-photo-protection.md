@@ -2,6 +2,7 @@
 title: "The Honest Limits of Photo Protection: What Photocrypt Can and Cannot Do"
 slug: "the-honest-limits-of-photo-protection"
 date: "2026-12-22"
+updated: "2026-12-23"
 author: "Photocrypt Team"
 tags: ["security", "limitations", "transparency", "ai-safety"]
 url: "https://photocrypt.theatom.lk/blog/the-honest-limits-of-photo-protection"

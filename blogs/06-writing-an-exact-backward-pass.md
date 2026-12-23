@@ -2,6 +2,7 @@
 title: "Writing an Exact Backward Pass by Hand in TensorFlow.js"
 slug: "writing-an-exact-backward-pass"
 date: "2026-12-22"
+updated: "2026-12-23"
 author: "Photocrypt Team"
 tags: ["tensorflow-js", "performance", "gradients", "webgpu"]
 url: "https://photocrypt.theatom.lk/blog/writing-an-exact-backward-pass"

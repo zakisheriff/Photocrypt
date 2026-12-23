@@ -2,6 +2,7 @@
 title: "Why a 2.3 MB Model Changes Everything: Inside TAESD and Half-Precision Weights"
 slug: "why-a-2-3mb-model-changes-everything"
 date: "2026-12-22"
+updated: "2026-12-23"
 author: "Photocrypt Team"
 tags: ["taesd", "machine-learning", "performance", "architecture"]
 url: "https://photocrypt.theatom.lk/blog/why-a-2-3mb-model-changes-everything"

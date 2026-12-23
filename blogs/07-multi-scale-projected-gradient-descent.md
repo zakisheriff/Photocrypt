@@ -2,6 +2,7 @@
 title: "Multi-Scale Projected Gradient Descent: Protecting Photos Against Resizing"
 slug: "multi-scale-projected-gradient-descent"
 date: "2026-12-22"
+updated: "2026-12-23"
 author: "Photocrypt Team"
 tags: ["pgd", "adversarial-ml", "robustness", "algorithm"]
 url: "https://photocrypt.theatom.lk/blog/multi-scale-projected-gradient-descent"

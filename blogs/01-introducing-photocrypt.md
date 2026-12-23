@@ -2,6 +2,7 @@
 title: "Introducing Photocrypt: Free, Open-Source Photo Protection in Your Browser"
 slug: "introducing-photocrypt"
 date: "2026-12-22"
+updated: "2026-12-23"
 author: "Photocrypt Team"
 tags: ["announcement", "privacy", "ai-safety", "open-source"]
 url: "https://photocrypt.theatom.lk/blog/introducing-photocrypt"

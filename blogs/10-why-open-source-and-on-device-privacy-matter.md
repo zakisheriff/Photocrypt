@@ -2,6 +2,7 @@
 title: "Why Open-Source and On-Device Privacy Matter for AI Defense Tools"
 slug: "why-open-source-and-on-device-privacy-matter"
 date: "2026-12-22"
+updated: "2026-12-23"
 author: "Photocrypt Team"
 tags: ["open-source", "privacy", "community", "contributing"]
 url: "https://photocrypt.theatom.lk/blog/why-open-source-and-on-device-privacy-matter"

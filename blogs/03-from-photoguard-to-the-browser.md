@@ -2,6 +2,7 @@
 title: "From MIT's PhotoGuard to the Browser: Bringing Adversarial Protection to Everyone"
 slug: "from-photoguard-to-the-browser"
 date: "2026-12-22"
+updated: "2026-12-23"
 author: "Photocrypt Team"
 tags: ["photoguard", "research", "webgpu", "accessibility"]
 url: "https://photocrypt.theatom.lk/blog/from-photoguard-to-the-browser"

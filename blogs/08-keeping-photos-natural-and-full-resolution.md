@@ -2,6 +2,7 @@
 title: "Keeping Photos Natural: Strength Limits, Bilinear Upsampling, and Safari Canvas Limits"
 slug: "keeping-photos-natural-and-full-resolution"
 date: "2026-12-22"
+updated: "2026-12-23"
 author: "Photocrypt Team"
 tags: ["image-processing", "ux", "safari", "resolution"]
 url: "https://photocrypt.theatom.lk/blog/keeping-photos-natural-and-full-resolution"

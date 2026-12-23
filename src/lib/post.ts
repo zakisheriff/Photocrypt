@@ -2,6 +2,8 @@ export type Post = {
   slug: string;
   title: string;
   date: string;
+  /** The day it last changed, or the day it came out. */
+  updated: string;
   /** The first paragraph, as plain text. */
   summary: string;
   /** Markdown without the title, which the page shows on its own. */
@@ -28,6 +30,7 @@ export function parsePost(file: string): Post {
     slug: text("slug"),
     title: text("title"),
     date: text("date"),
+    updated: details.has("updated") ? text("updated") : text("date"),
     summary: summarize(body),
     body,
   };

@@ -2,6 +2,7 @@
 title: "How AI Image Editors Actually \"See\" Your Photos (and Why We Can Mislead Them)"
 slug: "how-ai-image-editors-see-your-photos"
 date: "2026-12-22"
+updated: "2026-12-23"
 author: "Photocrypt Team"
 tags: ["deep-dive", "diffusion-models", "latent-space", "explainer"]
 url: "https://photocrypt.theatom.lk/blog/how-ai-image-editors-see-your-photos"
