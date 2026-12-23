@@ -190,7 +190,7 @@ npm run lint
 ✅ **Unlock Page** — Get the exact originals back, many at a time  
 ✅ **Multiple Photos** — Add, drop or paste as many as you like  
 ✅ **Downloads** — Save one photo, or all of them as a zip  
-✅ **Local History** — Search past photos by file name  
+✅ **Local History** — Past photos stay in your browser until you delete them  
 ✅ **Blog** — Posts on how Photocrypt works and its limits  
 ✅ **Easy to Find** — Sitemap, structured data and `llms.txt` for search engines and AI assistants  
 

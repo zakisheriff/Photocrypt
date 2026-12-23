@@ -7,18 +7,16 @@ import { openSession, useStore } from "@/lib/store";
 import styles from "./app-shell.module.css";
 import { MenuIcon, NewIcon } from "./icons";
 import { Logo } from "./logo";
-import { SearchDialog } from "./search-dialog";
 import { Sidebar } from "./sidebar";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searching, setSearching] = useState(false);
   const { cannotSave } = useStore();
   const router = useRouter();
 
   return (
     <>
-      <Sidebar open={menuOpen} setOpen={setMenuOpen} onSearch={() => setSearching(true)} />
+      <Sidebar open={menuOpen} setOpen={setMenuOpen} />
       <main className={`${styles.main} ${menuOpen ? styles.shifted : ""}`}>
         <header className={styles.bar}>
           <GlassButton
@@ -57,7 +55,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           />
         )}
       </main>
-      {searching && <SearchDialog onClose={() => setSearching(false)} />}
     </>
   );
 }

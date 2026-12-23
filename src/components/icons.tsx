@@ -25,13 +25,6 @@ export const NewIcon = () => (
   </Icon>
 );
 
-export const SearchIcon = () => (
-  <Icon>
-    <circle cx="9" cy="9" r="5.5" />
-    <path d="m13.2 13.2 3.6 3.6" />
-  </Icon>
-);
-
 export const HistoryIcon = () => (
   <Icon>
     <path d="M3.5 10a6.5 6.5 0 1 0 2-4.7L3.5 7.2" />

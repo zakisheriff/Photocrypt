@@ -12,7 +12,6 @@ import {
   HelpIcon,
   HistoryIcon,
   NewIcon,
-  SearchIcon,
   SidebarIcon,
   TrashIcon,
   UnlockIcon,
@@ -22,9 +21,9 @@ import styles from "./sidebar.module.css";
 
 const isPhone = () => matchMedia("(max-width: 700px)").matches;
 
-type Props = { open: boolean; setOpen: (open: boolean) => void; onSearch: () => void };
+type Props = { open: boolean; setOpen: (open: boolean) => void };
 
-export function Sidebar({ open, setOpen, onSearch }: Props) {
+export function Sidebar({ open, setOpen }: Props) {
   const { sessions, activeId } = useStore();
   const pathname = usePathname();
   const router = useRouter();
@@ -81,18 +80,6 @@ export function Sidebar({ open, setOpen, onSearch }: Props) {
           >
             <NewIcon />
             <span>New Photos</span>
-          </button>
-          <button
-            type="button"
-            className={styles.item}
-            title="Search History"
-            onClick={() => {
-              closeOnPhone();
-              onSearch();
-            }}
-          >
-            <SearchIcon />
-            <span>Search History</span>
           </button>
           <button
             type="button"
