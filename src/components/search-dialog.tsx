@@ -72,7 +72,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
           <p className={styles.none}>
             {sessions.length
               ? "No photos match that name."
-              : "Protect a photo first, then find it here."}
+              : "Lock a photo first, then find it here."}
           </p>
         )}
       </GlassCard>

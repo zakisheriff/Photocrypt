@@ -28,7 +28,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </span>
           <GlassButton
             icon={<NewIcon />}
-            aria-label="New photos"
+            aria-label="New Photos"
             onClick={() => {
               openSession(null);
               router.push("/");

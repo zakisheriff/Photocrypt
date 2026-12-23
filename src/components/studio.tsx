@@ -89,7 +89,7 @@ export function Studio() {
         "Some files weren't photos, so they were left out."
       ) : (
         <>
-          That photo is already locked. <Link href="/unlock">Unlock it here</Link>
+          That photo is already locked. <Link href="/unlock">Unlock It Here</Link>
         </>
       )}
     </p>
@@ -115,13 +115,13 @@ export function Studio() {
       ) : (
         <div className={styles.welcome}>
           <Logo size={88} />
-          <h1>Which photos should I protect?</h1>
+          <h1>Which photos should I lock?</h1>
           {skippedNotice}
           {composer}
           <p className={styles.about}>
             Hide a face, or the whole photo, behind a password. ChatGPT, Gemini and screenshots of the
             locked photo only get random 0s and 1s there. Your photos are never uploaded.{" "}
-            <Link href="/how-it-works">See how it works</Link>
+            <Link href="/how-it-works">See How It Works</Link>
           </p>
         </div>
       )}

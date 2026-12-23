@@ -142,7 +142,7 @@ export function FaceDialog({ photo, onDone, onClose }: Props) {
       </p>
       <div className={styles.bottom}>
         <GlassButton icon={<PlusIcon />} onClick={() => setBoxes([...boxes, MIDDLE])}>
-          Add a box
+          Add a Box
         </GlassButton>
         <GlassButton variant="filled" disabled={!boxes.length} onClick={() => onDone(boxes)}>
           Done

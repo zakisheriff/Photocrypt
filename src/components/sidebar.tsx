@@ -78,23 +78,23 @@ export function Sidebar({ open, setOpen, onSearch }: Props) {
           <button
             type="button"
             className={styles.item}
-            title="New photos"
+            title="New Photos"
             onClick={() => show(null)}
           >
             <NewIcon />
-            <span>New photos</span>
+            <span>New Photos</span>
           </button>
           <button
             type="button"
             className={styles.item}
-            title="Search history"
+            title="Search History"
             onClick={() => {
               closeOnPhone();
               onSearch();
             }}
           >
             <SearchIcon />
-            <span>Search history</span>
+            <span>Search History</span>
           </button>
           <button
             type="button"
@@ -108,20 +108,20 @@ export function Sidebar({ open, setOpen, onSearch }: Props) {
           <Link
             href="/unlock"
             className={`${styles.item} ${pathname === "/unlock" ? styles.current : ""}`}
-            title="Unlock a photo"
+            title="Unlock a Photo"
             onClick={closeOnPhone}
           >
             <UnlockIcon />
-            <span>Unlock a photo</span>
+            <span>Unlock a Photo</span>
           </Link>
           <Link
             href="/how-it-works"
             className={`${styles.item} ${pathname === "/how-it-works" ? styles.current : ""}`}
-            title="How it works"
+            title="How It Works"
             onClick={closeOnPhone}
           >
             <HelpIcon />
-            <span>How it works</span>
+            <span>How It Works</span>
           </Link>
           <Link
             href="/blog"
@@ -137,7 +137,7 @@ export function Sidebar({ open, setOpen, onSearch }: Props) {
           <h2>History</h2>
           {sessions.length === 0 && (
             <p className={styles.empty}>
-              Photos you protect are listed here, saved only in this browser.
+              Photos you lock are listed here, saved only in this browser.
             </p>
           )}
           <ul>
@@ -168,7 +168,7 @@ export function Sidebar({ open, setOpen, onSearch }: Props) {
             onClick={() => askToDelete(sessions)}
           >
             <TrashIcon />
-            <span>Clear history</span>
+            <span>Clear History</span>
           </button>
         )}
       </aside>
