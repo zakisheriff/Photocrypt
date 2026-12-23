@@ -100,9 +100,11 @@ function Workspace() {
           {skippedNotice}
           {composer}
           <div className={styles.actions}>
-            <LinkButton href="/unlock" variant="filled" tint="var(--unlock)" icon={<UnlockIcon />}>
-              Unlock Photos and Videos
-            </LinkButton>
+            {!photos.length && (
+              <LinkButton href="/unlock" variant="filled" tint="var(--unlock)" icon={<UnlockIcon />}>
+                Unlock Photos and Videos
+              </LinkButton>
+            )}
             {app.download && (
               <GlassButton type="button" icon={<InstallIcon />} onClick={app.download}>
                 Download App
