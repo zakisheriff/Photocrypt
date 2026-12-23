@@ -49,11 +49,5 @@
 }
 
 .start {
-  display: inline-block;
   margin-top: 40px;
-  padding: 12px 22px;
-  background: var(--button);
-  border-radius: 24px;
-  color: #fff;
-  text-decoration: none;
 }

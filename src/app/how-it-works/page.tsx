@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LinkButton } from "@/components/link-button";
 import { Logo } from "@/components/logo";
 import { StructuredData } from "@/components/structured-data";
 import { FAQ } from "@/lib/faq";
@@ -91,9 +92,11 @@ export default function HowItWorksPage() {
         Photocrypt locks them instead. It is a separate project and isn&apos;t affiliated with them.
       </p>
 
-      <Link href="/" className={styles.start}>
-        Lock a Photo
-      </Link>
+      <div className={styles.start}>
+        <LinkButton href="/" variant="filled">
+          Lock a Photo
+        </LinkButton>
+      </div>
     </article>
   );
 }
