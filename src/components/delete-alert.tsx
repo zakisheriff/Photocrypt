@@ -16,12 +16,16 @@ export function DeleteAlert({ sessions, open, onClose, onDelete }: Props) {
   const one = sessions.length === 1;
 
   useEffect(() => {
-    if (open) dialog.current?.showModal();
+    if (!open) return;
+    dialog.current?.showModal();
+    // Browsers select the first button, which would make Cancel look chosen.
+    dialog.current?.focus();
   }, [open]);
 
   return (
     <dialog
       ref={dialog}
+      tabIndex={-1}
       className={`${styles.alert} ${open ? "" : styles.closing}`}
       aria-labelledby="delete-title"
       aria-describedby="delete-text"
@@ -43,7 +47,7 @@ export function DeleteAlert({ sessions, open, onClose, onDelete }: Props) {
             undone.
           </p>
           <div className={styles.buttons}>
-            <button type="button" autoFocus onClick={onClose}>
+            <button type="button" onClick={onClose}>
               Cancel
             </button>
             <button type="button" className={styles.delete} onClick={onDelete}>
