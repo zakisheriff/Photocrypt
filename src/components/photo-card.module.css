@@ -19,18 +19,17 @@
   object-fit: cover;
 }
 
-/* Like the logo: the photo turns into 0s and 1s from right to left. */
+/* Like the logo: 0s and 1s cover the photo while it is being locked. */
 .bits {
   position: absolute;
   inset: 0;
   background: url("/bits.svg") rgb(0 0 0 / 55%);
-  clip-path: inset(0 0 0 calc(100% - var(--progress) * 100%));
-  transition: clip-path 0.4s linear;
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 
-.done .bits {
-  opacity: 0;
-  transition: opacity 0.7s ease;
+.busy .bits {
+  opacity: 1;
 }
 
 .status {

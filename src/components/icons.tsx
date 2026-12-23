@@ -97,13 +97,6 @@ export const DownloadIcon = () => (
   </Icon>
 );
 
-export const CompareIcon = () => (
-  <Icon>
-    <rect x="3" y="4" width="14" height="12" rx="2" />
-    <path d="M10 2.5v15" />
-  </Icon>
-);
-
 export const TrashIcon = () => (
   <Icon>
     <path d="M3.8 5.5h12.4M8 5.5V3.8h4v1.7M5.3 5.5l.7 10.7h8l.7-10.7" />

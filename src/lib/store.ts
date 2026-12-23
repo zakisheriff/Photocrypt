@@ -2,9 +2,7 @@ import { useSyncExternalStore } from "react";
 import { forgetFiles, getFile, keepFile } from "./files.ts";
 import { lockPhoto } from "./lock-photo.ts";
 import { createId, sessionTitle } from "./names.ts";
-import { protectPhoto } from "./protect-photo.ts";
 import { deleteSessions, loadSessions, saveSession } from "./storage.ts";
-import { STRENGTHS } from "./strength.ts";
 import type { Batch, Photo, Protection, Session, StagedPhoto } from "./types.ts";
 
 type State = {
@@ -52,11 +50,11 @@ async function loadHistory() {
   }
 }
 
-/** Photos that were still in progress when the page closed can be retried. */
+/** Photos that were still in progress when the page closed have lost their password. */
 function markInterrupted(session: Session): Session {
   return mapPhotos(session, (photo) =>
     photo.status === "waiting" || photo.status === "working"
-      ? { ...photo, status: "failed", problem: "INTERRUPTED" }
+      ? { ...photo, status: "failed", problem: "NO_PASSWORD" }
       : photo,
   );
 }
@@ -84,17 +82,15 @@ export function addPhotos(staged: StagedPhoto[], protection: Protection) {
       name: file.name || "photo",
       type: file.type,
       status: "waiting",
-      progress: 0,
       faces: protection.kind === "face" ? faces : undefined,
     }),
   );
   const batch: Batch = {
     id: createId(),
     kind: protection.kind,
-    strength: protection.kind === "noise" ? protection.strength : undefined,
     photos,
   };
-  if (protection.kind !== "noise") passwords.set(batch.id, protection.password);
+  passwords.set(batch.id, protection.password);
   const existing = state.sessions.find((session) => session.id === state.activeId);
   const session: Session = {
     id: existing?.id ?? createId(),
@@ -117,23 +113,21 @@ export function addPhotos(staged: StagedPhoto[], protection: Protection) {
 }
 
 export function retryPhoto(sessionId: string, photo: Photo, batch: Batch) {
-  updatePhoto(sessionId, photo.id, { status: "waiting", progress: 0, problem: undefined });
+  updatePhoto(sessionId, photo.id, { status: "waiting", problem: undefined });
   void run(sessionId, photo, batch);
 }
 
 async function run(sessionId: string, photo: Photo, batch: Batch) {
   const photoId = photo.id;
   try {
-    const original = await getFile(photoId, "original").catch(() => undefined);
-    if (!original) throw new Error("MISSING");
-    const result = await protect(original, photo, batch, (progress) =>
-      updatePhoto(sessionId, photoId, { status: "working", progress }),
-    );
+    const result = await inTurn(() => {
+      updatePhoto(sessionId, photoId, { status: "working" });
+      return lock(photo, batch);
+    });
     if (!hasSession(sessionId)) return;
     await keepFile(photoId, "protected", result.file).catch(() => update({ cannotSave: true }));
     updatePhoto(sessionId, photoId, {
       status: "done",
-      progress: 1,
       type: result.file.type,
       width: result.width,
       height: result.height,
@@ -146,17 +140,20 @@ async function run(sessionId: string, photo: Photo, batch: Batch) {
   if (session) save(saveSession(session));
 }
 
-async function protect(
-  original: Blob,
-  photo: Photo,
-  batch: Batch,
-  onProgress: (fraction: number) => void,
-) {
-  if (!batch.kind || batch.kind === "noise") {
-    return protectPhoto(original, STRENGTHS[batch.strength ?? "balanced"].limit, onProgress);
-  }
+let queue: Promise<unknown> = Promise.resolve();
+
+/** One photo at a time, so many large ones never compete for memory. */
+function inTurn<T>(work: () => Promise<T>): Promise<T> {
+  const result = queue.then(work);
+  queue = result.catch(() => {});
+  return result;
+}
+
+async function lock(photo: Photo, batch: Batch) {
   const password = passwords.get(batch.id);
   if (!password) throw new Error("NO_PASSWORD");
+  const original = await getFile(photo.id, "original").catch(() => undefined);
+  if (!original) throw new Error("MISSING");
   // Without a marked face, everything is hidden, so a face can never slip through.
   return lockPhoto(original, photo.name, password, photo.faces ?? []);
 }

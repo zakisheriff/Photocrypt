@@ -3,7 +3,6 @@
 import { GlassButton, GlassCard, GlassSegmented } from "@zakisheriff/liquid-glass";
 import { useCallback, useRef, useState } from "react";
 import { suggestPassword } from "@/lib/password";
-import { DEFAULT_STRENGTH, STRENGTH_ORDER, STRENGTHS, type Strength } from "@/lib/strength";
 import type { Protection, StagedPhoto } from "@/lib/types";
 import styles from "./composer.module.css";
 import { FaceDialog } from "./face-dialog";
@@ -11,9 +10,8 @@ import { CloseIcon, PlusIcon, UpIcon } from "./icons";
 import { TextField } from "./text-field";
 
 const KINDS: { kind: Protection["kind"]; label: string }[] = [
-  { kind: "face", label: "Lock face" },
-  { kind: "photo", label: "Lock photo" },
-  { kind: "noise", label: "Add noise" },
+  { kind: "face", label: "Lock Face" },
+  { kind: "photo", label: "Lock Photo" },
 ];
 
 type Props = {
@@ -26,14 +24,12 @@ type Props = {
 export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
   const picker = useRef<HTMLInputElement>(null);
   const [kind, setKind] = useState<Protection["kind"]>("face");
-  const [strength, setStrength] = useState<Strength>(DEFAULT_STRENGTH);
   const [password, setPassword] = useState("");
   const [visible, setVisible] = useState(false);
   const [markingId, setMarkingId] = useState<string>();
   const marking = photos.find(({ id }) => id === markingId);
 
   const submit = () => {
-    if (kind === "noise") return onSubmit({ kind, strength });
     const unmarked = photos.find(({ faces }) => !faces.length);
     if (kind === "face" && unmarked) return setMarkingId(unmarked.id);
     onSubmit({ kind, password });
@@ -50,7 +46,7 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
           }}
         >
           {photos.length > 0 && (
-            <ul className={styles.staged} aria-label="Photos to protect">
+            <ul className={styles.staged} aria-label="Photos to lock">
               {photos.map((photo) => (
                 <Staged
                   key={photo.id}
@@ -61,7 +57,7 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
               ))}
             </ul>
           )}
-          {photos.length > 0 && kind !== "noise" && (
+          {photos.length > 0 && (
             <div className={styles.password}>
               <TextField
                 type={visible ? "text" : "password"}
@@ -83,18 +79,9 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
                   setVisible(true);
                 }}
               >
-                {password ? (visible ? "Hide" : "Show") : "Suggest one"}
+                {password ? (visible ? "Hide" : "Show") : "Suggest One"}
               </GlassButton>
             </div>
-          )}
-          {photos.length > 0 && kind === "noise" && (
-            <GlassSegmented
-              className={styles.strength}
-              aria-label="Noise strength"
-              options={STRENGTH_ORDER.map((option) => STRENGTHS[option].label)}
-              value={STRENGTH_ORDER.indexOf(strength)}
-              onChange={(index) => setStrength(STRENGTH_ORDER[index])}
-            />
           )}
           <div className={styles.row}>
             <GlassButton
@@ -103,7 +90,7 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
               onClick={() => picker.current?.click()}
               type="button"
             >
-              {photos.length ? "Add more" : "Add photos"}
+              {photos.length ? "Add More" : "Add Photos"}
             </GlassButton>
             <input
               ref={picker}
@@ -118,7 +105,7 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
             />
             <GlassSegmented
               className={styles.kind}
-              aria-label="How to protect the photos"
+              aria-label="What to lock"
               options={KINDS.map(({ label }) => label)}
               value={KINDS.findIndex((option) => option.kind === kind)}
               onChange={(index) => setKind(KINDS[index].kind)}
@@ -128,13 +115,13 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
               variant="filled"
               icon={<UpIcon />}
               disabled={photos.length === 0}
-              aria-label="Protect photos"
-              title="Protect photos"
+              aria-label="Lock Photos"
+              title="Lock Photos"
             />
           </div>
         </form>
       </GlassCard>
-      <p className={styles.hint}>{explain(kind, strength, photos)}</p>
+      <p className={styles.hint}>{explain(kind, photos)}</p>
       {marking && (
         <FaceDialog
           photo={marking}
@@ -149,10 +136,7 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
   );
 }
 
-function explain(kind: Protection["kind"], strength: Strength, photos: StagedPhoto[]): string {
-  if (kind === "noise") {
-    return `${STRENGTHS[strength].description}. Only for Stable Diffusion, doesn't stop ChatGPT or Gemini.`;
-  }
+function explain(kind: Protection["kind"], photos: StagedPhoto[]): string {
   if (kind === "photo") return "Hides everything until someone enters the password.";
   return photos.some(({ faces }) => !faces.length)
     ? "Tap each photo to mark the faces to hide."
@@ -184,7 +168,7 @@ function Staged({ photo: { file, faces }, onMark, onRemove }: StagedProps) {
         <img ref={showPreview} alt="" />
         {onMark && (
           <span>
-            {faces.length ? `${faces.length} hidden` : "Mark face"}
+            {faces.length ? `${faces.length} hidden` : "Mark Face"}
           </span>
         )}
       </button>
