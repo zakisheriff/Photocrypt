@@ -68,6 +68,7 @@
 /* On phones the tab bar is below. */
 @media (max-width: 700px) {
   .dock {
+    z-index: 9;
     bottom: var(--tabs-height);
     padding-bottom: 8px;
   }
