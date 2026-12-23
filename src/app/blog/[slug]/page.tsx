@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { LockBar } from "@/components/lock-bar";
 import { StructuredData } from "@/components/structured-data";
 import { getPosts } from "@/lib/posts";
 import { pageMetadata, snippet } from "@/lib/site";
@@ -75,6 +76,7 @@ export default async function PostPage({ params }: Props) {
           {next.title}
         </Link>
       )}
+      <LockBar />
     </article>
   );
 }

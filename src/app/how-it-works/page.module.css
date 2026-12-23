@@ -55,61 +55,8 @@
   color: var(--muted);
 }
 
-/* Stays at the bottom of the screen while the page scrolls. */
-.start {
-  position: sticky;
-  z-index: 9;
-  bottom: 0;
-  margin-top: 24px;
-  padding: 28px 0 calc(16px + env(safe-area-inset-bottom));
-  pointer-events: none;
-}
-
-.start > * {
-  pointer-events: auto;
-}
-
-/* The page scrolls under the button and blurs more the lower it gets. */
-.start::before,
-.start::after {
-  position: absolute;
-  z-index: -1;
-  inset: -28px -20px 0;
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  -webkit-mask-image: linear-gradient(transparent, #000 45%);
-  mask-image: linear-gradient(transparent, #000 45%);
-  content: "";
-}
-
-.start::after {
-  background: linear-gradient(transparent 30%, color-mix(in srgb, var(--page) 97%, transparent) 80%);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  -webkit-mask-image: linear-gradient(transparent 25%, #000 75%);
-  mask-image: linear-gradient(transparent 25%, #000 75%);
-}
-
-/* On phones the tab bar is below. */
 @media (max-width: 700px) {
   .page {
     padding-bottom: 0;
-  }
-
-  .start {
-    bottom: var(--tabs-height);
-    padding-bottom: 7px;
-  }
-
-  /* One blur is enough here, and scrolls more smoothly. */
-  .start::before {
-    display: none;
-  }
-
-  .start::after {
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    -webkit-mask-image: linear-gradient(transparent, #000 60%);
-    mask-image: linear-gradient(transparent, #000 60%);
   }
 }

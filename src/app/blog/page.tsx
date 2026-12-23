@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LockBar } from "@/components/lock-bar";
 import { getPosts } from "@/lib/posts";
 import { pageMetadata } from "@/lib/site";
 import styles from "./page.module.css";
@@ -24,6 +25,7 @@ export default function BlogPage() {
           </li>
         ))}
       </ul>
+      <LockBar />
     </div>
   );
 }

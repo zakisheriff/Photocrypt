@@ -2,7 +2,7 @@
   width: 100%;
   max-width: 700px;
   margin: 0 auto;
-  padding: clamp(28px, 7vw, 72px) 20px calc(72px + env(safe-area-inset-bottom));
+  padding: clamp(28px, 7vw, 72px) 20px calc(12px + env(safe-area-inset-bottom));
 }
 
 .page h1 {
@@ -47,4 +47,10 @@
   color: var(--muted);
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding-bottom: 0;
+  }
 }

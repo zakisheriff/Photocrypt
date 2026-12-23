@@ -2,7 +2,7 @@
   width: 100%;
   max-width: 700px;
   margin: 0 auto;
-  padding: clamp(20px, 5vw, 48px) 20px calc(72px + env(safe-area-inset-bottom));
+  padding: clamp(20px, 5vw, 48px) 20px calc(12px + env(safe-area-inset-bottom));
   overflow-wrap: break-word;
 }
 
@@ -124,4 +124,10 @@
 .next:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .post {
+    padding-bottom: 0;
+  }
 }
