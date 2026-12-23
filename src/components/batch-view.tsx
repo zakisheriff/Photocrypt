@@ -55,7 +55,7 @@ export function BatchView({ batch, sessionId }: { batch: Batch; sessionId: strin
             icon={<DownloadIcon />}
             onClick={() => downloadPhotos(done, batch.kind)}
           >
-            Download all
+            Download All
           </GlassButton>
         )}
       </div>
