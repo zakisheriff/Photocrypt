@@ -9,6 +9,7 @@ import { findLocked } from "@/lib/locked-picture";
 import { findLockedVideo } from "@/lib/locked-video";
 import { countFiles, createId, isVideo } from "@/lib/names";
 import { unlockPhotos, type LockedPhoto, type OpenedPhoto } from "@/lib/unlock-photos";
+import { BitsWave } from "./bits-wave";
 import { DropScreen } from "./drop-screen";
 import { EyeButton } from "./eye-button";
 import { DownloadIcon, PlusIcon, UnlockIcon } from "./icons";
@@ -107,6 +108,10 @@ export function Unlocker() {
             <Opened key={photo.id} photo={photo} single={opened.length === 1} />
           ))}
         </ul>
+      ) : busy || checking ? (
+        <div className={styles.reading}>
+          <BitsWave />
+        </div>
       ) : (
         <Logo size={88} />
       )}
@@ -219,9 +224,11 @@ export function Unlocker() {
 }
 
 function Opened({ photo: { file }, single }: { photo: OpenedPhoto; single: boolean }) {
+  const [waving, setWaving] = useState(true);
   return (
     <li className={single ? styles.single : undefined}>
       <Preview file={file} alt={file.name} controls />
+      {waving && <BitsWave covered finish onEnd={() => setWaving(false)} />}
       {!single && (
         <GlassButton
           className={styles.download}

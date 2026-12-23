@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { startWaves } from "./bits-wave.ts";
 
 /** Chrome, Edge and Android browsers send this when the site can be installed. */
 type InstallEvent = Event & { prompt: () => Promise<unknown> };
@@ -59,6 +60,7 @@ export async function workOffline() {
     if (!isInstalled()) return;
     await navigator.serviceWorker.ready;
     // Locking loads these parts the first time they are used, so the app uses them once while online.
+    startWaves();
     await import("mediabunny");
     const { default: encode } = await import("@jsquash/webp/encode");
     await encode(new ImageData(1, 1));

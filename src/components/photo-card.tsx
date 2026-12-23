@@ -1,11 +1,13 @@
 "use client";
 
 import { GlassButton } from "@zakisheriff/liquid-glass";
+import { useState } from "react";
 import { explainProblem } from "@/lib/errors";
 import { downloadPhotos } from "@/lib/download";
 import { usePhotoUrl } from "@/lib/files";
 import { isVideo } from "@/lib/names";
 import type { Batch, Photo } from "@/lib/types";
+import { BitsWave } from "./bits-wave";
 import { DownloadIcon, RetryIcon } from "./icons";
 import styles from "./photo-card.module.css";
 
@@ -17,6 +19,10 @@ type Props = {
 
 export function PhotoCard({ photo, kind, onRetry }: Props) {
   const done = photo.status === "done";
+  const working = photo.status === "working";
+  // Stays after the work is done, until it has opened to show the result.
+  const [waving, setWaving] = useState(working);
+  if (working && !waving) setWaving(true);
   const original = usePhotoUrl(photo.id, "original");
   const result = usePhotoUrl(photo.id, "protected", done);
   const url = result ?? original;
@@ -24,7 +30,7 @@ export function PhotoCard({ photo, kind, onRetry }: Props) {
   return (
     <li className={styles.card}>
       <div className={styles.stage}>
-        <div className={`${styles.frame} ${done || photo.status === "failed" ? "" : styles.busy}`}>
+        <div className={styles.frame}>
           {url && photo.problem !== "UNREADABLE" && isVideo(photo.type) && (
             <video src={`${url}#t=0.1`} aria-label={photo.name} muted playsInline preload="metadata" />
           )}
@@ -32,7 +38,7 @@ export function PhotoCard({ photo, kind, onRetry }: Props) {
             // eslint-disable-next-line @next/next/no-img-element -- local file, nothing to optimize
             <img src={url} alt={photo.name} />
           )}
-          <span className={styles.bits} />
+          {waving && <BitsWave finish={!working} onEnd={() => setWaving(false)} />}
         </div>
         {done && (
           <div className={styles.actions}>

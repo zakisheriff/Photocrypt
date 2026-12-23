@@ -15,6 +15,13 @@
   text-align: center;
 }
 
+.reading {
+  position: relative;
+  width: min(250px, 60vw);
+  aspect-ratio: 1;
+  border-radius: 18px;
+}
+
 .photos {
   display: flex;
   flex-wrap: wrap;

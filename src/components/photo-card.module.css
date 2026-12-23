@@ -20,19 +20,6 @@
   object-fit: cover;
 }
 
-/* Like the logo: 0s and 1s cover the photo while it is being locked. */
-.bits {
-  position: absolute;
-  inset: 0;
-  background: url("/bits.svg") rgb(0 0 0 / 55%);
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.busy .bits {
-  opacity: 1;
-}
-
 .status {
   padding: 8px 4px 0;
   color: var(--muted);
@@ -51,9 +38,10 @@
 .actions {
   position: absolute;
   inset: auto 12px 12px;
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
+}
+
+.actions > * {
+  width: 100%;
 }
 
 .retry {
