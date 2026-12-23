@@ -1,0 +1,116 @@
+.dialog {
+  width: min(1100px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: auto;
+  padding: 10px 12px calc(14px + env(safe-area-inset-bottom));
+  padding-top: calc(10px + env(safe-area-inset-top));
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dialog::backdrop {
+  background: #0d0d0d;
+}
+
+.bar,
+.bottom {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bar h2 {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.bottom {
+  justify-content: center;
+}
+
+.stage {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  place-items: center;
+  container-type: size;
+}
+
+/* Exactly as big as the photo, so boxes line up with it. */
+.area {
+  position: relative;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.area img {
+  max-width: 100cqw;
+  max-height: 100cqh;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.box {
+  position: absolute;
+  background: url("/bits.svg") rgb(0 0 0 / 60%);
+  border: 2px solid #fff;
+  border-radius: 6px;
+  cursor: move;
+}
+
+.remove {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: #fff;
+  border-radius: 50%;
+  color: #0d0d0d;
+}
+
+.remove svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* A finger-sized target around a small visible handle. */
+.corner {
+  position: absolute;
+  right: -20px;
+  bottom: -20px;
+  width: 40px;
+  height: 40px;
+  cursor: nwse-resize;
+}
+
+.corner::after {
+  position: absolute;
+  inset: 12px;
+  background: #fff;
+  border-radius: 50%;
+  content: "";
+}
+
+.explain {
+  color: #d0d0d0;
+  font-size: 0.9375rem;
+  text-align: center;
+  text-wrap: balance;
+}

@@ -13,6 +13,10 @@ export function protectedName(fileName: string, type: string): string {
   return `${withoutExtension(fileName)}-protected.${type === "image/png" ? "png" : "jpg"}`;
 }
 
+export function lockedName(fileName: string): string {
+  return `${withoutExtension(fileName)}-locked.png`;
+}
+
 /** Number repeated names so files in one download do not replace each other. */
 export function uniqueNames(names: string[]): string[] {
   const taken = new Set<string>();

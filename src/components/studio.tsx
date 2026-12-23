@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { isLocked } from "@/lib/locked-file";
+import { createId } from "@/lib/names";
 import { addPhotos, useStore } from "@/lib/store";
-import { DEFAULT_STRENGTH, type Strength } from "@/lib/strength";
+import type { StagedPhoto } from "@/lib/types";
 import { BatchView } from "./batch-view";
 import { Composer } from "./composer";
 import { Logo } from "./logo";
@@ -11,20 +13,28 @@ import styles from "./studio.module.css";
 
 export function Studio() {
   const { sessions, activeId } = useStore();
-  const [files, setFiles] = useState<File[]>([]);
-  const [strength, setStrength] = useState<Strength>(DEFAULT_STRENGTH);
+  const [photos, setPhotos] = useState<StagedPhoto[]>([]);
   const [dragging, setDragging] = useState(false);
-  const [skipped, setSkipped] = useState(false);
+  const [skipped, setSkipped] = useState<"none" | "other" | "locked">("none");
   const end = useRef<HTMLDivElement>(null);
   const session = sessions.find(({ id }) => id === activeId);
   const batchCount = session?.batches.length ?? 0;
 
-  const add = (added: File[]) => {
+  const add = async (added: File[]) => {
     if (!added.length) return;
     // Some systems leave the type empty for HEIC, so let those through to try.
-    const photos = added.filter((file) => file.type.startsWith("image/") || !file.type);
-    setSkipped(photos.length < added.length);
-    setFiles((current) => [...current, ...photos]);
+    const images = added.filter((file) => file.type.startsWith("image/") || !file.type);
+    const locked = await Promise.all(
+      images.map(async (file) =>
+        file.type === "image/png" ? isLocked(new Uint8Array(await file.arrayBuffer())) : false,
+      ),
+    );
+    if (locked.includes(true)) setSkipped("locked");
+    else setSkipped(images.length < added.length ? "other" : "none");
+    const fresh = images
+      .filter((_, index) => !locked[index])
+      .map((file) => ({ id: createId(), file, faces: [] }));
+    setPhotos((current) => [...current, ...fresh]);
   };
   const addFromPage = useEffectEvent(add);
 
@@ -63,21 +73,25 @@ export function Studio() {
 
   const composer = (
     <Composer
-      files={files}
-      strength={strength}
+      photos={photos}
       onAdd={add}
-      onRemove={(file) => setFiles((current) => current.filter((other) => other !== file))}
-      onStrength={setStrength}
-      onSubmit={() => {
-        addPhotos(files, strength);
-        setFiles([]);
-        setSkipped(false);
+      onChange={setPhotos}
+      onSubmit={(protection) => {
+        addPhotos(photos, protection);
+        setPhotos([]);
+        setSkipped("none");
       }}
     />
   );
-  const skippedNotice = skipped && (
+  const skippedNotice = skipped !== "none" && (
     <p className={styles.skipped} role="alert">
-      Some files weren&apos;t photos, so they were left out.
+      {skipped === "other" ? (
+        "Some files weren't photos, so they were left out."
+      ) : (
+        <>
+          That photo is already locked. <Link href="/unlock">Unlock it here</Link>
+        </>
+      )}
     </p>
   );
 
@@ -105,8 +119,8 @@ export function Studio() {
           {skippedNotice}
           {composer}
           <p className={styles.about}>
-            Photocrypt adds hidden noise that misleads Stable Diffusion and similar AI editors. It
-            doesn&apos;t stop ChatGPT. Your photos are never uploaded.{" "}
+            Hide a face, or the whole photo, behind a password. ChatGPT, Gemini and screenshots of the
+            locked photo only get random 0s and 1s there. Your photos are never uploaded.{" "}
             <Link href="/how-it-works">See how it works</Link>
           </p>
         </div>

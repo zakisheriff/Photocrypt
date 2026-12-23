@@ -4,13 +4,19 @@ import { GlassButton } from "@zakisheriff/liquid-glass";
 import { explainProblem } from "@/lib/errors";
 import { downloadPhotos } from "@/lib/download";
 import { usePhotoUrl } from "@/lib/files";
-import type { Photo } from "@/lib/types";
+import type { Batch, Photo } from "@/lib/types";
 import { CompareIcon, DownloadIcon, RetryIcon } from "./icons";
 import styles from "./photo-card.module.css";
 
-type Props = { photo: Photo; onCompare: () => void; onRetry: () => void };
+type Props = {
+  photo: Photo;
+  kind: Batch["kind"];
+  /** Missing for locked photos, which have nothing to compare. */
+  onCompare?: () => void;
+  onRetry: () => void;
+};
 
-export function PhotoCard({ photo, onCompare, onRetry }: Props) {
+export function PhotoCard({ photo, kind, onCompare, onRetry }: Props) {
   const done = photo.status === "done";
   const original = usePhotoUrl(photo.id, "original");
   const result = usePhotoUrl(photo.id, "protected", done);
@@ -23,7 +29,7 @@ export function PhotoCard({ photo, onCompare, onRetry }: Props) {
           type="button"
           className={styles.frame}
           style={{ ["--progress" as string]: photo.status === "failed" ? 0 : photo.progress }}
-          disabled={!done}
+          disabled={!done || !onCompare}
           aria-label={photo.name}
           tabIndex={-1}
           onClick={onCompare}
@@ -34,15 +40,17 @@ export function PhotoCard({ photo, onCompare, onRetry }: Props) {
         </button>
         {done && (
           <div className={styles.actions}>
-            <GlassButton icon={<DownloadIcon />} onClick={() => downloadPhotos([photo])}>
+            <GlassButton icon={<DownloadIcon />} onClick={() => downloadPhotos([photo], kind)}>
               Download
             </GlassButton>
-            <GlassButton
-              icon={<CompareIcon />}
-              aria-label={`Compare ${photo.name} with the original`}
-              title="Compare"
-              onClick={onCompare}
-            />
+            {onCompare && (
+              <GlassButton
+                icon={<CompareIcon />}
+                aria-label={`Compare ${photo.name} with the original`}
+                title="Compare"
+                onClick={onCompare}
+              />
+            )}
           </div>
         )}
       </div>
@@ -53,7 +61,7 @@ export function PhotoCard({ photo, onCompare, onRetry }: Props) {
       {photo.status === "failed" && (
         <>
           <p className={`${styles.status} ${styles.failed}`}>{explainProblem(photo.problem)}</p>
-          {photo.problem !== "UNREADABLE" && (
+          {photo.problem !== "UNREADABLE" && photo.problem !== "NO_PASSWORD" && (
             <GlassButton size="sm" className={styles.retry} icon={<RetryIcon />} onClick={onRetry}>
               Try again
             </GlassButton>

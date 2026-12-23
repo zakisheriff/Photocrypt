@@ -1,10 +1,11 @@
 import { useSyncExternalStore } from "react";
 import { forgetFiles, getFile, keepFile } from "./files.ts";
+import { lockPhoto } from "./lock-photo.ts";
 import { createId, sessionTitle } from "./names.ts";
 import { protectPhoto } from "./protect-photo.ts";
 import { deleteSessions, loadSessions, saveSession } from "./storage.ts";
-import { STRENGTHS, type Strength } from "./strength.ts";
-import type { Batch, Photo, Session } from "./types.ts";
+import { STRENGTHS } from "./strength.ts";
+import type { Batch, Photo, Protection, Session, StagedPhoto } from "./types.ts";
 
 type State = {
   sessions: Session[];
@@ -16,6 +17,8 @@ type State = {
 const empty: State = { sessions: [], activeId: null, cannotSave: false };
 let state = empty;
 let loading: Promise<void> | undefined;
+/** Passwords by batch, kept only until the page closes and never saved. */
+const passwords = new Map<string, string>();
 const listeners = new Set<() => void>();
 
 function update(next: Partial<State>) {
@@ -74,17 +77,24 @@ export function openSession(id: string | null) {
 }
 
 /** Add photos to the open session, or start a new one, and protect them. */
-export function addPhotos(files: File[], strength: Strength) {
-  const photos = files.map(
-    (file): Photo => ({
+export function addPhotos(staged: StagedPhoto[], protection: Protection) {
+  const photos = staged.map(
+    ({ file, faces }): Photo => ({
       id: createId(),
       name: file.name || "photo",
       type: file.type,
       status: "waiting",
       progress: 0,
+      faces: protection.kind === "face" ? faces : undefined,
     }),
   );
-  const batch: Batch = { id: createId(), strength, photos };
+  const batch: Batch = {
+    id: createId(),
+    kind: protection.kind,
+    strength: protection.kind === "noise" ? protection.strength : undefined,
+    photos,
+  };
+  if (protection.kind !== "noise") passwords.set(batch.id, protection.password);
   const existing = state.sessions.find((session) => session.id === state.activeId);
   const session: Session = {
     id: existing?.id ?? createId(),
@@ -101,21 +111,22 @@ export function addPhotos(files: File[], strength: Strength) {
   navigator.storage?.persist?.().catch(() => {});
 
   photos.forEach((photo, index) => {
-    save(keepFile(photo.id, "original", files[index]));
-    void run(session.id, photo.id, strength);
+    save(keepFile(photo.id, "original", staged[index].file));
+    void run(session.id, photo, batch);
   });
 }
 
-export function retryPhoto(sessionId: string, photoId: string, strength: Strength) {
-  updatePhoto(sessionId, photoId, { status: "waiting", progress: 0, problem: undefined });
-  void run(sessionId, photoId, strength);
+export function retryPhoto(sessionId: string, photo: Photo, batch: Batch) {
+  updatePhoto(sessionId, photo.id, { status: "waiting", progress: 0, problem: undefined });
+  void run(sessionId, photo, batch);
 }
 
-async function run(sessionId: string, photoId: string, strength: Strength) {
+async function run(sessionId: string, photo: Photo, batch: Batch) {
+  const photoId = photo.id;
   try {
     const original = await getFile(photoId, "original").catch(() => undefined);
     if (!original) throw new Error("MISSING");
-    const result = await protectPhoto(original, STRENGTHS[strength].limit, (progress) =>
+    const result = await protect(original, photo, batch, (progress) =>
       updatePhoto(sessionId, photoId, { status: "working", progress }),
     );
     if (!hasSession(sessionId)) return;
@@ -133,6 +144,21 @@ async function run(sessionId: string, photoId: string, strength: Strength) {
   }
   const session = state.sessions.find(({ id }) => id === sessionId);
   if (session) save(saveSession(session));
+}
+
+async function protect(
+  original: Blob,
+  photo: Photo,
+  batch: Batch,
+  onProgress: (fraction: number) => void,
+) {
+  if (!batch.kind || batch.kind === "noise") {
+    return protectPhoto(original, STRENGTHS[batch.strength ?? "balanced"].limit, onProgress);
+  }
+  const password = passwords.get(batch.id);
+  if (!password) throw new Error("NO_PASSWORD");
+  // Without a marked face, everything is hidden, so a face can never slip through.
+  return lockPhoto(original, photo.name, password, photo.faces ?? []);
 }
 
 const hasSession = (id: string) => state.sessions.some((session) => session.id === id);

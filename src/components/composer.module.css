@@ -26,6 +26,35 @@
   object-fit: cover;
 }
 
+.preview {
+  position: relative;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.preview span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 3px 0 4px;
+  background: rgb(0 0 0 / 70%);
+  color: #fff;
+  font-size: 0.8125rem;
+}
+
+.password {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+}
+
+.password > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
 .remove {
   position: absolute;
   top: 4px;
@@ -52,7 +81,11 @@
 }
 
 .strength {
-  width: 270px;
+  margin-bottom: 10px;
+}
+
+.kind {
+  width: 320px;
   margin-left: auto;
 }
 
@@ -62,7 +95,7 @@
     justify-content: space-between;
   }
 
-  .strength {
+  .kind {
     order: 1;
     width: 100%;
     margin: 0;

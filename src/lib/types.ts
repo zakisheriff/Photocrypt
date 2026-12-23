@@ -1,4 +1,12 @@
+import type { Box } from "./boxes.ts";
 import type { Strength } from "./strength.ts";
+
+/** What to do with photos: hide faces or everything behind a password, or add noise. */
+export type Protection =
+  | { kind: "face" | "photo"; password: string }
+  | { kind: "noise"; strength: Strength };
+
+export type StagedPhoto = { id: string; file: File; faces: Box[] };
 
 export type Photo = {
   id: string;
@@ -9,14 +17,18 @@ export type Photo = {
   progress: number;
   /** Why it failed, as a code from `errors.ts`. */
   problem?: string;
+  /** Where the faces are, when only faces are locked. */
+  faces?: Box[];
   width?: number;
   height?: number;
 };
 
-/** Photos added together, protected with the same strength. */
+/** Photos added together and protected the same way. */
 export type Batch = {
   id: string;
-  strength: Strength;
+  /** Missing in history saved before locking existed, which was all noise. */
+  kind?: Protection["kind"];
+  strength?: Strength;
   photos: Photo[];
 };
 
