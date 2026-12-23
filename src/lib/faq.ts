@@ -18,7 +18,7 @@ export const FAQ = [
   {
     question: "Is locking a face safer than blurring it?",
     answer:
-      "Yes. Blur is made from the original pixels, so some of the face can sometimes be recovered. The 0s and 1s hold only an encrypted copy, which looks random without the password. Choose a strong one, because a weak password can be guessed.",
+      "Yes. Blur is made from the original pixels, so some of the face can sometimes be recovered. The 0s and 1s hold only an encrypted copy, which looks random without the password. A short password can be guessed, so use a longer one for photos you post in public.",
   },
   {
     question: "Are my photos uploaded?",

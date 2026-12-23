@@ -18,7 +18,7 @@ It's free, needs no account, and your photo never leaves your device.
 1. Open [photocrypt.theatom.lk](https://photocrypt.theatom.lk) and press **Lock Photos**. You can add several at once.
 2. Choose **Lock Face**. The site starts on **Lock Photo**, which hides the whole picture.
 3. Tap each photo and draw a box over every face you want to hide.
-4. Type a password, or press the dice to get a strong one.
+4. Type a password, or press the dice for a 4-digit code. Type a longer one if you will post the photo in public, because short codes can be guessed.
 5. Press the arrow, then download the locked photo.
 
 Make each box a little bigger than the face. Hair, ears, tattoos and name tags can identify someone too, and anything outside the box stays visible.

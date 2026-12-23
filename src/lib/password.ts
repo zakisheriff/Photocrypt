@@ -1,9 +1,5 @@
-/** 32 characters that are hard to mix up, so there is no 0, 1, l or o. */
-const LETTERS = "abcdefghijkmnpqrstuvwxyz23456789";
-
-/** Four groups of four, which is far too many combinations to guess. */
+/** A random 4-digit code, which is easy to remember and share. */
 export function suggestPassword(): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(16));
-  const text = Array.from(bytes, (byte) => LETTERS[byte % LETTERS.length]).join("");
-  return text.match(/.{4}/g)!.join("-");
+  const [number] = crypto.getRandomValues(new Uint32Array(1));
+  return String(number % 10000).padStart(4, "0");
 }
