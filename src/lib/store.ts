@@ -20,6 +20,8 @@ let state = empty;
 let loading: Promise<void> | undefined;
 /** Passwords by batch, kept only until the page closes and never saved. */
 const passwords = new Map<string, string>();
+/** The password for photos locked since the page opened. */
+export const passwordOf = (batchId: string) => passwords.get(batchId);
 const listeners = new Set<() => void>();
 
 function update(next: Partial<State>) {

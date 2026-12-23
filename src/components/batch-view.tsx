@@ -5,6 +5,7 @@ import { downloadPhotos } from "@/lib/download";
 import { retryPhoto } from "@/lib/store";
 import { countFiles, isVideo } from "@/lib/names";
 import type { Batch, Photo } from "@/lib/types";
+import { AiPrompt } from "./ai-prompt";
 import styles from "./batch-view.module.css";
 import { DownloadIcon } from "./icons";
 import { Logo } from "./logo";
@@ -47,6 +48,7 @@ export function BatchView({ batch, sessionId }: { batch: Batch; sessionId: strin
             Download All
           </GlassButton>
         )}
+        {locked && done.some(({ type }) => !isVideo(type)) && <AiPrompt batchId={batch.id} />}
       </div>
     </section>
   );
