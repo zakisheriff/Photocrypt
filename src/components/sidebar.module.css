@@ -363,18 +363,27 @@
     transition: none;
   }
 
-  /* Each highlight is only as wide as its words. */
   .item {
     width: fit-content;
     max-width: 100%;
-    height: 37px;
-    gap: 12px;
-    padding-right: 16px;
+    height: 42px;
+    gap: 14px;
+    font-size: 1.1875rem;
   }
 
   .item svg {
-    width: 19px;
-    height: 19px;
+    width: 23px;
+    height: 23px;
+  }
+
+  /* Bold words show the current page here, with no gray behind them. */
+  .item:hover,
+  .current {
+    background: none;
+  }
+
+  .current {
+    font-weight: 700;
   }
 
   .top {
@@ -389,7 +398,6 @@
 
   .history .item {
     height: 34px;
-    padding-right: 10px;
   }
 
   .rename {
