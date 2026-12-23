@@ -35,7 +35,8 @@
 > **"Your photos should stay yours."**
 >
 > Lock a photo, post it on Instagram, send it on WhatsApp or pin it on Pinterest.  
-> Everyone sees 0s and 1s. The people with your password see the photo.
+> Everyone sees 0s and 1s. The people with your password see the photo.  
+> We have no database, and never get your photos or passwords.
 
 ---
 
@@ -44,7 +45,7 @@
 Photocrypt's mission is to be:
 
 - **A free way to share private photos anywhere** — no paywalls, no subscriptions
-- **A private, on-device website** where photos are never uploaded
+- **A private, on-device website** with no database and no uploads
 - **A simple experience** that anyone can use without knowing about encryption
 
 ---
@@ -129,14 +130,16 @@ Copies that apps have compressed, and clear screenshots, can be unlocked too, at
 
 ## Privacy First
 
+**We never get your photos.** Everything happens in your own browser, and nothing is stored on our side.
+
 - **On-Device Processing**  
-  Photos are locked and unlocked in your browser with Web Crypto. They are never uploaded.
+  Photos are locked and unlocked in your browser with Web Crypto. Photos and passwords are never sent to us.
 
 - **Enforced by the Browser**  
   In production, a content security policy blocks the page from sending data to other sites.
 
 - **No Account, No Database**  
-  History is saved only in your browser, and you can delete it at any time.
+  We have nowhere to store your photos. History is saved only in your browser, and you can delete it at any time.
 
 - **Private Analytics**  
   Vercel Web Analytics counts page visits without cookies. It never sees photos or passwords.
