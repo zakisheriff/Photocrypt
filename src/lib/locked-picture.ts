@@ -36,7 +36,7 @@ export async function drawLocked(photo: ImageBitmap, password: string, faces: Bo
     height: Math.max(1, Math.round(photo.height * scale)),
   };
   const upright = size.height >= size.width;
-  const square = size.width > LONGEST_SIDE * 0.8 ? LARGE_SQUARE : SMALL_SQUARE;
+  const square = faces.length && size.width > LONGEST_SIDE * 0.8 ? LARGE_SQUARE : SMALL_SQUARE;
   const canvas = document.createElement("canvas");
   let areas: Area[];
   if (faces.length) {
@@ -46,9 +46,10 @@ export async function drawLocked(photo: ImageBitmap, password: string, faces: Bo
     canvas.height = upright ? size.height : strip.end;
     if (strip.area) areas.push(strip.area);
   } else {
-    // Nothing of the photo shows, so use a shape that no app crops.
-    canvas.width = upright ? LONGEST_SIDE * 0.8 : LONGEST_SIDE;
-    canvas.height = upright ? LONGEST_SIDE : LONGEST_SIDE * 0.8;
+    // Nothing of the photo shows, so use a shape that no app crops. Apps limit the width,
+    // so an upright picture has room for more digits, and so for a sharper copy.
+    canvas.width = LONGEST_SIDE * 0.8;
+    canvas.height = LONGEST_SIDE;
     areas = [{ left: 0, top: 0, width: canvas.width, height: canvas.height }];
   }
   const context = pen(canvas);
@@ -262,7 +263,7 @@ async function shrink(
     if (digits) clipTo(context, digits, size, SAVED, square);
     context.drawImage(photo, 0, 0, size.width, size.height);
     const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
-    for (const share of [0.97, 0.85]) {
+    for (const share of [1, 0.97, 0.85]) {
       const copy = await encode(pixels, { target_size: Math.floor(room * share), pass: 8, method: 6 });
       if (copy.byteLength <= room) return new Uint8Array(copy);
     }
