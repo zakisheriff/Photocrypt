@@ -64,7 +64,14 @@ export function Sidebar({ open, setOpen }: Props) {
         aria-label="Close menu"
         onClick={close}
       />
-      <aside className={`${styles.sidebar} ${open ? styles.open : ""}`} aria-label="Menu">
+      <aside
+        className={`${styles.sidebar} ${open ? styles.open : ""}`}
+        aria-label="Menu"
+        // Pressing any empty part of the narrow menu opens it.
+        onClick={(event) => {
+          if (!open && !(event.target as Element).closest("a, button")) setOpen(true);
+        }}
+      >
         <div className={styles.top}>
           <IconButton
             label={open ? "Photocrypt" : "Open menu"}
@@ -149,6 +156,25 @@ export function Sidebar({ open, setOpen }: Props) {
             ))}
           </ul>
         </section>
+        <div className={styles.shortcuts}>
+          <a
+            href={SITE.source}
+            target="_blank"
+            rel="noreferrer"
+            className={styles.item}
+            aria-label="GitHub"
+            title="GitHub"
+          >
+            <GitHubIcon />
+          </a>
+          <GlassButton
+            variant="filled"
+            icon={<NewIcon />}
+            aria-label="New Photos"
+            title="New Photos"
+            onClick={() => show(null)}
+          />
+        </div>
         <div className={styles.bottom}>
           <GlassButton variant="filled" icon={<NewIcon />} onClick={() => show(null)}>
             New Photos

@@ -24,6 +24,7 @@
 .top {
   display: flex;
   align-items: center;
+  width: calc(var(--menu-width) - 20.5px);
   margin-bottom: 14px;
 }
 
@@ -67,15 +68,17 @@
 .bottom,
 .close {
   opacity: 0;
-  transition: var(--drawer-motion);
-  transition-property: opacity, transform;
+  /* Closing, the words stay where they are and fade before the menu covers them. */
+  transition:
+    opacity 0.14s ease,
+    visibility 0.14s,
+    transform 0s 0.14s;
 }
 
-/* The words glide in from the left. */
 .name,
 .item span,
 .history {
-  transform: translateX(-70px);
+  transform: translateX(-14px);
 }
 
 .open .name,
@@ -85,6 +88,12 @@
 .open .close {
   opacity: 1;
   transform: none;
+  transition: var(--drawer-motion);
+  transition-property: opacity, transform;
+}
+
+.sidebar:not(.open) {
+  cursor: pointer;
 }
 
 /* Hidden parts of the narrow desktop menu can't be clicked or reached by keyboard. */
@@ -125,6 +134,8 @@
 
 .history {
   flex: 1;
+  /* Keeps its width while the menu closes, so the text does not wrap again. */
+  width: calc(var(--menu-width) - 20.5px);
   min-height: 0;
   margin-top: 20px;
   overflow-y: auto;
@@ -145,6 +156,31 @@
   padding: 0 10px;
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+/* GitHub and New Photos, for the narrow menu. */
+.shortcuts {
+  position: absolute;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  left: 8px;
+  display: grid;
+  gap: 10px;
+  width: 44px;
+  justify-items: center;
+  transition:
+    opacity 0.2s ease 0.16s,
+    visibility 0.2s 0.16s;
+}
+
+.shortcuts .item {
+  width: 40px;
+}
+
+.open .shortcuts {
+  visibility: hidden;
+  opacity: 0;
+  transition-duration: 0.1s;
+  transition-delay: 0s;
 }
 
 .bottom {
@@ -254,6 +290,10 @@
 
   .open > * {
     pointer-events: auto;
+  }
+
+  .shortcuts {
+    display: none;
   }
 
   .sidebar:not(.open) :is(.name, .history, .bottom) {
