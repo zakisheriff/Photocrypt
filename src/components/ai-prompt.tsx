@@ -6,8 +6,10 @@ import { passwordOf } from "@/lib/store";
 import { unlockPrompt } from "@/lib/unlock-prompt";
 import styles from "./ai-prompt.module.css";
 
-/** Copies a message that lets ChatGPT or Gemini unlock a photo, after a strict warning. */
-export function AiPrompt({ batchId }: { batchId: string }) {
+type Props = { batchId: string; onDownload: () => void };
+
+/** Downloads a locked photo and copies a message that lets ChatGPT or Gemini unlock it, after a strict warning. */
+export function AiPrompt({ batchId, onDownload }: Props) {
   const [open, setOpen] = useState(false);
   const [result, setResult] = useState<"copied" | "failed">();
 
@@ -22,12 +24,13 @@ export function AiPrompt({ batchId }: { batchId: string }) {
       () => setResult("copied"),
       () => setResult("failed"),
     );
+    onDownload();
   };
 
   return (
     <>
       <GlassButton className={styles.button} onClick={() => setOpen(true)}>
-        {result === "copied" ? "Prompt Copied" : result === "failed" ? "Couldn't Copy" : "Copy ChatGPT Prompt"}
+        {result === "copied" ? "Prompt Copied" : result === "failed" ? "Couldn't Copy" : "Download and Copy Prompt"}
       </GlassButton>
       <GlassAlert
         open={open}
@@ -39,12 +42,12 @@ export function AiPrompt({ batchId }: { batchId: string }) {
             up to 30 days.
             <br />
             <br />
-            For other photos, open a <b>temporary chat</b>, add the locked photo, and paste this prompt.
+            For other photos, open a <b>temporary chat</b>, add the downloaded photo, and paste the prompt.
           </>
         }
         actions={[
           { label: "Cancel", role: "cancel" },
-          { label: "Copy Prompt", onSelect: copy },
+          { label: "Continue", onSelect: copy },
         ]}
       />
     </>

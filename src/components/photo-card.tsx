@@ -7,6 +7,7 @@ import { downloadPhotos } from "@/lib/download";
 import { usePhotoUrl } from "@/lib/files";
 import { isVideo } from "@/lib/names";
 import type { Batch, Photo } from "@/lib/types";
+import { AiPrompt } from "./ai-prompt";
 import { BitsWave } from "./bits-wave";
 import { DownloadIcon, RetryIcon } from "./icons";
 import styles from "./photo-card.module.css";
@@ -14,10 +15,11 @@ import styles from "./photo-card.module.css";
 type Props = {
   photo: Photo;
   kind: Batch["kind"];
+  batchId: string;
   onRetry: () => void;
 };
 
-export function PhotoCard({ photo, kind, onRetry }: Props) {
+export function PhotoCard({ photo, kind, batchId, onRetry }: Props) {
   const done = photo.status === "done";
   const working = photo.status === "working";
   // Stays after the work is done, until it has opened to show the result.
@@ -48,6 +50,9 @@ export function PhotoCard({ photo, kind, onRetry }: Props) {
           </div>
         )}
       </div>
+      {done && kind !== "noise" && kind && !isVideo(photo.type) && (
+        <AiPrompt batchId={batchId} onDownload={() => downloadPhotos([photo], kind)} />
+      )}
       {photo.status === "waiting" && <p className={styles.status}>Waiting its turn</p>}
       {photo.status === "working" && <p className={styles.status}>Locking</p>}
       {photo.status === "failed" && (
