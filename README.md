@@ -19,7 +19,14 @@
 
 <br />
 
-**[View on GitHub: https://github.com/zakisheriff/Photocrypt](https://github.com/zakisheriff/Photocrypt)**
+<a href="https://photocrypt.theatom.lk">
+<img src="https://img.shields.io/badge/View%20Live%20Demo-Click%20Here-0071e3?style=for-the-badge&logo=safari&logoColor=white" height="50" />
+</a>
+
+<br />
+<br />
+
+**[Visit Live Site: https://photocrypt.theatom.lk](https://photocrypt.theatom.lk)**
 
 </div>
 
