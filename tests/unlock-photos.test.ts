@@ -1,15 +1,15 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { lockInside } from "../src/lib/locked-file.ts";
+import { lockInside, unlock } from "../src/lib/locked-file.ts";
 import { unlockPhotos, type OpenedPhoto } from "../src/lib/unlock-photos.ts";
 
 const cover = new Uint8Array(readFileSync("public/icons/icon-192.png"));
-const locked = async (id: string, password: string, type = "image/jpeg") => ({
-  id,
-  name: `${id}-locked.png`,
-  bytes: await lockInside(cover, { name: `${id}.jpg`, type, bytes: new Uint8Array([1, 2]) }, password),
-});
+const locked = async (id: string, password: string, type = "image/jpeg") => {
+  const original = { name: `${id}.jpg`, type, bytes: new Uint8Array([1, 2]) };
+  const file = await lockInside(cover, original, password);
+  return { id, name: `${id}-locked.png`, open: (attempt: string) => unlock(file, attempt) };
+};
 
 test("opens every photo that fits the password and keeps the rest", async () => {
   const photos = [await locked("a", "one"), await locked("b", "two"), await locked("c", "one")];

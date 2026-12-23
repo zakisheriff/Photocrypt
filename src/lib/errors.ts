@@ -5,7 +5,7 @@ const MESSAGES: Record<string, string> = {
   NO_PASSWORD:
     "Passwords are forgotten when the page closes. Add this photo again to lock it.",
   NOT_LOCKED:
-    "There is no locked photo in this file. Apps that shrink photos remove it, so ask for the photo to be sent as a file.",
+    "No locked photo was found here. The copy may be cropped, too small, or not from Photocrypt.",
   WRONG_PASSWORD: "That password doesn't open this photo. Check it and try again.",
   MISSING: "The original photo is no longer saved in this browser. Add it again.",
 };

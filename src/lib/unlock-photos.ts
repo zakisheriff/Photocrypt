@@ -1,7 +1,11 @@
-import { unlock } from "./locked-file.ts";
+import type { OriginalPhoto } from "./locked-file.ts";
 
-export type LockedPhoto = { id: string; name: string; bytes: Uint8Array };
-export type OpenedPhoto = { id: string; file: File };
+export type LockedPhoto = {
+  id: string;
+  name: string;
+  open: (password: string) => Promise<OriginalPhoto>;
+};
+export type OpenedPhoto = { id: string; file: File; isCopy: boolean };
 
 /**
  * Try one password on many photos. Any it doesn't open are kept, so another
@@ -17,10 +21,10 @@ export async function unlockPhotos(
   // One at a time, so many large photos never compete for memory.
   for (const photo of photos) {
     try {
-      const { name, type, bytes } = await unlock(photo.bytes, password);
+      const { name, type, bytes, isCopy = false } = await photo.open(password);
       // Only ever treat the contents as a picture, whatever the file claims to be.
       const safeType = /^image\/(?!svg)/.test(type) ? type : "";
-      onOpened({ id: photo.id, file: new File([bytes], name, { type: safeType }) });
+      onOpened({ id: photo.id, file: new File([bytes], name, { type: safeType }), isCopy });
     } catch (error) {
       left.push(photo);
       problem = error instanceof Error ? error.message : "UNKNOWN";

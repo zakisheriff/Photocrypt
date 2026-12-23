@@ -4,7 +4,7 @@ import { GlassButton } from "@zakisheriff/liquid-glass";
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 import { downloadFiles } from "@/lib/download";
 import { explainProblem } from "@/lib/errors";
-import { isLocked } from "@/lib/locked-file";
+import { findLocked } from "@/lib/locked-picture";
 import { createId } from "@/lib/names";
 import { unlockPhotos, type LockedPhoto, type OpenedPhoto } from "@/lib/unlock-photos";
 import { DownloadIcon, PlusIcon, UnlockIcon } from "./icons";
@@ -21,23 +21,26 @@ export function Unlocker() {
   const [password, setPassword] = useState("");
   const [problem, setProblem] = useState<string>();
   const [busy, setBusy] = useState(false);
+  const [checking, setChecking] = useState(false);
 
   const choose = async (files: File[]) => {
-    if (!files.length || busy) return;
-    const read = await Promise.all(
-      files.map(async (file) => ({
-        id: createId(),
-        name: file.name,
-        bytes: new Uint8Array(await file.arrayBuffer()),
-      })),
-    );
-    const good = read.filter(({ bytes }) => isLocked(bytes));
-    const bad = read.filter((photo) => !good.includes(photo));
+    if (!files.length || busy || checking) return;
+    setChecking(true);
+    setProblem(undefined);
+    const good: LockedPhoto[] = [];
+    const bad: File[] = [];
+    // One at a time, because searching a picture takes a lot of memory.
+    for (const file of files) {
+      const open = await findLocked(file).catch(() => undefined);
+      if (open) good.push({ id: createId(), name: file.name, open });
+      else bad.push(file);
+    }
+    setChecking(false);
     // With nothing left to unlock, new photos start a new round.
     if (good.length && !locked.length) setOpened([]);
     setLocked((current) => [...current, ...good]);
     if (!bad.length) setProblem(undefined);
-    else if (read.length === 1) setProblem(explainProblem("NOT_LOCKED"));
+    else if (files.length === 1) setProblem(explainProblem("NOT_LOCKED"));
     else {
       const names = bad.map(({ name }) => name).join(", ");
       setProblem(`These files have no locked photo inside, so they were left out: ${names}`);
@@ -111,7 +114,11 @@ export function Unlocker() {
             icon={<DownloadIcon />}
             onClick={() => downloadFiles(opened.map(({ file }) => file))}
           >
-            {opened.length === 1 ? "Download Original" : "Download All"}
+            {opened.length > 1
+              ? "Download All"
+              : opened[0].isCopy
+                ? "Download Photo"
+                : "Download Original"}
           </GlassButton>
           {locked.length === 0 && (
             <GlassButton onClick={() => picker.current?.click()}>Unlock Another</GlassButton>
@@ -148,10 +155,10 @@ export function Unlocker() {
                 type="button"
                 variant={locked.length ? "clear" : "filled"}
                 icon={<PlusIcon />}
-                disabled={busy}
+                disabled={busy || checking}
                 onClick={() => picker.current?.click()}
               >
-                {locked.length ? "Add More" : "Choose Locked Photos"}
+                {checking ? "Checking" : locked.length ? "Add More" : "Choose Locked Photos"}
               </GlassButton>
               {locked.length > 0 && (
                 <GlassButton type="submit" variant="filled" icon={<UnlockIcon />} disabled={busy}>

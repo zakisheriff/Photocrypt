@@ -31,6 +31,6 @@ export function uniqueNames(names: string[]): string[] {
   });
 }
 
-function withoutExtension(fileName: string): string {
+export function withoutExtension(fileName: string): string {
   return fileName.replace(/\.[^.]+$/, "") || fileName;
 }

@@ -2,15 +2,21 @@
  * A locked photo is a normal PNG with the encrypted original stored in a chunk
  * of its own. Any app can show the picture, but only the password opens the original.
  */
-export type OriginalPhoto = { name: string; type: string; bytes: Uint8Array<ArrayBuffer> };
+export type OriginalPhoto = {
+  name: string;
+  type: string;
+  bytes: Uint8Array<ArrayBuffer>;
+  /** Brought back from the 0s and 1s, so smaller than the exact original. */
+  isCopy?: boolean;
+};
 
 const SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 const CHUNK = "pcRt";
 const VERSION = 1;
-const ROUNDS = 600_000;
+export const ROUNDS = 600_000;
 /** A made-up file could otherwise ask for so many rounds that the page hangs. */
 const MOST_ROUNDS = 5_000_000;
-const SALT = 16;
+export const SALT = 16;
 const NONCE = 12;
 /** Version, rounds, salt and nonce come before the encrypted part. */
 const HEADER = 1 + 4 + SALT + NONCE;
@@ -35,7 +41,7 @@ export async function lockInside(
   new DataView(size.buffer).setUint32(0, about.length);
   const secret = join([size, about, original.bytes]);
 
-  const key = await makeKey(password, header, ROUNDS);
+  const key = await makeKey(password, saltOf(header), ROUNDS);
   const encrypted = await crypto.subtle.encrypt(settings(header), key, secret);
 
   const end = findChunk(cover, "IEND");
@@ -57,7 +63,7 @@ export async function unlock(file: Uint8Array, password: string): Promise<Origin
   const rounds = new DataView(header.buffer).getUint32(1);
   if (rounds < 1 || rounds > MOST_ROUNDS) throw new Error("NOT_LOCKED");
 
-  const key = await makeKey(password, header, rounds);
+  const key = await makeKey(password, saltOf(header), rounds);
   let secret: Uint8Array<ArrayBuffer>;
   try {
     secret = new Uint8Array(
@@ -80,14 +86,20 @@ function settings(header: Uint8Array<ArrayBuffer>): AesGcmParams {
   return { name: "AES-GCM", iv: header.slice(5 + SALT), additionalData: header };
 }
 
-async function makeKey(password: string, header: Uint8Array<ArrayBuffer>, iterations: number) {
+const saltOf = (header: Uint8Array<ArrayBuffer>) => header.slice(5, 5 + SALT);
+
+export async function makeKey(
+  password: string,
+  salt: Uint8Array<ArrayBuffer>,
+  iterations: number,
+) {
   // Browsers only offer encryption on secure pages.
   if (!crypto.subtle) throw new Error("NOT_SECURE");
   // Phones and computers can write the same accented letter differently.
   const text = new TextEncoder().encode(password.normalize("NFKC"));
   const base = await crypto.subtle.importKey("raw", text, "PBKDF2", false, ["deriveKey"]);
   return crypto.subtle.deriveKey(
-    { name: "PBKDF2", hash: "SHA-256", salt: header.slice(5, 5 + SALT), iterations },
+    { name: "PBKDF2", hash: "SHA-256", salt, iterations },
     base,
     { name: "AES-GCM", length: 256 },
     false,
