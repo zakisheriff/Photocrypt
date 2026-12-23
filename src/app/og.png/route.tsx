@@ -14,19 +14,13 @@ export function GET() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
           background: "#ffffff",
-          color: "#0d0d0d",
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`data:image/png;base64,${logo}`} width={260} height={260} alt="" />
-        <div style={{ marginTop: 24, fontSize: 84, letterSpacing: -3 }}>Photocrypt</div>
-        <div style={{ marginTop: 12, fontSize: 38, color: "#5d5d5d" }}>
-          Lock faces and photos behind a password
-        </div>
+        <img src={`data:image/png;base64,${logo}`} width={440} height={440} alt="" />
       </div>
     ),
     { width: 1200, height: 630 },

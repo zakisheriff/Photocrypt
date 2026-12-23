@@ -32,7 +32,7 @@ export function pageMetadata({ path, title, description, article }: Page): Metad
     url: "/og.png",
     width: 1200,
     height: 630,
-    alt: "Photocrypt locks faces and photos behind a password",
+    alt: "The Photocrypt logo",
   };
   const shared = { title: title ?? SITE.title, description };
   return {
