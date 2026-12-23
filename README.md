@@ -14,7 +14,7 @@
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61dafb?style=for-the-badge&logo=react&logoColor=black)
-![TensorFlow.js](https://img.shields.io/badge/TensorFlow.js-4.22-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
 <br />
@@ -52,13 +52,13 @@ Photocrypt lets you **hide a face, or the whole photo, before it is shared**. So
 ## 🎨 Apple-Inspired "Liquid Glass" Design
 
 - **Real Liquid Glass**  
-  Buttons, the photo composer, sheets and compare controls use [@zakisheriff/liquid-glass](https://github.com/zakisheriff/Liquid-Glass).
+  Buttons, the photo composer, sheets and text fields use [@zakisheriff/liquid-glass](https://github.com/zakisheriff/Liquid-Glass).
 
 - **Familiar Chat Layout**  
-  Add photos, get protected photos back, and find past ones in the sidebar.
+  Add photos, get locked photos back, and find past ones in the sidebar.
 
-- **Binary Sweep**  
-  While a photo is being protected, 0s and 1s sweep across it, just like the logo.
+- **Made of 0s and 1s**  
+  Hidden areas are filled with 0s and 1s, just like the logo.
 
 - **Works Everywhere**  
   Made for phones, tablets and desktops, in light and dark mode.
@@ -81,46 +81,19 @@ Photocrypt lets you **hide a face, or the whole photo, before it is shared**. So
 
 ---
 
-## 🤖 How the Noise Works
-
-Noise is a separate option for photos that must look normal. It only targets Stable Diffusion and similar models.
-
-- **AI Models See Photos Differently**  
-  Models like Stable Diffusion first use an encoder to compress a photo into a small set of numbers called a latent, then edit from that.
-
-- **Misleading the Encoder**  
-  Photocrypt runs [TAESD](https://github.com/madebyollin/taesd), a small copy of that encoder, in your browser. Over 40 rounds it nudges the pixels so the encoder reads the photo wrongly. This technique is called projected gradient descent (PGD).
-
-- **Keeping the Photo Natural**  
-  Noise hides in busy areas such as hair and fabric. Smooth areas such as skin and sky get about a fifth as much, so they stay clean.
-
-- **Built for Real Sharing**  
-  Noise is optimized at two sizes at once, because editors shrink photos before using AI. It is then applied at the photo's full resolution.
-
-### Early Results
-
-We compared protected photos with the original using Stable Diffusion's real encoder, which Photocrypt does not use while protecting. Higher means the encoder was misled more.
-
-| Photo sent to the encoder | At 512px | At 768px |
-|---|---|---|
-| Random noise, same amount as Balanced | 0.03 | 0.08 |
-| **Photocrypt, Balanced** | **0.28** | **0.30** |
-| **Photocrypt, Strong** | **0.39** | **0.41** |
-
-This is one test photo, measured on the encoder only. Complete Stable Diffusion edits have not been tested yet. In a manual test, ChatGPT edited a protected photo normally.
-
----
-
 ## 🔐 Privacy First
 
 - **On-Device Processing**  
-  Photos are processed in your browser with WebGPU or WebGL. They are never uploaded.
+  Photos are locked and unlocked in your browser with Web Crypto. They are never uploaded.
 
 - **Enforced by the Browser**  
   In production, a content security policy blocks the page from sending data to other sites.
 
 - **No Account, No Database**  
   History is saved only in your browser, and you can delete it at any time.
+
+- **Private Analytics**  
+  Vercel Web Analytics counts page visits without cookies. It never sees photos or passwords.
 
 - **Hidden Details**  
   Shared pictures leave out camera and location details. A locked original keeps them, encrypted, until it is unlocked.
@@ -138,14 +111,8 @@ This is one test photo, measured on the encoder only. Complete Stable Diffusion 
 - **AI Can Still Invent a Face**  
   It can fill the hidden area with a made-up face, and edit anything left visible. It can't get the real face from that photo.
 
-- **Noise Is Model Dependent**  
-  Noise targets Stable Diffusion and models that read photos the same way. **It does not stop ChatGPT**, and other AI tools may not be affected either.
-
-- **Noise Can Be Weakened**  
-  Heavy compression, screenshots, cropping or deliberate removal attempts may reduce the effect.
-
-- **Noise Doesn't Hide Anything**  
-  It does not hide faces, lock the photo or stop face recognition. Use a lock for that.
+- **It Doesn't Protect Visible Faces**  
+  An earlier version hid noise in normal-looking photos. ChatGPT still edited them, so that option was removed.
 
 ---
 
@@ -155,26 +122,18 @@ This is one test photo, measured on the encoder only. Complete Stable Diffusion 
 Photocrypt/
 ├── blogs/                      # Blog posts in markdown
 ├── public/
-│   ├── icons/                  # App icons
-│   └── models/                 # TAESD encoder, 2.5 MB
-├── scripts/
-│   └── convert_model.py        # Shrinks the encoder for the browser
+│   └── icons/                  # App icons
 ├── src/
 │   ├── app/                    # Pages, favicon and web app manifest
 │   │   ├── blog/               # Shows the posts in blogs/
 │   │   ├── how-it-works/       # Plain-language explanation
 │   │   └── unlock/             # Opens locked photos
-│   ├── components/             # Composer, photo cards, compare view, sidebar
-│   ├── engine/                 # Noise engine
-│   │   ├── encoder.ts          # Encoder with an exact backward pass
-│   │   ├── find-noise.ts       # Searches for the noise
-│   │   ├── hiding-room.ts      # Keeps noise off smooth areas
-│   │   └── apply-noise.ts      # Adds it at full resolution
-│   ├── lib/                    # Locking, history, downloads and photo queue
-│   │   ├── locked-file.ts      # Encrypts the original into a PNG
-│   │   └── lock-photo.ts       # Replaces faces with 0s and 1s
-│   └── worker/                 # Runs the engine in the background
-└── tests/                      # Engine and helper tests
+│   ├── components/             # Composer, face marking, unlock page, sidebar
+│   └── lib/                    # Locking, history and downloads
+│       ├── locked-file.ts      # Encrypts the original into a PNG
+│       ├── lock-photo.ts       # Replaces faces with 0s and 1s
+│       └── unlock-photos.ts    # Tries one password on many photos
+└── tests/                      # Locking and helper tests
 ```
 
 ---
@@ -221,32 +180,23 @@ npm run lint
 
 ✅ **Lock Face** — Hide one or more faces behind a password  
 ✅ **Lock Photo** — Hide the whole photo behind a password  
-✅ **Unlock Page** — Get the exact original back  
+✅ **Unlock Page** — Get the exact originals back, many at a time  
 ✅ **Multiple Photos** — Add, drop or paste as many as you like  
-✅ **Three Noise Strengths** — Light, Balanced and Strong  
-✅ **Compare View** — Drag between the original and protected photo  
-✅ **Show Noise** — See exactly what was added  
 ✅ **Downloads** — Save one photo, or all of them as a zip  
 ✅ **Local History** — Search past photos by file name  
-✅ **Original Resolution** — Up to 16 megapixels  
 ✅ **Blog** — Posts on how Photocrypt works and its limits  
-
-### Planned
-
-⬜ **More AI Models** — Protect against more than one encoder  
-⬜ **Editing Tests** — Measure the effect on complete AI edits  
 
 ---
 
 ## 🔧 Tech Stack
 
 - **Next.js** + **React** — Website
-- **TypeScript** — Protection engine and interface
-- **TensorFlow.js** — Runs the encoder on the graphics chip
+- **TypeScript** — Locking and interface
 - **Liquid Glass** — Interface components
 - **Web Crypto** — Encrypts locked photos
 - **IndexedDB** — History in the browser
 - **fflate** — Zip downloads
+- **Vercel Web Analytics** — Page visits
 
 ---
 
@@ -258,7 +208,7 @@ The website is fully static and needs no database or environment variables.
 2. Keep the default Next.js settings
 3. Deploy
 
-Serve it over HTTPS, because browsers only allow encryption and WebGPU on secure sites.
+Serve it over HTTPS, because browsers only allow encryption on secure sites.
 
 ---
 
@@ -270,9 +220,9 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 🙏 Credits
 
-Photocrypt is inspired by **[PhotoGuard](https://github.com/MadryLab/photoguard)** from **MadryLab at MIT**, created by Hadi Salman, Alaa Khaddaj, Guillaume Leclerc, Andrew Ilyas and Aleksander Madry. The core idea of protecting photos by misleading AI image models comes from their research.
+Photocrypt is inspired by **[PhotoGuard](https://github.com/MadryLab/photoguard)** from **MadryLab at MIT**, created by Hadi Salman, Alaa Khaddaj, Guillaume Leclerc, Andrew Ilyas and Aleksander Madry. The goal of protecting photos from AI editing before they are shared comes from their research. PhotoGuard misleads AI with hidden noise, while Photocrypt hides the face and encrypts the original.
 
-The encoder that runs in the browser is **[TAESD](https://github.com/madebyollin/taesd)** by Ollin Boer Bohan (MIT License).
+Earlier versions also used **[TAESD](https://github.com/madebyollin/taesd)** by Ollin Boer Bohan (MIT License).
 
 - **Paper:** [Raising the Cost of Malicious AI-Powered Image Editing](https://arxiv.org/abs/2302.06588)
 - **Blog post:** [gradientscience.org/photoguard](https://gradientscience.org/photoguard)

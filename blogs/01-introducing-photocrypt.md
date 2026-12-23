@@ -9,6 +9,8 @@ url: "https://photocrypt.theatom.lk/blog/introducing-photocrypt"
 
 # Introducing Photocrypt: Free, Open-Source Photo Protection in Your Browser
 
+> **Update, 23 December 2026:** Photocrypt no longer adds noise, because ChatGPT still edited the photos. It now [locks faces and photos behind a password](https://photocrypt.theatom.lk/how-it-works). This post describes the earlier version.
+
 > **"Your photos should stay yours."**
 
 Anyone can download a photo from social media and use modern AI image-editing tools to place the person in it somewhere they have never been, alter their appearance, or repurpose their likeness without consent.

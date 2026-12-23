@@ -9,6 +9,8 @@ url: "https://photocrypt.theatom.lk/blog/writing-an-exact-backward-pass"
 
 # Writing an Exact Backward Pass by Hand in TensorFlow.js
 
+> **Update, 23 December 2026:** Photocrypt no longer adds noise, because ChatGPT still edited the photos. It now [locks faces and photos behind a password](https://photocrypt.theatom.lk/how-it-works). This post describes the earlier version.
+
 Each round of Projected Gradient Descent (PGD) runs a forward pass through the TAESD encoder, then a backward pass to find out which direction to nudge every pixel.
 
 TensorFlow.js can work out the backward pass automatically with `tf.grad`. Photocrypt doesn't use it. We wrote the backward pass by hand, for two reasons.

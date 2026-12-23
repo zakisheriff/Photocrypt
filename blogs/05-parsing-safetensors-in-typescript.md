@@ -9,6 +9,8 @@ url: "https://photocrypt.theatom.lk/blog/parsing-safetensors-in-typescript"
 
 # Parsing Safetensors and IEEE 754 Half-Floats in Pure TypeScript
 
+> **Update, 23 December 2026:** Photocrypt no longer adds noise, because ChatGPT still edited the photos. It now [locks faces and photos behind a password](https://photocrypt.theatom.lk/how-it-works). This post describes the earlier version.
+
 To keep Photocrypt lean and dependency-free on the model-loading side, we didn't want to bundle a heavy Python-bridge or ONNX runtime just to read model weights. Instead, we wrote a minimal `.safetensors` loader in pure TypeScript.
 
 ## The `.safetensors` Binary Format

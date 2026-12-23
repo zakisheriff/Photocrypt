@@ -2,6 +2,8 @@
 
 Ten articles covering Photocrypt ([photocrypt.theatom.lk](https://photocrypt.theatom.lk)) — its mission, browser-based architecture, TensorFlow.js engine, and honest threat model.
 
+The posts describe the earlier version, which added noise to photos. Photocrypt now locks faces and photos behind a password instead.
+
 1. [Introducing Photocrypt: Free, Open-Source Photo Protection in Your Browser](./01-introducing-photocrypt.md)
 2. [How AI Image Editors Actually "See" Your Photos (and Why We Can Mislead Them)](./02-how-ai-image-editors-see-your-photos.md)
 3. [From MIT's PhotoGuard to the Browser: Bringing Adversarial Protection to Everyone](./03-from-photoguard-to-the-browser.md)

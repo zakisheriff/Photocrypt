@@ -9,6 +9,8 @@ url: "https://photocrypt.theatom.lk/blog/keeping-photos-natural-and-full-resolut
 
 # Keeping Photos Natural: Strength Limits, Bilinear Upsampling, and Safari Canvas Limits
 
+> **Update, 23 December 2026:** Photocrypt no longer adds noise, because ChatGPT still edited the photos. It now [locks faces and photos behind a password](https://photocrypt.theatom.lk/how-it-works). This post describes the earlier version.
+
 A photo protection tool is only useful if you're still happy to share the protected photo. That means balancing three practical constraints: **visual quality**, **full-resolution output**, and **real-world browser limits**.
 
 ## Three Strength Presets
