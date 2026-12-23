@@ -19,6 +19,8 @@ import styles from "./unlocker.module.css";
 
 const shortestWait = (photos: LockedPhoto[]) =>
   photos.length ? Math.min(...photos.map(({ photo }) => (photo ? waitFor(photo) : 0))) : 0;
+/** "2 photos and videos" as "2 Photos and Videos", for headings. */
+const titled = (text: string) => text.replace(/photo|video/g, (word) => word[0].toUpperCase() + word.slice(1));
 const clock = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 const count = (files: { type: string }[]) => countFiles(files.map(({ type }) => type));
@@ -110,10 +112,10 @@ export function Unlocker() {
       )}
       <h1>
         {opened.length === 0
-          ? "Unlock photos and videos"
+          ? "Unlock Photos and Videos"
           : opened.length === 1
-            ? `${isVideo(opened[0].file.type) ? "Video" : "Photo"} unlocked`
-            : `${count(opened.map(({ file }) => file))} unlocked`}
+            ? `${isVideo(opened[0].file.type) ? "Video" : "Photo"} Unlocked`
+            : `${titled(count(opened.map(({ file }) => file)))} Unlocked`}
       </h1>
       <input
         ref={picker}

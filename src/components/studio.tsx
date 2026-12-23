@@ -96,7 +96,7 @@ function Workspace() {
       ) : (
         <div className={styles.welcome}>
           <Logo size={88} />
-          <h1>Lock photos and videos</h1>
+          <h1>Lock Photos and Videos</h1>
           {skippedNotice}
           {composer}
           <div className={styles.actions}>
