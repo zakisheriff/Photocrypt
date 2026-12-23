@@ -4,6 +4,7 @@ import { GlassAlert, GlassButton } from "@zakisheriff/liquid-glass";
 import { useEffect, useState } from "react";
 import { passwordOf } from "@/lib/store";
 import { unlockPrompt } from "@/lib/unlock-prompt";
+import { DownloadIcon } from "./icons";
 import styles from "./ai-prompt.module.css";
 
 type Props = { batchId: string; onPdf: () => void };
@@ -29,7 +30,9 @@ export function AiPrompt({ batchId, onPdf }: Props) {
   return (
     <>
       <div className={styles.buttons}>
-        <GlassButton onClick={onPdf}>Save PDF</GlassButton>
+        <GlassButton variant="filled" icon={<DownloadIcon />} onClick={onPdf}>
+          Download PDF
+        </GlassButton>
         <GlassButton onClick={() => setOpen(true)}>
           {result === "copied" ? "Copied" : result === "failed" ? "Couldn't Copy" : "Copy Prompt"}
         </GlassButton>

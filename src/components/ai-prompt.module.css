@@ -1,11 +1,12 @@
+/* Side by side where both labels fit, and stacked under narrow photos. */
 .buttons {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 10px 8px;
   margin-top: 12px;
 }
 
-/* Half of a small photo is narrow, so the labels need the room. */
+/* Twice, so the button's own width never wins. */
 .buttons.buttons > * {
   width: 100%;
   padding-inline: 8px;
