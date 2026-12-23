@@ -17,7 +17,7 @@ import styles from "./tab-bar.module.css";
 
 const TABS = [
   { href: "/", label: "Home", icon: <HomeIcon />, activeIcon: <HomeFilledIcon /> },
-  { href: "/unlock", label: "Unlock Photos or Videos", icon: <UnlockIcon />, activeIcon: <UnlockFilledIcon /> },
+  { href: "/unlock", label: "Unlock Photos and Videos", icon: <UnlockIcon />, activeIcon: <UnlockFilledIcon /> },
   { href: "/how-it-works", label: "How It Works", icon: <HelpIcon />, activeIcon: <HelpFilledIcon /> },
   { href: "/blog", label: "Blog", icon: <BlogIcon />, activeIcon: <BlogFilledIcon /> },
 ];
