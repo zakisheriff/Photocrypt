@@ -2,7 +2,8 @@
 
 import { GlassButton } from "@zakisheriff/liquid-glass";
 import { useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { workOffline } from "@/lib/install";
 import { openSession, useStore } from "@/lib/store";
 import styles from "./app-shell.module.css";
 import { MenuIcon, NewIcon } from "./icons";
@@ -14,6 +15,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { cannotSave } = useStore();
   const router = useRouter();
+  useEffect(() => {
+    workOffline();
+  }, []);
   const startOver = () => {
     openSession(null);
     router.push("/");

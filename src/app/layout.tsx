@@ -6,6 +6,10 @@ import { SITE } from "@/lib/site";
 import "@zakisheriff/liquid-glass/styles.css";
 import "./globals.css";
 
+/** Runs before the page's own code, because the browser can offer installing very early. Used in lib/install.ts. */
+const CATCH_INSTALL_EVENT =
+  'addEventListener("beforeinstallprompt",function(e){window.installEvent=e;dispatchEvent(new Event("installchange"))})';
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: SITE.title, template: "%s | Photocrypt" },
@@ -29,6 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
+        <script dangerouslySetInnerHTML={{ __html: CATCH_INSTALL_EVENT }} />
         <AppShell>{children}</AppShell>
         <Analytics />
       </body>
