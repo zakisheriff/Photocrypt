@@ -84,7 +84,7 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
         )}
         <div className={styles.row}>
           <GlassButton
-            variant="clear"
+            variant="filled"
             className={styles.add}
             icon={<PlusIcon />}
             onClick={() => picker.current?.click()}
