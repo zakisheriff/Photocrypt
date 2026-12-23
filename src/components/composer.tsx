@@ -95,7 +95,7 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
             onClick={() => picker.current?.click()}
             type="button"
           >
-            {photos.length ? "Add More" : "Lock Photos"}
+            {photos.length ? "Add More" : "Lock Photos or Videos"}
           </GlassButton>
           <input
             ref={picker}
@@ -120,8 +120,8 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
               type="submit"
               variant="filled"
               icon={<UpIcon />}
-              aria-label="Lock Photos"
-              title="Lock Photos"
+              aria-label="Lock Photos or Videos"
+              title="Lock Photos or Videos"
             />
           )}
         </div>
