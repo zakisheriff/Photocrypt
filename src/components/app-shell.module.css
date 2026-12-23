@@ -6,12 +6,12 @@
   transition: margin-left var(--drawer-motion);
 }
 
-.shifted {
-  margin-left: 260px;
+/* On computers, the page makes room for the open menu. */
+.beside {
+  margin-left: var(--menu-width);
 }
 
-.bar,
-.backdrop {
+.bar {
   display: none;
 }
 
@@ -24,14 +24,9 @@
 
 @media (max-width: 700px) {
   .main,
-  .shifted {
-    position: relative;
+  .beside {
     margin-left: 0;
-    transition: transform var(--drawer-motion);
-  }
-
-  .shifted {
-    transform: translateX(var(--drawer-width));
+    transition: none;
   }
 
   .bar {
@@ -57,36 +52,6 @@
     mask-image: linear-gradient(#000 55%, transparent);
     pointer-events: none;
     content: "";
-  }
-
-  /* Tapping what is left of the page closes the menu. The bar stays above it. */
-  .backdrop {
-    position: absolute;
-    z-index: 9;
-    inset: 0;
-    display: block;
-    width: 100%;
-    touch-action: none;
-  }
-
-  /* The two lines of the menu button turn into an X. */
-  .menu path {
-    transform-origin: 10px 10px;
-    transition: var(--drawer-motion);
-    transition-property: transform, stroke-dasharray;
-  }
-
-  .menu path:last-child {
-    stroke-dasharray: 8 20;
-  }
-
-  .shifted .menu path:first-child {
-    transform: rotate(45deg) translateY(3px);
-  }
-
-  .shifted .menu path:last-child {
-    stroke-dasharray: 13 20;
-    transform: rotate(-45deg) translateY(-3px);
   }
 
   .name {

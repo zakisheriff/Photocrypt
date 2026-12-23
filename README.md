@@ -62,7 +62,7 @@ Photocrypt lets you **hide a face, or the whole photo, before it is shared**. So
   Buttons, switches between options, pop-up sheets and text fields use [@zakisheriff/liquid-glass](https://github.com/zakisheriff/Liquid-Glass).
 
 - **Familiar Chat Layout**  
-  Add photos, get locked photos back, and find past ones in the sidebar. On phones, the page slides aside to show the menu.
+  Add photos, get locked photos back, and find past ones in the sidebar. On phones, the page blurs softly behind the open menu.
 
 - **Made of 0s and 1s**  
   Hidden areas are filled with 0s and 1s, just like the logo.

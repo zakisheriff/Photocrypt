@@ -23,14 +23,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <>
       <Sidebar open={menuOpen} setOpen={setMenuOpen} />
-      <main className={`${styles.main} ${menuOpen ? styles.shifted : ""}`}>
+      <main className={`${styles.main} ${menuOpen ? styles.beside : ""}`}>
         <header className={styles.bar}>
           <GlassButton
-            className={styles.menu}
             icon={<MenuIcon />}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label="Open menu"
             aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => setMenuOpen(true)}
           />
           <button type="button" className={styles.name} aria-label="Photocrypt home" onClick={startOver}>
             <Logo size={24} />
@@ -49,15 +48,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
         {children}
         <TabBar onHome={startOver} />
-        {menuOpen && (
-          <button
-            type="button"
-            className={styles.backdrop}
-            aria-label="Close menu"
-            tabIndex={-1}
-            onClick={() => setMenuOpen(false)}
-          />
-        )}
       </main>
     </>
   );

@@ -1,3 +1,7 @@
+.veil {
+  display: none;
+}
+
 .sidebar {
   position: fixed;
   z-index: 20;
@@ -14,7 +18,7 @@
 }
 
 .open {
-  width: 260px;
+  width: var(--menu-width);
 }
 
 .top {
@@ -54,28 +58,37 @@
 
 .item:hover,
 .current {
-  background: var(--hover);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
 .name,
 .item span,
 .history,
-.clear,
+.bottom,
 .close {
   opacity: 0;
-  transition: opacity 0.15s ease;
+  transition: var(--drawer-motion);
+  transition-property: opacity, transform;
+}
+
+/* The words glide in from the left. */
+.name,
+.item span,
+.history {
+  transform: translateX(-70px);
 }
 
 .open .name,
 .open .item span,
 .open .history,
-.open .clear,
+.open .bottom,
 .open .close {
   opacity: 1;
+  transform: none;
 }
 
 /* Hidden parts of the narrow desktop menu can't be clicked or reached by keyboard. */
-.sidebar:not(.open) :is(.name, .history, .clear, .close) {
+.sidebar:not(.open) :is(.name, .history, .bottom, .close) {
   visibility: hidden;
 }
 
@@ -119,9 +132,8 @@
 
 .history h2 {
   padding: 0 10px 6px;
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 
 .history ul {
@@ -133,6 +145,25 @@
   padding: 0 10px;
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 278px;
+  padding: 10px 6px 6px;
+}
+
+.tools {
+  display: flex;
+}
+
+.tools > * {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
 }
 
 .row {
@@ -168,44 +199,135 @@
 }
 
 @media (max-width: 700px) {
-  /* The menu pushes the page to the right. */
+  /* Behind the menu, the page melts into a blur that is strongest on the left. */
+  .veil {
+    position: fixed;
+    z-index: 19;
+    inset: 0;
+    visibility: hidden;
+    display: block;
+    width: 100%;
+    cursor: default;
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+    transition: var(--drawer-motion);
+    transition-property: backdrop-filter, -webkit-backdrop-filter, visibility;
+  }
+
+  .veil::before {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--page) 86%, transparent) 20%,
+      color-mix(in srgb, var(--page) 45%, transparent)
+    );
+    opacity: 0;
+    transition: opacity var(--drawer-motion);
+    content: "";
+  }
+
+  .shown {
+    visibility: visible;
+    -webkit-backdrop-filter: blur(26px);
+    backdrop-filter: blur(26px);
+  }
+
+  .shown::before {
+    opacity: 1;
+  }
+
+  /* The menu covers the screen, and tapping beside its parts closes it. */
   .sidebar {
     visibility: hidden;
-    width: var(--drawer-width);
+    width: 100%;
     padding: calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));
-    transform: translateX(-100%);
-    transition: var(--drawer-motion);
-    transition-property: transform, visibility;
+    background: none;
+    border: 0;
+    pointer-events: none;
+    transition: visibility var(--drawer-motion);
   }
 
   .open {
     visibility: visible;
-    transform: none;
   }
 
-  /* Everything inside moves with the menu instead of fading on its own. */
-  .name,
-  .item span,
-  .history,
-  .clear {
-    opacity: 1;
-    transition: none;
+  .open > * {
+    pointer-events: auto;
   }
 
-  .sidebar:not(.open) :is(.name, .history, .clear) {
+  .sidebar:not(.open) :is(.name, .history, .bottom) {
     visibility: inherit;
   }
 
-  .item {
-    height: 48px;
+  /* Everything but the bottom row glides in together. */
+  .top,
+  .sidebar > nav,
+  .history {
+    width: 230px;
+    opacity: 0;
+    transform: translateX(-90px);
+    transition: var(--drawer-motion);
+    transition-property: opacity, transform;
   }
 
-  /* The menu button on the page turns into the close button instead. */
+  .open .top,
+  .open > nav,
+  .open .history {
+    opacity: 1;
+    transform: none;
+  }
+
+  .name,
+  .item span {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  /* Each highlight is only as wide as its words. */
+  .item {
+    width: fit-content;
+    max-width: 100%;
+    height: 44px;
+    gap: 12px;
+    padding-right: 18px;
+    font-size: 1.0625rem;
+  }
+
+  .history h2 {
+    font-size: 0.875rem;
+  }
+
+  .history .item {
+    height: 38px;
+    padding-right: 10px;
+    font-size: 0.875rem;
+  }
+
+  .row .delete {
+    height: 38px;
+  }
+
+  .bottom {
+    width: 100%;
+  }
+
+  /* Tapping the blur closes the menu. */
   .top .close {
     display: none;
   }
 
   :global(html):has(.open) {
     overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veil,
+  .veil::before,
+  .sidebar,
+  .sidebar * {
+    transition-duration: 0.01ms !important;
   }
 }

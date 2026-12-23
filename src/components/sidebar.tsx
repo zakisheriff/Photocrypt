@@ -1,5 +1,6 @@
 "use client";
 
+import { GlassButton, GlassCard } from "@zakisheriff/liquid-glass";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -12,6 +13,7 @@ import {
   BlogIcon,
   GitHubIcon,
   HelpIcon,
+  HomeIcon,
   NewIcon,
   SidebarIcon,
   TrashIcon,
@@ -45,8 +47,9 @@ export function Sidebar({ open, setOpen }: Props) {
     setConfirming(true);
   };
 
+  const close = () => setOpen(false);
   const closeOnPhone = () => {
-    if (isPhone()) setOpen(false);
+    if (isPhone()) close();
   };
   const show = (id: string | null) => {
     openSession(id);
@@ -55,6 +58,12 @@ export function Sidebar({ open, setOpen }: Props) {
   };
   return (
     <>
+      <button
+        type="button"
+        className={`${styles.veil} ${open ? styles.shown : ""}`}
+        aria-label="Close menu"
+        onClick={close}
+      />
       <aside className={`${styles.sidebar} ${open ? styles.open : ""}`} aria-label="Menu">
         <div className={styles.top}>
           <IconButton
@@ -70,7 +79,7 @@ export function Sidebar({ open, setOpen }: Props) {
           <button type="button" className={styles.name} onClick={() => show(null)}>
             Photocrypt
           </button>
-          <IconButton label="Close menu" className={styles.close} onClick={() => setOpen(false)}>
+          <IconButton label="Close menu" className={styles.close} onClick={close}>
             <SidebarIcon />
           </IconButton>
         </div>
@@ -78,11 +87,11 @@ export function Sidebar({ open, setOpen }: Props) {
           <button
             type="button"
             className={`${styles.item} ${pathname === "/" && !activeId ? styles.current : ""}`}
-            title="New Photos"
+            title="Home"
             onClick={() => show(null)}
           >
-            <NewIcon />
-            <span>New Photos</span>
+            <HomeIcon />
+            <span>Home</span>
           </button>
           <Link
             href="/unlock"
@@ -111,17 +120,6 @@ export function Sidebar({ open, setOpen }: Props) {
             <BlogIcon />
             <span>Blog</span>
           </Link>
-          <a
-            href={SITE.source}
-            target="_blank"
-            rel="noreferrer"
-            className={styles.item}
-            title="GitHub"
-            onClick={closeOnPhone}
-          >
-            <GitHubIcon />
-            <span>GitHub</span>
-          </a>
         </nav>
         <section className={styles.history}>
           <h2>History</h2>
@@ -151,16 +149,21 @@ export function Sidebar({ open, setOpen }: Props) {
             ))}
           </ul>
         </section>
-        {sessions.length > 0 && (
-          <button
-            type="button"
-            className={`${styles.item} ${styles.clear}`}
-            onClick={() => askToDelete(sessions)}
-          >
-            <TrashIcon />
-            <span>Clear History</span>
-          </button>
-        )}
+        <div className={styles.bottom}>
+          <GlassButton variant="filled" icon={<NewIcon />} onClick={() => show(null)}>
+            New Photos
+          </GlassButton>
+          <GlassCard className={styles.tools} padding="0" radius="22px">
+            {sessions.length > 0 && (
+              <IconButton label="Clear History" onClick={() => askToDelete(sessions)}>
+                <TrashIcon />
+              </IconButton>
+            )}
+            <a href={SITE.source} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
+              <GitHubIcon />
+            </a>
+          </GlassCard>
+        </div>
       </aside>
       <DeleteSheet
         sessions={deleting}
