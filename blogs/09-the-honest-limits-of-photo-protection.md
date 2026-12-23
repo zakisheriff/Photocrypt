@@ -11,6 +11,8 @@ url: "https://photocrypt.theatom.lk/blog/the-honest-limits-of-photo-protection"
 
 Security tools earn trust by being honest about their threat model. Photocrypt is designed to **raise the cost** of unauthorized AI image editing — not to make it mathematically impossible.
 
+Most of this post is about the **noise** option. Photocrypt can also lock a face or a whole photo behind a password, which is covered in section 4.
+
 Here is what you should know before relying on any adversarial photo protection tool.
 
 ## 1. Harder, Not Impossible
@@ -27,11 +29,15 @@ Photocrypt optimizes perturbations against **TAESD**, a compact encoder aligned 
 
 While Photocrypt protects across multiple scales (`1×` and `2/3×` views) to better survive resizing, aggressive JPEG re-compression, heavy blurring, cropping, or taking a screenshot of a screenshot can weaken the perturbation.
 
-## 4. Photocrypt Is Not Encryption
+## 4. Noise Hides Nothing, but a Lock Does
 
-Despite the name, Photocrypt does **not** encrypt, lock, or hide your photo. Anyone who can view the image on the internet can still see it, download it, and store it. What changes is how reliably an AI encoder can interpret and edit it.
+Noise does **not** encrypt, lock, or hide your photo. Anyone who can view the image can still see it, download it, and store it.
 
-## 5. Photocrypt Does Not Hide Faces
+**Lock face** and **Lock photo** work differently. They replace the area with random 0s and 1s and keep the original encrypted inside the file. Downloads and screenshots of the locked photo don't contain the face, so ChatGPT, Gemini, or any other AI has no real face to edit.
+
+The lock has limits too. Followers see the 0s and 1s as well, social apps usually strip the encrypted original, and anyone who unlocks the photo can screenshot it.
+
+## 5. Noise Does Not Stop Face Recognition
 
 It does not blur faces or stop face recognition. The noise targets the encoder used by image editors, not systems that identify people.
 

@@ -19,7 +19,7 @@ Anyone can download a photo from social media and use modern AI image-editing to
 
 Visible watermarks can be cropped or painted out, and heavy filters ruin the photo you actually wanted to share.
 
-Photocrypt works differently. It adds a layer of faint, mathematically crafted pixel changes directly into the image. To human eyes, the protected photo looks almost the same, although the Strong setting can leave slight texture up close. To an AI image encoder, the subtle changes push its internal representation off course — so an AI edit starts from the wrong information. It targets Stable Diffusion and similar models, and does not stop ChatGPT.
+Photocrypt works differently. It adds a layer of faint, mathematically crafted pixel changes directly into the image. To human eyes, the protected photo looks almost the same, although the Strong setting can leave slight texture up close. To an AI image encoder, the subtle changes push its internal representation off course — so an AI edit starts from the wrong information. It targets Stable Diffusion and similar models, and does not stop ChatGPT. For that, Photocrypt can lock a face or a whole photo behind a password instead.
 
 ## Built Around Three Principles
 
