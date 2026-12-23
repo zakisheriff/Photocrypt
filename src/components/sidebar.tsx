@@ -156,25 +156,6 @@ export function Sidebar({ open, setOpen }: Props) {
             ))}
           </ul>
         </section>
-        <div className={styles.shortcuts}>
-          <a
-            href={SITE.source}
-            target="_blank"
-            rel="noreferrer"
-            className={styles.item}
-            aria-label="GitHub"
-            title="GitHub"
-          >
-            <GitHubIcon />
-          </a>
-          <GlassButton
-            variant="filled"
-            icon={<NewIcon />}
-            aria-label="New Photos"
-            title="New Photos"
-            onClick={() => show(null)}
-          />
-        </div>
         <div className={styles.bottom}>
           <GlassButton variant="filled" icon={<NewIcon />} onClick={() => show(null)}>
             New Photos
@@ -191,6 +172,26 @@ export function Sidebar({ open, setOpen }: Props) {
           </GlassCard>
         </div>
       </aside>
+      {/* Outside the menu, which would cut off New Photos when it is dragged. */}
+      <div className={styles.shortcuts}>
+        <a
+          href={SITE.source}
+          target="_blank"
+          rel="noreferrer"
+          className={styles.item}
+          aria-label="GitHub"
+          title="GitHub"
+        >
+          <GitHubIcon />
+        </a>
+        <GlassButton
+          variant="filled"
+          icon={<NewIcon />}
+          aria-label="New Photos"
+          title="New Photos"
+          onClick={() => show(null)}
+        />
+      </div>
       <DeleteAlert
         sessions={deleting}
         open={confirming}

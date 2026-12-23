@@ -93,7 +93,7 @@
 }
 
 .sidebar:not(.open) {
-  cursor: pointer;
+  cursor: e-resize;
 }
 
 /* Hidden parts of the narrow desktop menu can't be clicked or reached by keyboard. */
@@ -101,7 +101,7 @@
   visibility: hidden;
 }
 
-/* Pointing at the logo of the narrow menu turns it into the open button. */
+/* Pointing at the narrow menu turns its logo into the open button. */
 .logo {
   position: relative;
 }
@@ -121,13 +121,13 @@
 }
 
 .sidebar:not(.open) .logo:focus-visible > *,
-.sidebar:not(.open) .logo:hover > * {
+.sidebar:not(.open):hover .logo > * {
   opacity: 0;
   transform: scale(0.7);
 }
 
 .sidebar:not(.open) .logo:focus-visible > .reveal,
-.sidebar:not(.open) .logo:hover > .reveal {
+.sidebar:not(.open):hover .logo > .reveal {
   opacity: 1;
   transform: none;
 }
@@ -160,23 +160,29 @@
 
 /* GitHub and New Photos, for the narrow menu. */
 .shortcuts {
-  position: absolute;
+  position: fixed;
+  z-index: 21;
   bottom: calc(16px + env(safe-area-inset-bottom));
   left: 8px;
   display: grid;
   gap: 10px;
   width: 44px;
   justify-items: center;
+  pointer-events: none;
   transition:
     opacity 0.2s ease 0.16s,
     visibility 0.2s 0.16s;
+}
+
+.shortcuts > * {
+  pointer-events: auto;
 }
 
 .shortcuts .item {
   width: 40px;
 }
 
-.open .shortcuts {
+.open + .shortcuts {
   visibility: hidden;
   opacity: 0;
   transition-duration: 0.1s;
