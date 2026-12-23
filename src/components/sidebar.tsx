@@ -79,6 +79,7 @@ export function Sidebar({ open, setOpen }: Props) {
         <div className={styles.top}>
           <IconButton
             label={open ? "Photocrypt" : "Open menu"}
+            title={open ? undefined : "Open menu"}
             className={styles.logo}
             onClick={() => (open ? show(null) : setOpen(true))}
           >

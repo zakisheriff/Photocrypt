@@ -112,6 +112,11 @@
   position: relative;
 }
 
+/* Next to the name, the logo is just a logo. */
+.sidebar.open .logo:hover {
+  background: none;
+}
+
 .logo > * {
   transition: 0.2s ease;
   transition-property: opacity, transform;
