@@ -16,6 +16,7 @@ import {
   SearchIcon,
   SidebarIcon,
   TrashIcon,
+  UnlockIcon,
 } from "./icons";
 import { Logo } from "./logo";
 import styles from "./sidebar.module.css";
@@ -104,6 +105,15 @@ export function Sidebar({ open, setOpen, onSearch }: Props) {
             <HistoryIcon />
             <span>History</span>
           </button>
+          <Link
+            href="/unlock"
+            className={`${styles.item} ${pathname === "/unlock" ? styles.current : ""}`}
+            title="Unlock a photo"
+            onClick={closeOnPhone}
+          >
+            <UnlockIcon />
+            <span>Unlock a photo</span>
+          </Link>
           <Link
             href="/how-it-works"
             className={`${styles.item} ${pathname === "/how-it-works" ? styles.current : ""}`}

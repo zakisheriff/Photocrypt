@@ -66,6 +66,13 @@ export const SidebarIcon = () => (
   </Icon>
 );
 
+export const UnlockIcon = () => (
+  <Icon>
+    <rect x="4" y="9" width="12" height="8" rx="2.2" />
+    <path d="M7 9V6.3a3 3 0 0 1 5.8-1.1M10 12.3v1.6" />
+  </Icon>
+);
+
 export const PlusIcon = () => (
   <Icon>
     <path d="M10 4v12M4 10h12" />
