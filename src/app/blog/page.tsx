@@ -7,7 +7,7 @@ export const metadata = pageMetadata({
   path: "/blog",
   title: "Blog",
   description:
-    "How to hide faces in photos with a password, why blur is not always enough, and what photo protection can and cannot do.",
+    "How to share private photos on any app, hide faces with a password, and what a locked photo can and cannot do.",
 });
 
 export default function BlogPage() {

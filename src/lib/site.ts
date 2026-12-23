@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 export const SITE = {
   name: "Photocrypt",
   url: "https://photocrypt.theatom.lk",
-  title: "Photocrypt: Lock Faces and Photos With a Password",
+  title: "Photocrypt: Share Private Photos Anywhere",
   description:
-    "Hide a face or a whole photo behind a password before you share it. Free, no account, and your photos never leave your device.",
+    "Lock a photo with a password, share it on Instagram, WhatsApp, Pinterest or anywhere, and only the people you choose can open it. Free, with no uploads.",
   source: "https://github.com/zakisheriff/Photocrypt",
 };
 

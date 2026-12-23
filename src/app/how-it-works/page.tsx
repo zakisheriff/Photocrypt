@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
   path: "/how-it-works",
   title: "How It Works",
   description:
-    "How Photocrypt hides faces and photos behind a password with AES-256 encryption in your browser, and what it cannot do.",
+    "How Photocrypt locks photos with AES-256 encryption in your browser so you can share them privately on any app, and what it cannot do.",
 });
 
 export default function HowItWorksPage() {
@@ -20,16 +20,33 @@ export default function HowItWorksPage() {
       <StructuredData data={howItWorksData()} />
       <header className={styles.top}>
         <Logo size={72} />
-        <h1>AI can&apos;t copy a face it never gets.</h1>
+        <h1>Share photos anywhere. Only your people can open them.</h1>
       </header>
       <p>
-        Deepfakes start with a clear photo of someone. Photocrypt takes the face, or the whole photo,
-        out of the picture you share and locks the original behind a password.
+        Lock a photo with a password, then post it on Instagram, send it on WhatsApp, pin it on
+        Pinterest or share it any other way. Everyone sees 0s and 1s. The people you give the password
+        to see your photo.
       </p>
 
-      <h2>Locking a photo</h2>
+      <h2>Sharing a private photo</h2>
       <ol>
-        <li>You draw a box over each face, or choose to hide the whole photo, and set a password.</li>
+        <li>Lock the photo here and download it.</li>
+        <li>Post it or send it on any app, like a normal picture.</li>
+        <li>Give your people the password in a different app, or in person.</li>
+        <li>
+          They save the picture, or take a clear screenshot, and open it on the{" "}
+          <Link href="/unlock">Unlock page</Link>.
+        </li>
+      </ol>
+      <p>
+        The photo is encrypted on your device and opened on theirs, so the app in between only carries
+        the locked picture. Even in chats that are already encrypted, such as WhatsApp, it stays locked
+        after it is saved or forwarded.
+      </p>
+
+      <h2>How the lock works</h2>
+      <ol>
+        <li>You choose to hide the whole photo, or draw a box over each face, and set a password.</li>
         <li>
           Photocrypt replaces that area with 0s and 1s. Their shades hold a smaller copy of your photo,
           encrypted with AES-256, so without the password there is nothing to sharpen or undo.
@@ -48,10 +65,10 @@ export default function HowItWorksPage() {
         request. The lock is what protects you.
       </p>
 
-      <h2>Posting on social media</h2>
+      <h2>What apps do to your photo</h2>
       <p>
-        If someone downloads or screenshots your locked photo, they get the 0s and 1s, not your face.
-        Your followers see the same thing. Apps usually shrink photos and remove the exact original,
+        Anyone who downloads or screenshots your locked photo gets the 0s and 1s, not the hidden part.
+        Apps usually shrink photos and remove the exact original,
         but a compressed copy or a clear screenshot can still be unlocked from the 0s and 1s. It comes
         back smaller and less sharp. Cropping or heavy editing can stop it from working.
       </p>
@@ -59,11 +76,14 @@ export default function HowItWorksPage() {
       <h2>What locking can&apos;t do</h2>
       <ul>
         <li>
-          <strong>A face people can see can be copied.</strong> No tool can stop screenshots of a normal
+          <strong>A photo people can see can be copied.</strong> No tool can stop screenshots of a normal
           photo, or of a locked one after it is opened. Share the password only with people you trust.
         </li>
         <li>With Lock face, everything outside the boxes stays visible and can still be edited.</li>
-        <li>AI can invent a new face in the empty space. It just can&apos;t get yours from this photo.</li>
+        <li>
+          AI tools can&apos;t get the hidden part from this photo, but they can invent something in its
+          place.
+        </li>
         <li>It can&apos;t protect other photos of you that are already online.</li>
         <li>A short password can be guessed. The dice gives an easy 4-digit code, so type a longer one for photos you post in public.</li>
         <li>If you forget the password, nobody can open the locked file for you.</li>

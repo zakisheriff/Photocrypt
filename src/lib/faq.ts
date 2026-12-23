@@ -3,7 +3,22 @@ export const FAQ = [
   {
     question: "What is Photocrypt?",
     answer:
-      "Photocrypt is a free website that locks a face, or a whole photo, behind a password. The hidden area is replaced with 0s and 1s that hold an encrypted copy, and the exact original is stored, also encrypted, inside the same PNG file.",
+      "Photocrypt is a free website for sharing photos privately. It locks a photo, or just a face, with a password, so you can post or send it anywhere. Everyone sees 0s and 1s, and only the people with the password can open the real photo.",
+  },
+  {
+    question: "How do I share a private photo on Instagram, WhatsApp or Pinterest?",
+    answer:
+      "Lock it with Photocrypt, then post or send the locked picture as usual. Give the password to your people in a different app. They save the picture or take a clear screenshot, and open it on the Unlock page.",
+  },
+  {
+    question: "Can the app I share on see my photo?",
+    answer:
+      "It gets only the locked picture. Your photo is encrypted with AES-256 in your browser before you share it, and Photocrypt never receives the photo or the password. Use a long password in public, because a 4-digit code can be guessed.",
+  },
+  {
+    question: "WhatsApp is already end-to-end encrypted, so why lock a photo?",
+    answer:
+      "WhatsApp protects a photo while it is being sent. After that it is a normal picture that can be saved, forwarded or backed up. A locked photo stays locked in all of those places until someone enters the password.",
   },
   {
     question: "How do I hide a face in a photo with a password?",

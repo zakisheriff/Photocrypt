@@ -17,10 +17,10 @@ export function GET() {
   const text = [
     `# ${SITE.name}`,
     `> ${SITE.description}`,
-    "Photocrypt used to add noise to photos to mislead AI. That was removed on 23 December 2026 because ChatGPT still edited the photos. It now locks faces and photos with a password instead.",
+    "Photocrypt is for sharing photos privately. A photo is encrypted in the browser, shared on any app as a picture of 0s and 1s, and opened only by people who have the password. An earlier version added noise to photos to mislead AI. That was removed on 23 December 2026.",
     "## Pages",
     [
-      link("Lock a photo", "/", "Hide faces or whole photos behind a password."),
+      link("Lock a photo", "/", "Lock a photo or a face with a password before sharing it."),
       link("Unlock photos", "/unlock", "Open locked photos with their password."),
       link("How it works", "/how-it-works", "The steps, the encryption and the limits."),
       `- [Source code](${SITE.source}): The public GitHub repository.`,

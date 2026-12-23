@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Photocrypt",
     short_name: "Photocrypt",
-    description: "Lock faces and photos behind a password, right in your browser.",
+    description: "Lock photos with a password and share them privately on any app.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

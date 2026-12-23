@@ -49,8 +49,10 @@ export const homeData = () =>
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       featureList: [
-        "Lock faces in a photo with a password",
+        "Share private photos on any app or social network",
         "Lock a whole photo with a password",
+        "Lock only the faces in a photo",
+        "Unlock compressed copies and screenshots",
         "Unlock many photos at once",
         "AES-256 encryption in the browser",
         "No uploads and no account",
