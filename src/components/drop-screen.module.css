@@ -1,0 +1,12 @@
+.drop {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  background: color-mix(in srgb, var(--page) 92%, transparent);
+  font-size: 1.25rem;
+  pointer-events: none;
+}

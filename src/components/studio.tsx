@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { isLocked } from "@/lib/locked-file";
 import { createId } from "@/lib/names";
 import { addPhotos, useStore } from "@/lib/store";
 import type { StagedPhoto } from "@/lib/types";
 import { BatchView } from "./batch-view";
 import { Composer } from "./composer";
+import { DropScreen } from "./drop-screen";
 import { UnlockIcon } from "./icons";
 import { LinkButton } from "./link-button";
 import { Logo } from "./logo";
@@ -21,7 +22,6 @@ export function Studio() {
 function Workspace() {
   const { sessions, activeId } = useStore();
   const [photos, setPhotos] = useState<StagedPhoto[]>([]);
-  const [dragging, setDragging] = useState(false);
   const [skipped, setSkipped] = useState<"none" | "other" | "locked">("none");
   const end = useRef<HTMLDivElement>(null);
   const session = sessions.find(({ id }) => id === activeId);
@@ -43,37 +43,6 @@ function Workspace() {
       .map((file) => ({ id: createId(), file, faces: [] }));
     setPhotos((current) => [...current, ...fresh]);
   };
-  const addFromPage = useEffectEvent(add);
-
-  useEffect(() => {
-    const hasFiles = (event: DragEvent) => event.dataTransfer?.types.includes("Files");
-    const onDrag = (event: DragEvent) => {
-      if (!hasFiles(event)) return;
-      event.preventDefault();
-      setDragging(true);
-    };
-    const onLeave = (event: DragEvent) => {
-      if (!event.relatedTarget) setDragging(false);
-    };
-    const onDrop = (event: DragEvent) => {
-      if (!hasFiles(event)) return;
-      event.preventDefault();
-      setDragging(false);
-      addFromPage([...(event.dataTransfer?.files ?? [])]);
-    };
-    const onPaste = (event: ClipboardEvent) => addFromPage([...(event.clipboardData?.files ?? [])]);
-    addEventListener("dragover", onDrag);
-    addEventListener("dragleave", onLeave);
-    addEventListener("drop", onDrop);
-    addEventListener("paste", onPaste);
-    return () => {
-      removeEventListener("dragover", onDrag);
-      removeEventListener("dragleave", onLeave);
-      removeEventListener("drop", onDrop);
-      removeEventListener("paste", onPaste);
-    };
-  }, []);
-
   useEffect(() => {
     if (batchCount > 1) end.current?.scrollIntoView({ block: "end", behavior: "smooth" });
   }, [activeId, batchCount]);
@@ -136,12 +105,7 @@ function Workspace() {
           </p>
         </div>
       )}
-      {dragging && (
-        <div className={styles.drop}>
-          <Logo size={88} />
-          Drop your photos here
-        </div>
-      )}
+      <DropScreen label="Drop your photos here" onFiles={add} />
     </div>
   );
 }

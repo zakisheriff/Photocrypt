@@ -1,13 +1,14 @@
 "use client";
 
 import { GlassButton } from "@zakisheriff/liquid-glass";
-import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { countWrong, forgetWrong, waitFor } from "@/lib/attempts";
 import { downloadFiles } from "@/lib/download";
 import { explainProblem } from "@/lib/errors";
 import { findLocked } from "@/lib/locked-picture";
 import { createId } from "@/lib/names";
 import { unlockPhotos, type LockedPhoto, type OpenedPhoto } from "@/lib/unlock-photos";
+import { DropScreen } from "./drop-screen";
 import { DownloadIcon, PlusIcon, UnlockIcon } from "./icons";
 import { Logo } from "./logo";
 import { TextField } from "./text-field";
@@ -61,22 +62,6 @@ export function Unlocker() {
       setProblem(`These files have no locked photo inside, so they were left out: ${names}`);
     }
   };
-  const chooseFromPage = useEffectEvent(choose);
-
-  useEffect(() => {
-    const onDrag = (event: DragEvent) => event.preventDefault();
-    const onDrop = (event: DragEvent) => {
-      event.preventDefault();
-      void chooseFromPage([...(event.dataTransfer?.files ?? [])]);
-    };
-    addEventListener("dragover", onDrag);
-    addEventListener("drop", onDrop);
-    return () => {
-      removeEventListener("dragover", onDrag);
-      removeEventListener("drop", onDrop);
-    };
-  }, []);
-
   const open = async () => {
     setBusy(true);
     setProblem(undefined);
@@ -106,6 +91,7 @@ export function Unlocker() {
 
   return (
     <div className={styles.page}>
+      <DropScreen label="Drop your locked photos here" onFiles={choose} />
       {opened.length > 0 ? (
         <ul className={styles.photos}>
           {opened.map((photo) => (
@@ -188,18 +174,19 @@ export function Unlocker() {
                 type="button"
                 variant={locked.length ? "clear" : "filled"}
                 tint="var(--unlock)"
-                icon={<PlusIcon />}
+                icon={checking ? <span className={styles.spinner} /> : <PlusIcon />}
                 disabled={busy || checking}
                 onClick={() => picker.current?.click()}
               >
-                {checking ? "Checking" : locked.length ? "Add More" : "Choose Locked Photos"}
+                {checking ? "Checking Photos" : locked.length ? "Add More" : "Choose Locked Photos"}
               </GlassButton>
               {locked.length > 0 && (
                 <GlassButton
                   type="submit"
                   variant="filled"
                   tint="var(--unlock)"
-                  icon={<UnlockIcon />}
+                  className={wait ? styles.waiting : undefined}
+                  icon={busy ? <span className={styles.spinner} /> : <UnlockIcon />}
                   disabled={busy || wait > 0}
                 >
                   {busy ? "Unlocking" : locked.length === 1 ? "Unlock" : "Unlock All"}
