@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getPosts } from "@/lib/posts";
+import { pageMetadata } from "@/lib/site";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/blog",
   title: "Blog",
-  description: "How Photocrypt works, how it was built, and what it can and cannot do.",
-};
+  description:
+    "How Photocrypt was built, how AI image editors read photos, and what photo protection can and cannot do.",
+});
 
 export default function BlogPage() {
   return (

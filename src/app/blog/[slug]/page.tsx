@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
+import { StructuredData } from "@/components/structured-data";
 import { getPosts } from "@/lib/posts";
+import { pageMetadata, snippet } from "@/lib/site";
+import { postData } from "@/lib/structured-data";
 import styles from "./page.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -18,16 +21,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPosts().find((candidate) => candidate.slug === slug);
   if (!post) return {};
-  return {
+  return pageMetadata({
+    path: `/blog/${post.slug}`,
     title: post.title,
-    description: post.summary,
-    openGraph: {
-      type: "article",
-      title: post.title,
-      description: post.summary,
-      publishedTime: post.date,
-    },
-  };
+    description: snippet(post.summary),
+    article: { published: post.date, modified: post.updated },
+  });
 }
 
 export default async function PostPage({ params }: Props) {
@@ -46,6 +45,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <article className={styles.post}>
+      <StructuredData data={postData(post)} />
       <Link href="/blog" className={styles.back}>
         All posts
       </Link>

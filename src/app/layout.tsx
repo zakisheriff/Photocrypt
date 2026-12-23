@@ -2,18 +2,17 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/app-shell";
+import { SITE } from "@/lib/site";
 import "@zakisheriff/liquid-glass/styles.css";
 import "./globals.css";
 
-const description =
-  "Hide a face or a whole photo behind a password before you share it. Free, and your photos never leave your device.";
-
 export const metadata: Metadata = {
-  title: { default: "Photocrypt", template: "%s | Photocrypt" },
-  description,
+  metadataBase: new URL(SITE.url),
+  title: { default: SITE.title, template: "%s | Photocrypt" },
+  description: SITE.description,
   applicationName: "Photocrypt",
   appleWebApp: { capable: true, title: "Photocrypt" },
-  openGraph: { title: "Photocrypt", description, type: "website" },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
 };
 
 export const viewport: Viewport = {

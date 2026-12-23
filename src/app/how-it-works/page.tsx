@@ -1,16 +1,22 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
+import { StructuredData } from "@/components/structured-data";
+import { FAQ } from "@/lib/faq";
+import { pageMetadata } from "@/lib/site";
+import { howItWorksData } from "@/lib/structured-data";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "How it works",
-  description: "How Photocrypt locks faces and photos behind a password, and what it cannot do.",
-};
+export const metadata = pageMetadata({
+  path: "/how-it-works",
+  title: "How It Works",
+  description:
+    "How Photocrypt hides faces and photos behind a password with AES-256 encryption in your browser, and what it cannot do.",
+});
 
 export default function HowItWorksPage() {
   return (
     <article className={styles.page}>
+      <StructuredData data={howItWorksData()} />
       <Logo size={72} />
       <h1>AI can&apos;t copy a face it never gets.</h1>
       <p>
@@ -66,6 +72,14 @@ export default function HowItWorksPage() {
         delete it from the menu at any time. We count page visits with Vercel Web Analytics, which
         doesn&apos;t use cookies and never sees your photos or passwords.
       </p>
+
+      <h2 id="questions">Questions and answers</h2>
+      {FAQ.map(({ question, answer }) => (
+        <section key={question}>
+          <h3>{question}</h3>
+          <p>{answer}</p>
+        </section>
+      ))}
 
       <h2>Where the idea comes from</h2>
       <p>
