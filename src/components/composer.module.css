@@ -80,19 +80,18 @@
   gap: 10px;
 }
 
+.add {
+  flex: 1;
+}
+
 .kind {
   width: 230px;
-  margin-left: auto;
 }
 
 @media (max-width: 560px) {
   .row {
     flex-wrap: wrap;
     justify-content: space-between;
-  }
-
-  .add {
-    flex: 1;
   }
 
   .kind {
