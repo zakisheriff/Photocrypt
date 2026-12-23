@@ -9,30 +9,35 @@ url: "https://photocrypt.theatom.lk/blog/how-to-share-a-locked-photo"
 
 # How to Share a Locked Photo So It Can Still Be Unlocked
 
-Send the locked file as a document or an email attachment, not as a normal picture. Many apps shrink pictures to save space, and that removes the encrypted original from the file.
+You can share a locked photo like any other picture. Copies that apps have compressed can usually still be unlocked, and so can clear screenshots. To pass on the exact original, send the file itself as a document or email attachment.
 
-## Why some copies can't be unlocked
+## Why compressed copies still open
 
-A photo locked with [Photocrypt](https://photocrypt.theatom.lk) has two parts: the picture everyone sees, and the encrypted original stored inside the file. When an app shrinks or converts the picture, it makes a new file with only the visible part.
+A photo locked with [Photocrypt](https://photocrypt.theatom.lk) holds the original twice, encrypted both times. The exact file is stored next to the picture, and a smaller copy is in the 0s and 1s you can see.
 
-The face stays hidden in that copy. It just can't be brought back, even with the right password.
+When an app shrinks the picture, the exact file is lost, but the 0s and 1s are still there. The Unlock page reads them and brings back the smaller copy.
 
-## Ways to send it
+## What to expect
 
-| How you share it | Can it be unlocked? |
+| How you share it | What the password brings back |
 |---|---|
-| Email attachment | Usually yes |
-| Chat app, sent as a document or file | Usually yes |
-| Shared drive or USB stick | Yes |
-| Chat app, sent as a photo | Usually no |
-| Posted on social media | Usually no |
-| Screenshot | No |
+| Email attachment, or sent as a document | Usually the exact original |
+| Shared drive or USB stick | The exact original |
+| Chat app, sent as a photo | Usually a smaller, less sharp copy |
+| Saved from social media | Usually a smaller, less sharp copy |
+| Clear screenshot of the whole picture | Usually a smaller, less sharp copy |
+| Cropped or heavily edited picture | It may not open |
 
-Apps change how they handle files, so test it first. Send the locked photo to yourself, download it, and try it on the [Unlock page](https://photocrypt.theatom.lk/unlock).
+We tested this with copies resized and compressed the way these apps tend to do it, not inside every app. Apps also change, so try it with yours first. Post or send a locked photo, save it again, and open it on the [Unlock page](https://photocrypt.theatom.lk/unlock).
 
-## Posting it publicly
+## Tips for posting
 
-You can still post a locked photo anywhere. Everyone sees the 0s and 1s, including anyone who downloads or screenshots it. If some of your followers should see the original, send those people the file separately.
+- **Don't crop the picture.** All of the 0s and 1s need to be visible.
+- **Skip filters, stickers and text** on top of the 0s and 1s.
+- **Take screenshots at full size,** with the whole picture on the screen.
+- **Use a strong password.** Anyone who sees a public post can save it and try to guess the password.
+
+Photos locked before 23 December 2026 don't have the copy in the 0s and 1s. Lock them again before posting.
 
 If you want everyone to see your face, don't lock the photo. Your followers would see the 0s and 1s as well.
 

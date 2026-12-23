@@ -9,13 +9,13 @@ url: "https://photocrypt.theatom.lk/blog/how-a-locked-photo-works"
 
 # Inside a Locked Photo: How the Original Is Encrypted in a PNG
 
-A locked photo is an ordinary PNG with one extra part. Any app can show the picture with its 0s and 1s. The original file sits inside the same PNG, encrypted, and only the password opens it.
+A locked photo is an ordinary PNG that holds the original twice, encrypted both times. The exact file sits in an extra part of the PNG. A smaller copy is in the 0s and 1s themselves, so it can survive apps that compress photos.
 
 Here is how [Photocrypt](https://photocrypt.theatom.lk) builds one, all in your browser.
 
 ## 1. Draw the public picture
 
-The photo is drawn onto a canvas, with its longest side limited to 1,600 pixels. Each marked area is filled with a dark color and then covered with random 0s and 1s from `crypto.getRandomValues`.
+The photo is drawn onto a canvas with a longest side of 1,600 pixels, and each marked area is painted over with 0s and 1s.
 
 Box edges are rounded outward to whole pixels, so no thin line of the face is left at the border. Drawing a fresh picture also leaves out camera and location details.
 
@@ -55,10 +55,20 @@ Image viewers skip chunks they don't recognize, so the photo opens normally. The
 
 A second chunk holds standard XMP metadata asking not to be used for AI training. That's only a request. The encryption is what protects the photo.
 
+## 5. Hide a copy in the 0s and 1s
+
+Apps such as WhatsApp and Instagram usually rebuild a picture, and that throws the extra chunk away. So the visible area carries a copy too.
+
+The area is a grid of squares, each 4 or 5 pixels wide. Every square has one of four shades, which stores two bits. The digits are drawn by making their squares lighter, and they follow a fixed pattern that helps the Unlock page find the grid, even in a screenshot.
+
+What goes into the squares is a small WebP copy of the hidden part, encrypted with its own salt and key. Half of the space is used for error correction, so the copy still opens when compression changes some of the shades. If a face is too small to hold a useful copy, a strip of 0s and 1s is added beside the photo.
+
+A photo that is hidden completely holds about 16 kB this way. That's enough for a clear picture, but not for the full original.
+
 ## What this design can't do
 
-- **It can't survive recompression.** When an app converts the picture to a smaller JPEG, the extra chunk is gone. The face stays hidden, but that copy can't be unlocked.
+- **It can't survive everything.** A copy that is cropped, very small or heavily edited may not open. A compressed copy also comes back less sharp than the original.
 - **It can't fix a weak password.** Someone with the file can try passwords for as long as they like. A suggested password has 16 random characters, which is far too many combinations to try.
 - **It doesn't hide that a photo is locked.** The chunk is easy to spot, and the downloaded file name ends in `-locked`.
 
-You can read the code in [`locked-file.ts`](https://github.com/zakisheriff/Photocrypt/blob/main/src/lib/locked-file.ts) and [`lock-photo.ts`](https://github.com/zakisheriff/Photocrypt/blob/main/src/lib/lock-photo.ts). It uses the encryption built into your browser, not our own.
+You can read the code in [`locked-file.ts`](https://github.com/zakisheriff/Photocrypt/blob/main/src/lib/locked-file.ts) and [`picture-code.ts`](https://github.com/zakisheriff/Photocrypt/blob/main/src/lib/picture-code.ts). It uses the encryption built into your browser, not our own.

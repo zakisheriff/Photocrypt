@@ -9,7 +9,7 @@ url: "https://photocrypt.theatom.lk/blog/how-to-hide-a-face-in-a-photo-with-a-pa
 
 # How to Hide a Face in a Photo With a Password
 
-To hide a face in a photo with a password, add the photo to [Photocrypt](https://photocrypt.theatom.lk), choose **Lock Face**, draw a box over the face and set a password. The face is replaced with random 0s and 1s, and only the password brings it back.
+To hide a face in a photo with a password, add the photo to [Photocrypt](https://photocrypt.theatom.lk), choose **Lock Face**, draw a box over the face and set a password. The face is replaced with 0s and 1s, and only the password brings it back.
 
 It's free, needs no account, and your photo never leaves your device.
 
@@ -29,7 +29,7 @@ Make each box a little bigger than the face. Hair, ears, tattoos and name tags c
 2. Enter the password.
 3. Download the original.
 
-You get back the exact file you started with, at full size and quality. If you have several locked photos with the same password, you can open them all together.
+From the locked file, you get back the exact photo you started with. A copy that an app has compressed also opens, but it comes back smaller and less sharp. If you have several locked photos with the same password, you can open them all together.
 
 ## Lock Face or Lock Photo?
 
@@ -41,5 +41,5 @@ You get back the exact file you started with, at full size and quality. If you h
 ## Three things to remember
 
 - **Save the password somewhere safe.** Photocrypt never stores it, so nobody can recover it for you.
-- **Send the file as a document.** Social and chat apps often shrink pictures, which removes the encrypted original. [This post](./15-how-to-share-a-locked-photo.md) explains how to share it.
+- **Send the file as a document for full quality.** Social and chat apps often shrink pictures, which leaves only the smaller copy. [This post](./15-how-to-share-a-locked-photo.md) explains how to share it.
 - **Share the password separately.** If the photo and the password travel in the same message, anyone who sees the message has both.

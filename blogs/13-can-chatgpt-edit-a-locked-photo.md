@@ -9,7 +9,7 @@ url: "https://photocrypt.theatom.lk/blog/can-chatgpt-edit-a-locked-photo"
 
 # Can ChatGPT or Gemini Edit a Locked Photo?
 
-They can edit the picture, but they can't get the hidden face from it. In a locked photo, the face has been replaced with random 0s and 1s, so there is no face there for any AI to copy.
+They can edit the picture, but they can't get the hidden face from it. In a locked photo, the face has been replaced with 0s and 1s, and what they hold is encrypted, so there is no visible face for any AI to copy.
 
 That answer has limits, and they matter.
 
@@ -25,7 +25,7 @@ This kind of noise is built against a particular AI model whose inner workings a
 
 | Request | Possible? |
 |---|---|
-| Copy the hidden face from the locked photo | No, it isn't in the visible picture |
+| Copy the hidden face from the locked photo | No, only an encrypted copy is there |
 | Read the encrypted original without the password | No, unless the password is weak enough to guess |
 | Invent a new face in the empty space | Yes, but it won't be based on the hidden one |
 | Edit the background, clothes or anything else left visible | Yes |
@@ -35,7 +35,7 @@ The last one is easy to forget. Locking a new photo doesn't protect older ones t
 
 ## Do screenshots get around it?
 
-No. A screenshot of a locked photo shows the same 0s and 1s, and it doesn't even include the encrypted original.
+No. A screenshot of a locked photo shows the same 0s and 1s. It can be unlocked, but only with the password.
 
 After someone unlocks the photo, though, they see a normal picture. They can screenshot it, share it or give it to an AI. No website can prevent that, so only share the password with people you trust.
 

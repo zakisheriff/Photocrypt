@@ -28,16 +28,16 @@ export default function HowItWorksPage() {
       <ol>
         <li>You draw a box over each face, or choose to hide the whole photo, and set a password.</li>
         <li>
-          Photocrypt replaces that area with random 0s and 1s. They aren&apos;t made from your photo, so
-          unlike blur, there is nothing in them to sharpen or undo.
+          Photocrypt replaces that area with 0s and 1s. Their shades hold a smaller copy of your photo,
+          encrypted with AES-256, so without the password there is nothing to sharpen or undo.
         </li>
         <li>
-          Your original is encrypted with AES-256 and stored inside the same PNG file. The password is
-          never saved in the file or in your browser.
+          The exact original is encrypted too and stored inside the same PNG file. The password is never
+          saved in the file or in your browser.
         </li>
         <li>
-          Anyone with the file and the password can open the <Link href="/unlock">Unlock page</Link>{" "}
-          and get back the exact original, including details such as where it was taken.
+          Anyone with the password can open it on the <Link href="/unlock">Unlock page</Link>. The locked
+          file gives back the exact original, including details such as where it was taken.
         </li>
       </ol>
       <p>
@@ -48,8 +48,9 @@ export default function HowItWorksPage() {
       <h2>Posting on social media</h2>
       <p>
         If someone downloads or screenshots your locked photo, they get the 0s and 1s, not your face.
-        Your followers see the same thing. Social apps usually shrink photos and remove the locked
-        original, so send the file itself as a document to anyone who should unlock it.
+        Your followers see the same thing. Apps usually shrink photos and remove the exact original,
+        but a compressed copy or a clear screenshot can still be unlocked from the 0s and 1s. It comes
+        back smaller and less sharp. Cropping or heavy editing can stop it from working.
       </p>
 
       <h2>What locking can&apos;t do</h2>

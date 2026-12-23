@@ -25,14 +25,14 @@ Tools that sharpen a blurred face mostly guess. They draw a believable face that
 
 ## Removing the face instead
 
-[Photocrypt](https://photocrypt.theatom.lk) doesn't blur. It paints over the area and fills it with random 0s and 1s. Those come from your browser's random number generator, not from your photo, so the covered area holds nothing to sharpen or match.
+[Photocrypt](https://photocrypt.theatom.lk) doesn't blur. It paints over the area with 0s and 1s. Their shades hold a small copy of the photo, but encrypted, so without the password they look random and there is nothing to sharpen or match.
 
 | Method | Made from the face? | Can you get the original back? |
 |---|---|---|
 | Light blur | Yes | Not exactly, but parts may be guessed |
 | Pixelation | Yes | Not exactly, but parts may be guessed |
 | Solid black box | No | No, unless you kept a copy |
-| Photocrypt | No | Yes, with the password |
+| Photocrypt | Only in encrypted form | Yes, with the password |
 
 A solid black box hides a face just as well, as long as it's saved into the picture and not just placed on top in an editor. The difference is that Photocrypt keeps the original, encrypted, inside the same file.
 
@@ -40,4 +40,4 @@ A solid black box hides a face just as well, as long as it's saved into the pict
 
 Hiding a face doesn't hide a person. Clothes, tattoos, a street sign or the other people in the photo can all point to someone. If that matters, use **Lock Photo** to hide the whole picture.
 
-The strength of the lock also depends on the password. The 0s and 1s give nothing away, but a short, common password can be guessed.
+The strength of the lock also depends on the password. The 0s and 1s give nothing away on their own, but a short, common password can be guessed.

@@ -52,7 +52,7 @@ Photocrypt's mission is to be:
 ## Why Photocrypt?
 
 Anyone can take a photo from the internet and use AI to place the person in it somewhere they have never been.  
-Photocrypt lets you **hide a face, or the whole photo, before it is shared**. Someone who downloads or screenshots it gets random 0s and 1s, not the face.
+Photocrypt lets you **hide a face, or the whole photo, before it is shared**. Someone who downloads or screenshots it gets 0s and 1s, not the face.
 
 ---
 
@@ -87,20 +87,23 @@ Photocrypt lets you **hide a face, or the whole photo, before it is shared**. So
 2. Enter the password
 3. Download the originals
 
-Send locked photos as files or documents, because social apps usually remove the encrypted original.
+Copies that apps have compressed, and clear screenshots, can be unlocked too, at lower quality. Send the file itself to pass on the exact original.
 
 ---
 
 ## How the Lock Works
 
 - **The Face Is Removed, Not Blurred**  
-  Each marked area is replaced with random 0s and 1s that aren't made from the photo, so there is nothing to sharpen or undo.
+  Each marked area is replaced with 0s and 1s. Without the password they look random, so there is nothing to sharpen or undo.
+
+- **A Copy Lives in the 0s and 1s**  
+  Their shades hold a smaller copy, encrypted with AES-256-GCM and protected by error correction. It is made to survive resizing, JPEG compression and screenshots.
 
 - **The Original Is Encrypted Inside**  
   The original file is encrypted with AES-256-GCM and stored in a private chunk of the PNG. The key comes from your password through PBKDF2 with 600,000 rounds.
 
 - **Only the Password Opens It**  
-  The Unlock page gives back the exact original. Passwords are never saved, so a forgotten one can't be recovered.
+  The Unlock page gives back the exact original from the locked file, or the smaller copy from a compressed one. Passwords are never saved, so a forgotten one can't be recovered.
 
 - **A Note for AI Companies**  
   Locked files carry standard XMP metadata asking not to be used for AI. It is only a request.
@@ -131,8 +134,8 @@ Send locked photos as files or documents, because social apps usually remove the
 - **A Visible Face Can Be Copied**  
   No tool can stop screenshots of a normal photo, or of a locked one after it is opened. Locking works because the face isn't there to copy.
 
-- **Unlocking Needs the Original File**  
-  Social apps usually compress photos and remove the encrypted original. The face stays hidden, but send the file as a document to anyone who should unlock it.
+- **Compressed Copies Are Less Sharp**  
+  Apps usually remove the exact original, so a copy saved from them gives back a smaller version. Cropped, very small or heavily edited copies may not open.
 
 - **AI Can Still Invent a Face**  
   It can fill the hidden area with a made-up face, and edit anything left visible. It can't get the real face from that photo.
@@ -159,7 +162,9 @@ Photocrypt/
 │   └── lib/                    # Locking, history and downloads
 │       ├── faq.ts              # Questions and answers
 │       ├── locked-file.ts      # Encrypts the original into a PNG
-│       ├── lock-photo.ts       # Replaces faces with 0s and 1s
+│       ├── lock-photo.ts       # Makes the locked file
+│       ├── locked-picture.ts   # Hides areas and restores copies
+│       ├── picture-code.ts     # Writes and reads data in the 0s and 1s
 │       ├── site.ts             # Site address and page details
 │       └── unlock-photos.ts    # Tries one password on many photos
 └── tests/                      # Locking, blog and search tests
@@ -210,7 +215,7 @@ npm run lint
 - **Lock Photo** — Hide the whole photo behind a password
 - **Lock Face** — Hide only the faces you mark
 - **Suggested Passwords** — Get a strong password with one tap
-- **Unlock Page** — Get the exact originals back, many at a time
+- **Unlock Page** — Open locked files, compressed copies and screenshots, many at a time
 - **Multiple Photos** — Add, drop or paste as many as you like
 - **Downloads** — Save one photo, or all of them as a zip
 - **Local History** — Past photos stay in your browser until you delete them
@@ -226,6 +231,7 @@ npm run lint
 - **Liquid Glass** — Interface components
 - **Web Crypto** — Encrypts locked photos
 - **IndexedDB** — History in the browser
+- **jSquash WebP** — Makes the copy inside the 0s and 1s
 - **fflate** — Zip downloads
 - **react-markdown** + **remark-gfm** — Blog posts
 - **Vercel Web Analytics** — Page visits
