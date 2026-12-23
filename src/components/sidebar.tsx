@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { SITE } from "@/lib/site";
 import { openSession, removeSessions, useStore } from "@/lib/store";
 import type { Session } from "@/lib/types";
 import { DeleteSheet } from "./delete-sheet";
 import { IconButton } from "./icon-button";
 import {
   BlogIcon,
+  GitHubIcon,
   HelpIcon,
   HistoryIcon,
   NewIcon,
@@ -117,6 +119,17 @@ export function Sidebar({ open, setOpen }: Props) {
             <BlogIcon />
             <span>Blog</span>
           </Link>
+          <a
+            href={SITE.source}
+            target="_blank"
+            rel="noreferrer"
+            className={styles.item}
+            title="GitHub"
+            onClick={closeOnPhone}
+          >
+            <GitHubIcon />
+            <span>GitHub</span>
+          </a>
         </nav>
         <section className={styles.history}>
           <h2>History</h2>
