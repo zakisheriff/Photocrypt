@@ -1,7 +1,6 @@
 :root {
   color-scheme: light dark;
   --page: #ffffff;
-  --rail: #f9f9f9;
   --raised: #ffffff;
   --bubble: #f3f3f3;
   --hover: #ececec;
@@ -25,7 +24,6 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --page: #000000;
-    --rail: #0d0d0d;
     --raised: #1c1c1c;
     --bubble: #1c1c1c;
     --hover: #262626;

@@ -11,8 +11,8 @@
   width: var(--rail-width);
   padding: 10px;
   padding-bottom: calc(10px + env(safe-area-inset-bottom));
-  background: var(--rail);
-  border-right: 1px solid var(--line);
+  background: var(--page);
+  border-right: 0.5px solid var(--line);
   overflow: hidden;
   transition: width var(--drawer-motion);
 }
