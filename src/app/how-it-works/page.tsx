@@ -44,6 +44,28 @@ export default function HowItWorksPage() {
         after it is saved or forwarded.
       </p>
 
+      <h2>We never get your photos</h2>
+      <ul>
+        <li>
+          <strong>No database.</strong> We have nowhere to store your photos or passwords.
+        </li>
+        <li>
+          <strong>No uploads.</strong> Locking and unlocking happen in your browser, on your own device.
+        </li>
+        <li>
+          <strong>No account.</strong> We never ask for your name or email.
+        </li>
+        <li>
+          <strong>Your history is yours.</strong> It includes your originals, is saved only in this
+          browser, and you can delete it from the menu at any time.
+        </li>
+      </ul>
+      <p>
+        The only thing we count is page visits, with Vercel Web Analytics. It doesn&apos;t use cookies
+        and never sees your photos or passwords.{" "}
+        <Link href="/blog/no-database-no-uploads">See how to check this yourself</Link>.
+      </p>
+
       <h2>How the lock works</h2>
       <ol>
         <li>You choose to hide the whole photo, or draw a box over each face, and set a password.</li>
@@ -88,14 +110,6 @@ export default function HowItWorksPage() {
         <li>A short password can be guessed. The dice gives an easy 4-digit code, so type a longer one for photos you post in public.</li>
         <li>If you forget the password, nobody can open the locked file for you.</li>
       </ul>
-
-      <h2>Your photos stay with you</h2>
-      <p>
-        All the work happens in your browser, on your own device. There is no account, no upload and
-        no database. Your history, including the originals, is saved only in this browser, and you can
-        delete it from the menu at any time. We count page visits with Vercel Web Analytics, which
-        doesn&apos;t use cookies and never sees your photos or passwords.
-      </p>
 
       <h2 id="questions">Questions and answers</h2>
       {FAQ.map(({ question, answer }) => (

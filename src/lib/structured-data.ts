@@ -55,7 +55,7 @@ export const homeData = () =>
         "Unlock compressed copies and screenshots",
         "Unlock many photos at once",
         "AES-256 encryption in the browser",
-        "No uploads and no account",
+        "No database, no uploads and no account",
       ],
       publisher: { "@id": ORGANIZATION },
     },

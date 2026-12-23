@@ -5,7 +5,7 @@ export const SITE = {
   url: "https://photocrypt.theatom.lk",
   title: "Photocrypt: Share Private Photos Anywhere",
   description:
-    "Lock a photo with a password, share it on Instagram, WhatsApp, Pinterest or anywhere, and only the people you choose can open it. Free, with no uploads.",
+    "Lock a photo with a password, share it on Instagram, WhatsApp, Pinterest or anywhere, and only your people can open it. No database, no uploads.",
   source: "https://github.com/zakisheriff/Photocrypt",
 };
 

@@ -100,7 +100,7 @@ function Workspace() {
             </LinkButton>
           </div>
           <p className={styles.about}>
-            <span>Your photos never leave your device.</span>{" "}
+            <span>No database. We never store your photos.</span>{" "}
             <Link href="/how-it-works">See How It Works</Link>
           </p>
         </div>

@@ -203,7 +203,7 @@ export function Unlocker() {
       {wait > 0 && <p className={styles.problem}>Too many wrong tries. Try again in {clock(wait)}.</p>}
       {opened.length === 0 && (
         <p className={styles.about}>
-          Unlocking happens in your browser. Your photos and password are never uploaded.
+          Everything happens in your browser. We have no database, and never get your photos or password.
         </p>
       )}
     </div>
