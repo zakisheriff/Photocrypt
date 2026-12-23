@@ -18,6 +18,8 @@ const contentSecurityPolicy = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The badge would cover the tab bar.
+  devIndicators: false,
   async headers() {
     // Development needs looser rules for live reloading.
     if (process.env.NODE_ENV !== "production") return [];

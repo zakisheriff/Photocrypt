@@ -8,6 +8,7 @@ import styles from "./app-shell.module.css";
 import { MenuIcon, NewIcon } from "./icons";
 import { Logo } from "./logo";
 import { Sidebar } from "./sidebar";
+import { TabBar } from "./tab-bar";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -47,6 +48,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </p>
         )}
         {children}
+        <TabBar onHome={startOver} />
         {menuOpen && (
           <button
             type="button"

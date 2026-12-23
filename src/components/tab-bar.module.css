@@ -1,0 +1,32 @@
+.tabs {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .tabs {
+    position: sticky;
+    z-index: 8;
+    bottom: 0;
+    display: block;
+    height: var(--tabs-height);
+    padding: 0 12px env(safe-area-inset-bottom);
+    background: linear-gradient(transparent, var(--page) 20%);
+  }
+
+  .tabs .bar {
+    --lg-item-h: 44px;
+    --lg-track-active: var(--ink);
+    --lg-track-selection: var(--hover);
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .bar :global(.lg-track__item):not([aria-selected="true"]) {
+    color: var(--muted);
+  }
+
+  /* Only the selected tab has a shape, so the bar itself has no glass. */
+  .bar :global(.lg-track__glass) {
+    display: none;
+  }
+}
