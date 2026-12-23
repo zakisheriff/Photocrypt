@@ -2,7 +2,7 @@
 
 import { GlassNav } from "@zakisheriff/liquid-glass";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BlogFilledIcon,
   BlogIcon,
@@ -22,17 +22,39 @@ const TABS = [
   { href: "/blog", label: "Blog", icon: <BlogIcon />, activeIcon: <BlogFilledIcon /> },
 ];
 
+/** How long the pill slides before the next page starts loading, in ms. */
+const SLIDE = 220;
+
 /** The bar at the bottom of phones. */
 export function TabBar({ onHome }: { onHome: () => void }) {
   const pathname = usePathname();
   const router = useRouter();
-  const active = TABS.findIndex(({ href }) =>
+  const opening = useRef(0);
+  const [chosen, setChosen] = useState<number | null>(null);
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setChosen(null);
+  }
+  const current = TABS.findIndex(({ href }) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href),
   );
 
   useEffect(() => {
     for (const { href } of TABS) router.prefetch(href);
   }, [router]);
+
+  useEffect(() => () => clearTimeout(opening.current), []);
+
+  // Loading a page takes up the browser, so the pill moves first.
+  function open(index: number) {
+    setChosen(index);
+    clearTimeout(opening.current);
+    opening.current = window.setTimeout(() => {
+      if (index) router.push(TABS[index].href);
+      else onHome();
+    }, SLIDE);
+  }
 
   return (
     <div className={styles.tabs}>
@@ -41,8 +63,8 @@ export function TabBar({ onHome }: { onHome: () => void }) {
         aria-label="Pages"
         showLabels={false}
         items={TABS}
-        activeIndex={active}
-        onChange={(index) => (index ? router.push(TABS[index].href) : onHome())}
+        activeIndex={chosen ?? current}
+        onChange={open}
       />
     </div>
   );

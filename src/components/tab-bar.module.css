@@ -3,14 +3,28 @@
 }
 
 @media (max-width: 700px) {
+  /* The pill grows when pressed, so there is room for it above and below. */
   .tabs {
     position: sticky;
     z-index: 8;
     bottom: 0;
     display: block;
     height: var(--tabs-height);
-    padding: 0 12px env(safe-area-inset-bottom);
-    background: linear-gradient(transparent, var(--page) 20%);
+    padding: 8px 14px 0;
+    pointer-events: none;
+  }
+
+  /* The page blurs and fades softly below the bar, with no hard edge. */
+  .tabs::before {
+    position: absolute;
+    z-index: -1;
+    inset: -48px 0 0;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--page) 88%, transparent) 46%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    -webkit-mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.5) 18%, #000 42%);
+    mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.5) 18%, #000 42%);
+    content: "";
   }
 
   .tabs .bar {
@@ -18,11 +32,18 @@
     --lg-track-active: var(--ink);
     --lg-track-selection: var(--hover);
     width: 100%;
-    margin-top: 6px;
+    pointer-events: auto;
   }
 
   .bar :global(.lg-track__item):not([aria-selected="true"]) {
     color: var(--muted);
+  }
+
+  /* Safari tears the icons when it bends them, so there they are only enlarged. */
+  @supports (font: -apple-system-body) {
+    .bar :global(.lg-mirror__viewport) {
+      filter: none !important;
+    }
   }
 
   /* Only the selected tab has a shape, so the bar itself has no glass. */
