@@ -39,7 +39,7 @@
 
 ---
 
-## 🌟 Vision
+## Vision
 
 Photocrypt's mission is to be:
 
@@ -49,14 +49,14 @@ Photocrypt's mission is to be:
 
 ---
 
-## ✨ Why Photocrypt?
+## Why Photocrypt?
 
 Anyone can take a photo from the internet and use AI to place the person in it somewhere they have never been.  
 Photocrypt lets you **hide a face, or the whole photo, before it is shared**. Someone who downloads or screenshots it gets random 0s and 1s, not the face.
 
 ---
 
-## 🎨 Apple-Inspired "Liquid Glass" Design
+## Apple-Inspired "Liquid Glass" Design
 
 - **Real Liquid Glass**  
   Buttons, switches between options, pop-up sheets and text fields use [@zakisheriff/liquid-glass](https://github.com/zakisheriff/Liquid-Glass).
@@ -72,7 +72,7 @@ Photocrypt lets you **hide a face, or the whole photo, before it is shared**. So
 
 ---
 
-## 🪄 How to Use It
+## How to Use It
 
 ### Lock a Photo
 
@@ -91,7 +91,7 @@ Send locked photos as files or documents, because social apps usually remove the
 
 ---
 
-## 🔒 How the Lock Works
+## How the Lock Works
 
 - **The Face Is Removed, Not Blurred**  
   Each marked area is replaced with random 0s and 1s that aren't made from the photo, so there is nothing to sharpen or undo.
@@ -107,7 +107,7 @@ Send locked photos as files or documents, because social apps usually remove the
 
 ---
 
-## 🔐 Privacy First
+## Privacy First
 
 - **On-Device Processing**  
   Photos are locked and unlocked in your browser with Web Crypto. They are never uploaded.
@@ -126,7 +126,7 @@ Send locked photos as files or documents, because social apps usually remove the
 
 ---
 
-## ⚠️ Honest Limits
+## Honest Limits
 
 - **A Visible Face Can Be Copied**  
   No tool can stop screenshots of a normal photo, or of a locked one after it is opened. Locking works because the face isn't there to copy.
@@ -142,7 +142,7 @@ Send locked photos as files or documents, because social apps usually remove the
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 Photocrypt/
@@ -167,7 +167,7 @@ Photocrypt/
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -193,7 +193,7 @@ npm install
 npm run dev
 ```
 
-Visit **http://localhost:3000** 🎉
+Visit **http://localhost:3000**
 
 ### 4. Run the Checks
 
@@ -205,21 +205,21 @@ npm run lint
 
 ---
 
-## 🎯 Key Features
+## Key Features
 
-✅ **Lock Photo** — Hide the whole photo behind a password  
-✅ **Lock Face** — Hide only the faces you mark  
-✅ **Suggested Passwords** — Get a strong password with one tap  
-✅ **Unlock Page** — Get the exact originals back, many at a time  
-✅ **Multiple Photos** — Add, drop or paste as many as you like  
-✅ **Downloads** — Save one photo, or all of them as a zip  
-✅ **Local History** — Past photos stay in your browser until you delete them  
-✅ **Blog** — Posts on how Photocrypt works and its limits  
-✅ **Easy to Find** — Sitemap, structured data and `llms.txt` for search engines and AI assistants  
+- **Lock Photo** — Hide the whole photo behind a password
+- **Lock Face** — Hide only the faces you mark
+- **Suggested Passwords** — Get a strong password with one tap
+- **Unlock Page** — Get the exact originals back, many at a time
+- **Multiple Photos** — Add, drop or paste as many as you like
+- **Downloads** — Save one photo, or all of them as a zip
+- **Local History** — Past photos stay in your browser until you delete them
+- **Blog** — Posts on how Photocrypt works and its limits
+- **Easy to Find** — Sitemap, structured data and `llms.txt` for search engines and AI assistants
 
 ---
 
-## 🔧 Tech Stack
+## Tech Stack
 
 - **Next.js** + **React** — Website
 - **TypeScript** — Locking and interface
@@ -227,12 +227,12 @@ npm run lint
 - **Web Crypto** — Encrypts locked photos
 - **IndexedDB** — History in the browser
 - **fflate** — Zip downloads
-- **react-markdown** — Blog posts
+- **react-markdown** + **remark-gfm** — Blog posts
 - **Vercel Web Analytics** — Page visits
 
 ---
 
-## 🌐 Deployment
+## Deployment
 
 The website is fully static and needs no database or environment variables.
 
@@ -246,13 +246,13 @@ Serve it over HTTPS, because browsers only allow encryption on secure sites.
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
 ---
 
-## 🙏 Credits
+## Credits
 
 Photocrypt is inspired by **[PhotoGuard](https://github.com/MadryLab/photoguard)** from **MadryLab at MIT**, created by Hadi Salman, Alaa Khaddaj, Guillaume Leclerc, Andrew Ilyas and Aleksander Madry. The goal of protecting photos from AI editing before they are shared comes from their research. PhotoGuard misleads AI with hidden noise, while Photocrypt hides the face and encrypts the original.
 
@@ -275,13 +275,13 @@ Photocrypt is an independent project and is not affiliated with or endorsed by M
 
 ---
 
-## 📄 License
+## License
 
 MIT License — 100% Free and Open Source
 
 ---
 
-## ☕️ Support the Project
+## Support the Project
 
 If you like the idea behind Photocrypt or it inspires your next project:
 
