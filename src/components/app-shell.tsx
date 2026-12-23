@@ -7,7 +7,6 @@ import { workOffline } from "@/lib/install";
 import { openSession, useStore } from "@/lib/store";
 import styles from "./app-shell.module.css";
 import { MenuIcon, NewIcon } from "./icons";
-import { Logo } from "./logo";
 import { Sidebar } from "./sidebar";
 import { TabBar } from "./tab-bar";
 
@@ -36,7 +35,6 @@ export function AppShell({ children }: { children: ReactNode }) {
             onClick={() => setMenuOpen(true)}
           />
           <button type="button" className={styles.name} aria-label="Photocrypt home" onClick={startOver}>
-            <Logo size={24} />
             Photocrypt
           </button>
           <GlassButton
