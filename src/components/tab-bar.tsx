@@ -1,8 +1,8 @@
 "use client";
 
-import { GlassNav } from "@zakisheriff/liquid-glass";
+import { GlassAgentTabBar } from "@zakisheriff/liquid-glass";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   BlogFilledIcon,
   BlogIcon,
@@ -22,14 +22,12 @@ const TABS = [
   { href: "/blog", label: "Blog", icon: <BlogIcon />, activeIcon: <BlogFilledIcon /> },
 ];
 
-/** How long the pill slides before the next page starts loading, in ms. */
-const SLIDE = 220;
-
 /** The bar at the bottom of phones. */
 export function TabBar({ onHome }: { onHome: () => void }) {
   const pathname = usePathname();
   const router = useRouter();
-  const opening = useRef(0);
+
+  // Keeps the pill on the tapped tab until its page is ready.
   const [chosen, setChosen] = useState<number | null>(null);
   const [lastPath, setLastPath] = useState(pathname);
   if (pathname !== lastPath) {
@@ -44,24 +42,17 @@ export function TabBar({ onHome }: { onHome: () => void }) {
     for (const { href } of TABS) router.prefetch(href);
   }, [router]);
 
-  useEffect(() => () => clearTimeout(opening.current), []);
-
-  // Loading a page takes up the browser, so the pill moves first.
   function open(index: number) {
     setChosen(index);
-    clearTimeout(opening.current);
-    opening.current = window.setTimeout(() => {
-      if (index) router.push(TABS[index].href);
-      else onHome();
-    }, SLIDE);
+    if (index) router.push(TABS[index].href);
+    else onHome();
   }
 
   return (
     <div className={styles.tabs}>
-      <GlassNav
+      <GlassAgentTabBar
         className={styles.bar}
         aria-label="Pages"
-        showLabels={false}
         items={TABS}
         activeIndex={chosen ?? current}
         onChange={open}

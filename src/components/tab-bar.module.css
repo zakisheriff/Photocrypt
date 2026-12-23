@@ -3,51 +3,52 @@
 }
 
 @media (max-width: 700px) {
-  /* The pill grows when pressed, so there is room for it above and below. */
   .tabs {
     position: sticky;
     z-index: 8;
     bottom: 0;
     display: block;
     height: var(--tabs-height);
-    padding: 8px 14px 0;
     pointer-events: none;
   }
 
-  /* The page blurs and fades softly below the bar, with no hard edge. */
-  .tabs::before {
-    position: absolute;
-    z-index: -1;
-    inset: -48px 0 0;
-    background: linear-gradient(transparent, color-mix(in srgb, var(--page) 88%, transparent) 46%);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    -webkit-mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.5) 18%, #000 42%);
-    mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.5) 18%, #000 42%);
-    content: "";
+  /* The space above is for the pill, which grows when pressed. */
+  .tabs .bar {
+    --lg-agent-fade: color-mix(in srgb, var(--page) 96%, transparent);
+    height: 100%;
+    padding-top: 8px;
   }
 
-  .tabs .bar {
-    --lg-item-h: 44px;
-    --lg-track-active: var(--ink);
-    --lg-track-selection: var(--hover);
-    width: 100%;
+  /* There is nothing to type here, so only the tabs show. */
+  .tabs .bar :global(.lg-agent__field) {
+    display: none;
+  }
+
+  .tabs .bar :global(.lg-track) {
     pointer-events: auto;
   }
 
-  .bar :global(.lg-track__item):not([aria-selected="true"]) {
-    color: var(--muted);
+  .tabs .bar :global(.lg-nav__icon) svg {
+    width: 24px;
+    height: 24px;
   }
 
   /* Safari tears the icons when it bends them, so there they are only enlarged. */
   @supports (font: -apple-system-body) {
-    .bar :global(.lg-mirror__viewport) {
+    .tabs .bar :global(.lg-mirror__viewport) {
       filter: none !important;
     }
   }
 
-  /* Only the selected tab has a shape, so the bar itself has no glass. */
-  .bar :global(.lg-track__glass) {
-    display: none;
+  /* The blur starts above the bar, so the page fades into it softly. */
+  .tabs .bar :global(.lg-agent__fade) {
+    top: -40px;
+  }
+
+  /* Full strength by the top of the bar. */
+  .tabs .bar :global(.lg-agent__fade) > i:last-child {
+    --from: 5%;
+    --to: 34%;
+    background: linear-gradient(transparent, var(--lg-agent-fade) 34%);
   }
 }
