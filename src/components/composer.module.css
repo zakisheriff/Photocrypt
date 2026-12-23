@@ -17,7 +17,8 @@
   flex: none;
 }
 
-.staged img {
+.staged img,
+.staged video {
   width: 84px;
   height: 84px;
   border-radius: 16px;

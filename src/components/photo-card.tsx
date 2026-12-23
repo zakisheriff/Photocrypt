@@ -4,6 +4,7 @@ import { GlassButton } from "@zakisheriff/liquid-glass";
 import { explainProblem } from "@/lib/errors";
 import { downloadPhotos } from "@/lib/download";
 import { usePhotoUrl } from "@/lib/files";
+import { isVideo } from "@/lib/names";
 import type { Batch, Photo } from "@/lib/types";
 import { DownloadIcon, RetryIcon } from "./icons";
 import styles from "./photo-card.module.css";
@@ -24,8 +25,13 @@ export function PhotoCard({ photo, kind, onRetry }: Props) {
     <li className={styles.card}>
       <div className={styles.stage}>
         <div className={`${styles.frame} ${done || photo.status === "failed" ? "" : styles.busy}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- local file, nothing to optimize */}
-          {url && photo.problem !== "UNREADABLE" && <img src={url} alt={photo.name} />}
+          {url && photo.problem !== "UNREADABLE" && isVideo(photo.type) && (
+            <video src={`${url}#t=0.1`} aria-label={photo.name} muted playsInline preload="metadata" />
+          )}
+          {url && photo.problem !== "UNREADABLE" && !isVideo(photo.type) && (
+            // eslint-disable-next-line @next/next/no-img-element -- local file, nothing to optimize
+            <img src={url} alt={photo.name} />
+          )}
           <span className={styles.bits} />
         </div>
         {done && (
@@ -41,7 +47,7 @@ export function PhotoCard({ photo, kind, onRetry }: Props) {
       {photo.status === "failed" && (
         <>
           <p className={`${styles.status} ${styles.failed}`}>{explainProblem(photo.problem)}</p>
-          {!["UNREADABLE", "NO_PASSWORD", "MISSING"].includes(photo.problem ?? "") && (
+          {!["UNREADABLE", "TOO_LONG", "NO_VIDEO", "NO_PASSWORD", "MISSING"].includes(photo.problem ?? "") && (
             <GlassButton size="sm" className={styles.retry} icon={<RetryIcon />} onClick={onRetry}>
               Try Again
             </GlassButton>

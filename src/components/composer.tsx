@@ -1,13 +1,15 @@
 "use client";
 
 import { GlassButton, GlassSegmented } from "@zakisheriff/liquid-glass";
-import { useCallback, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { isVideo } from "@/lib/names";
 import { suggestPassword } from "@/lib/password";
 import type { Protection, StagedPhoto } from "@/lib/types";
 import styles from "./composer.module.css";
 import { EyeButton } from "./eye-button";
 import { FaceDialog } from "./face-dialog";
 import { CloseIcon, DiceIcon, PlusIcon, UpIcon } from "./icons";
+import { Preview } from "./preview";
 import { TextField } from "./text-field";
 
 const KINDS: { kind: Protection["kind"]; label: string }[] = [
@@ -28,10 +30,11 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
   const [password, setPassword] = useState("");
   const [visible, setVisible] = useState(false);
   const [markingId, setMarkingId] = useState<string>();
+  // Faces move in a video, so all of it is locked.
+  const unmarked = photos.find(({ file, faces }) => !faces.length && !isVideo(file.type));
   const marking = photos.find(({ id }) => id === markingId);
 
   const submit = () => {
-    const unmarked = photos.find(({ faces }) => !faces.length);
     if (kind === "face" && unmarked) return setMarkingId(unmarked.id);
     onSubmit({ kind, password });
     setPassword("");
@@ -46,12 +49,12 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
         }}
       >
         {photos.length > 0 && (
-          <ul className={styles.staged} aria-label="Photos to lock">
+          <ul className={styles.staged} aria-label="Photos and videos to lock">
             {photos.map((photo) => (
               <Staged
                 key={photo.id}
                 photo={photo}
-                onMark={kind === "face" ? () => setMarkingId(photo.id) : undefined}
+                onMark={kind === "face" && !isVideo(photo.file.type) ? () => setMarkingId(photo.id) : undefined}
                 onRemove={() => onChange(photos.filter(({ id }) => id !== photo.id))}
               />
             ))}
@@ -61,7 +64,7 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
           <div className={styles.password}>
             <TextField
               type={visible ? "text" : "password"}
-              aria-label="Password to unlock the photo"
+              aria-label="Password to unlock them"
               placeholder="Choose a password"
               autoComplete="new-password"
               autoCapitalize="none"
@@ -97,7 +100,7 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
           <input
             ref={picker}
             type="file"
-            accept="image/*"
+            accept="image/*,video/*"
             multiple
             hidden
             onChange={(event) => {
@@ -123,8 +126,11 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
           )}
         </div>
       </form>
-      {kind === "face" && photos.some(({ faces }) => !faces.length) && (
+      {kind === "face" && unmarked && (
         <p className={styles.hint}>Tap each photo to mark the faces to hide.</p>
+      )}
+      {kind === "face" && photos.some(({ file }) => isVideo(file.type)) && (
+        <p className={styles.hint}>Videos are locked whole, because faces move.</p>
       )}
       {marking && (
         <FaceDialog
@@ -143,15 +149,6 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
 type StagedProps = { photo: StagedPhoto; onMark?: () => void; onRemove: () => void };
 
 function Staged({ photo: { file, faces }, onMark, onRemove }: StagedProps) {
-  // Setting the address with the element keeps it valid for as long as it is shown.
-  const showPreview = useCallback(
-    (image: HTMLImageElement) => {
-      const url = URL.createObjectURL(file);
-      image.src = url;
-      return () => URL.revokeObjectURL(url);
-    },
-    [file],
-  );
   return (
     <li>
       <button
@@ -161,8 +158,7 @@ function Staged({ photo: { file, faces }, onMark, onRemove }: StagedProps) {
         aria-label={onMark ? `Mark faces in ${file.name}` : file.name}
         onClick={onMark}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- local file, nothing to optimize */}
-        <img ref={showPreview} alt="" />
+        <Preview file={file} alt="" />
         {onMark && <span>{faces.length ? `${faces.length} hidden` : "Mark Face"}</span>}
       </button>
       <button

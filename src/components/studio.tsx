@@ -4,7 +4,8 @@ import { GlassButton } from "@zakisheriff/liquid-glass";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { isLocked } from "@/lib/locked-file";
-import { createId } from "@/lib/names";
+import { findSealed } from "@/lib/locked-video";
+import { createId, isVideo } from "@/lib/names";
 import { addPhotos, useStore } from "@/lib/store";
 import type { StagedPhoto } from "@/lib/types";
 import { BatchView } from "./batch-view";
@@ -33,15 +34,16 @@ function Workspace() {
   const add = async (added: File[]) => {
     if (!added.length) return;
     // Some systems leave the type empty for HEIC, so let those through to try.
-    const images = added.filter((file) => file.type.startsWith("image/") || !file.type);
+    const usable = added.filter((file) => /^(image|video)\//.test(file.type) || !file.type);
     const locked = await Promise.all(
-      images.map(async (file) =>
-        file.type === "image/png" ? isLocked(new Uint8Array(await file.arrayBuffer())) : false,
-      ),
+      usable.map(async (file) => {
+        if (isVideo(file.type)) return Boolean(await findSealed(file));
+        return file.type === "image/png" && isLocked(new Uint8Array(await file.arrayBuffer()));
+      }),
     );
     if (locked.includes(true)) setSkipped("locked");
-    else setSkipped(images.length < added.length ? "other" : "none");
-    const fresh = images
+    else setSkipped(usable.length < added.length ? "other" : "none");
+    const fresh = usable
       .filter((_, index) => !locked[index])
       .map((file) => ({ id: createId(), file, faces: [] }));
     setPhotos((current) => [...current, ...fresh]);
@@ -65,10 +67,10 @@ function Workspace() {
   const skippedNotice = skipped !== "none" && (
     <p className={styles.skipped} role="alert">
       {skipped === "other" ? (
-        "Some files weren't photos, so they were left out."
+        "Some files weren't photos or videos, so they were left out."
       ) : (
         <>
-          That photo is already locked. <Link href="/unlock">Unlock It Here</Link>
+          That one is already locked. <Link href="/unlock">Unlock It Here</Link>
         </>
       )}
     </p>
@@ -94,7 +96,7 @@ function Workspace() {
       ) : (
         <div className={styles.welcome}>
           <Logo size={88} />
-          <h1>Which photos should I lock?</h1>
+          <h1>Lock photos and videos</h1>
           {skippedNotice}
           {composer}
           <div className={styles.actions}>
@@ -114,7 +116,7 @@ function Workspace() {
           {app.alert}
         </div>
       )}
-      <DropScreen label="Drop your photos here" onFiles={add} />
+      <DropScreen label="Drop your photos and videos here" onFiles={add} />
     </div>
   );
 }

@@ -35,7 +35,8 @@
   aspect-ratio: 1;
 }
 
-.photos img {
+.photos img,
+.photos video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -47,6 +48,7 @@
   aspect-ratio: auto;
 }
 
+.photos .single video,
 .single img {
   max-width: min(100%, 720px);
   /* svh, because dvh changes while a phone hides its address bar and would resize the photo on
@@ -55,10 +57,24 @@
   object-fit: contain;
 }
 
+/* A copy can be small, and is easier to watch larger. */
+.photos .single video {
+  display: block;
+  width: min(100vw - 32px, 720px, 60svh * var(--shape, 0.5625));
+  height: auto;
+  aspect-ratio: var(--shape, 0.5625);
+}
+
 .download {
   position: absolute;
   bottom: 12px;
   left: 12px;
+}
+
+/* A video has its own buttons at the bottom. */
+video ~ .download {
+  top: 12px;
+  bottom: auto;
 }
 
 .actions + .card {
