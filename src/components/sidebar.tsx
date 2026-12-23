@@ -108,11 +108,11 @@ export function Sidebar({ open, setOpen }: Props) {
           <Link
             href="/unlock"
             className={`${styles.item} ${pathname === "/unlock" ? styles.current : ""}`}
-            title="Unlock a Photo"
+            title="Unlock Photos or Videos"
             onClick={closeOnPhone}
           >
             <UnlockIcon />
-            <span>Unlock a Photo</span>
+            <span>Unlock Photos or Videos</span>
           </Link>
           <Link
             href="/how-it-works"

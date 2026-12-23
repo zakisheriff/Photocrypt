@@ -347,7 +347,7 @@
   .top,
   .sidebar > nav,
   .history {
-    width: 230px;
+    width: min(290px, 100%);
     opacity: 0;
     transform: none;
     transition: opacity var(--drawer-motion);
