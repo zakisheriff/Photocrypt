@@ -23,7 +23,7 @@ type Props = {
 
 export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
   const picker = useRef<HTMLInputElement>(null);
-  const [kind, setKind] = useState<Protection["kind"]>("face");
+  const [kind, setKind] = useState<Protection["kind"]>("photo");
   const [password, setPassword] = useState("");
   const [visible, setVisible] = useState(false);
   const [markingId, setMarkingId] = useState<string>();
