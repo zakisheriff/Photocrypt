@@ -12,7 +12,6 @@ import {
   BlogIcon,
   GitHubIcon,
   HelpIcon,
-  HistoryIcon,
   NewIcon,
   SidebarIcon,
   TrashIcon,
@@ -84,15 +83,6 @@ export function Sidebar({ open, setOpen }: Props) {
           >
             <NewIcon />
             <span>New Photos</span>
-          </button>
-          <button
-            type="button"
-            className={`${styles.item} ${styles.openHistory}`}
-            title="History"
-            onClick={() => setOpen(true)}
-          >
-            <HistoryIcon />
-            <span>History</span>
           </button>
           <Link
             href="/unlock"

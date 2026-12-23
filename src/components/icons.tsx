@@ -25,13 +25,6 @@ export const NewIcon = () => (
   </Icon>
 );
 
-export const HistoryIcon = () => (
-  <Icon>
-    <path d="M3.5 10a6.5 6.5 0 1 0 2-4.7L3.5 7.2" />
-    <path d="M3.5 3.7v3.5H7M10 6.8V10l2.3 1.6" />
-  </Icon>
-);
-
 export const HelpIcon = () => (
   <Icon>
     <circle cx="10" cy="10" r="6.8" />

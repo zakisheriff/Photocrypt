@@ -73,19 +73,6 @@
   visibility: hidden;
 }
 
-/* Folds away instead of vanishing, so the items below glide up. */
-.openHistory {
-  overflow: hidden;
-  transition: var(--drawer-motion);
-  transition-property: height, opacity, visibility;
-}
-
-.open .openHistory {
-  visibility: hidden;
-  height: 0;
-  opacity: 0;
-}
-
 /* Pointing at the logo of the narrow menu turns it into the open button. */
 .logo {
   position: relative;
@@ -208,8 +195,7 @@
   }
 
   /* The menu button on the page turns into the close button instead. */
-  .top .close,
-  .item.openHistory {
+  .top .close {
     display: none;
   }
 
