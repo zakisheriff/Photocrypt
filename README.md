@@ -174,7 +174,8 @@ Copies that apps have compressed, and clear screenshots, can be unlocked too, at
 Photocrypt/
 ├── blogs/                      # Blog posts in markdown
 ├── public/
-│   └── icons/                  # App icons
+│   ├── icons/                  # App icons
+│   └── sw.js                   # Lets the installed app work offline
 ├── src/
 │   ├── app/                    # Pages, icons, sitemap and share image
 │   │   ├── blog/               # Shows the posts in blogs/
@@ -184,6 +185,7 @@ Photocrypt/
 │   ├── components/             # Composer, face marking, unlock page, sidebar
 │   └── lib/                    # Locking, history and downloads
 │       ├── faq.ts              # Questions and answers
+│       ├── install.ts          # Install button and offline saving
 │       ├── locked-file.ts      # Encrypts the original into a PNG
 │       ├── lock-photo.ts       # Makes the locked file
 │       ├── locked-picture.ts   # Hides areas and restores copies
@@ -244,6 +246,7 @@ npm run lint
 - **Multiple Photos** — Add, drop or paste as many as you like
 - **Downloads** — Save one photo, or all of them as a zip
 - **Local History** — Past photos stay in your browser until you delete them
+- **Installable App** — Add it to Android, iPhone, iPad or a computer, and lock and unlock photos without internet
 - **Blog** — Posts on how Photocrypt works and its limits
 - **Easy to Find** — Sitemap, structured data and `llms.txt` for search engines and AI assistants
 
