@@ -146,7 +146,7 @@ export function Unlocker() {
             <div className={styles.actions}>
               <GlassButton
                 type="button"
-                variant="filled"
+                variant={locked.length ? "clear" : "filled"}
                 icon={<PlusIcon />}
                 disabled={busy}
                 onClick={() => picker.current?.click()}
