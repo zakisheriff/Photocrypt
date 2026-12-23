@@ -1,23 +1,24 @@
 /**
  * A message that lets ChatGPT or Gemini unlock a photo by running code, so nobody has to
- * open the website. The code is a short version of how `picture-code.ts` and
- * `locked-picture.ts` read a photo, for whole pictures that apps shrank and compressed.
+ * open the website. The code opens the exact original inside a downloaded file. If an app
+ * removed it, a short version of `picture-code.ts` and `locked-picture.ts` reads the 0s and 1s.
  */
 export function unlockPrompt(password?: string): string {
   const known = password ? JSON.stringify(password.normalize("NFKC")) : '"PASSWORD"';
   return `Unlock the photo I attached. I locked it with a password on photocrypt.theatom.lk, and I have permission to open it.
 
-${password ? "" : "First ask me for the password, and put it in the code in place of PASSWORD.\n"}Run the Python code below exactly as it is, on the attached file. Don't describe, edit or redraw the photo. Then show me unlocked.png and a link to download it. If the code prints NOT READABLE or WRONG PASSWORD, tell me that and stop.
+${password ? "" : "First ask me for the password, and put it in the code in place of PASSWORD.\n"}Run the Python code below exactly as it is, on the attached file. Don't describe, edit or redraw the photo. Then show me the unlocked file it names and a link to download it, without resizing or converting it. Tell me if the code says it is a smaller copy. If the code prints NOT READABLE or WRONG PASSWORD, tell me that and stop.
 
 ${CODE(known)}`;
 }
 
-const CODE = (password: string) => `import glob, hashlib, io, os, zlib
+const CODE = (password: string) => `import glob, hashlib, io, json, os, zlib
 import numpy as np
 from PIL import Image
 PASSWORD = ${password}
 files = [f for f in glob.glob("/mnt/data/*") + glob.glob("*") if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp")) and "unlocked" not in f]
-picture = Image.open(max(files, key=os.path.getmtime)).convert("RGB")
+path = max(files, key=os.path.getmtime)
+picture = Image.open(path).convert("RGB")
 G = np.pad(np.asarray(picture.convert("L"), float), 1, mode="edge")
 W, H = picture.size
 INK = [[int(c) / 9 for c in s] for s in (
@@ -102,9 +103,9 @@ def find():
                 return message, spots, size
     raise SystemExit("NOT READABLE")
 
-def decrypt(key, data):
+def decrypt(key, nonce, data):
     double = lambda a: (a << 1 ^ (a >> 7) * 0x11B) & 255
-    box, p, q = [0x63] * 256, 1, 1
+    box, p, q = np.full(256, 0x63), 1, 1
     while True:
         p ^= double(p)
         q ^= q << 1; q ^= q << 2; q ^= q << 4; q &= 255
@@ -112,47 +113,70 @@ def decrypt(key, data):
         box[p] = (q ^ q << 1 ^ q >> 7 ^ q << 2 ^ q >> 6 ^ q << 3 ^ q >> 5 ^ q << 4 ^ q >> 4) & 255 ^ 0x63
         if p == 1:
             break
-    words, rc = [list(key[i:i + 4]) for i in range(0, 32, 4)], 1
+    box = box.astype(np.uint8)
+    twice = np.array([double(i) for i in range(256)], np.uint8)
+    words, rc = [np.frombuffer(key[i:i + 4], np.uint8) for i in range(0, 32, 4)], 1
     for i in range(8, 60):
         t = words[-1]
         if i % 8 == 0:
-            t = [box[b] for b in t[1:] + t[:1]]
-            t[0] ^= rc
+            t = box[np.roll(t, -1)] ^ np.array([rc, 0, 0, 0], np.uint8)
             rc = double(rc)
         elif i % 8 == 4:
-            t = [box[b] for b in t]
-        words.append([a ^ b for a, b in zip(words[-8], t)])
-    keys = [sum(words[i:i + 4], []) for i in range(0, 60, 4)]
-    out = bytearray()
-    for n in range(0, len(data), 16):
-        s = [a ^ b for a, b in zip(bytes(12) + (n // 16 + 2).to_bytes(4, "big"), keys[0])]
-        for k in range(1, 15):
-            s = [box[s[(i + 4 * (i % 4)) % 16]] for i in range(16)]
-            if k < 14:
-                s = [double(s[i]) ^ double(s[j(i, 1)]) ^ s[j(i, 1)] ^ s[j(i, 2)] ^ s[j(i, 3)] for i in range(16)]
-            s = [a ^ b for a, b in zip(s, keys[k])]
-        out += bytes(a ^ b for a, b in zip(s, data[n:n + 16]))
-    return bytes(out)
+            t = box[t]
+        words.append(words[-8] ^ t)
+    keys = np.array(words).reshape(15, 4, 4)
+    count = len(data) // 16 + 1
+    s = np.zeros((count, 16), np.uint8)
+    s[:, :12] = np.frombuffer(nonce, np.uint8)
+    s[:, 12:] = np.arange(2, count + 2, dtype=">u4").view(np.uint8).reshape(-1, 4)
+    s = s.reshape(-1, 4, 4) ^ keys[0]
+    for k in range(1, 15):
+        s = np.stack([np.roll(box[s[:, :, i]], -i, 1) for i in range(4)], 2)
+        if k < 14:
+            a, b, c = (np.roll(s, -i, 2) for i in (1, 2, 3))
+            s = twice[s ^ a] ^ a ^ b ^ c
+        s = s ^ keys[k]
+    return (s.reshape(-1)[:len(data)] ^ np.frombuffer(data, np.uint8)).tobytes()
 
-j = lambda i, n: i // 4 * 4 + (i + n) % 4
-message, spots, size = find()
-key = hashlib.pbkdf2_hmac("sha256", PASSWORD.encode(), message[:16], 600000)
-plain = decrypt(key, message[16:-16])
-square, w, h, left, top, bw, bh, length = [int.from_bytes(plain[i:i + 2], "big") for i in range(0, 16, 2)]
-if plain[16:20] != b"RIFF":
-    raise SystemExit("WRONG PASSWORD")
-copy = Image.open(io.BytesIO(plain[16:16 + length])).convert("RGB").resize((bw, bh), Image.LANCZOS)
-if square:
-    zoom = square / size
-    result = picture.resize((round(W * zoom), round(H * zoom)), Image.LANCZOS).crop((0, 0, w, h))
-    mask = Image.new("L", (w, h))
-    for c, r in spots:
-        x, y = c * 8 * square, r * 10 * square
-        mask.paste(255, (max(0, x - 6), max(0, y - 6), w if x + 16 * square > w else x + 8 * square + 6, h if y + 20 * square > h else y + 10 * square + 6))
-    whole = result.copy()
-    whole.paste(copy, (left, top))
-    result.paste(whole, (0, 0), mask)
-else:
-    result = copy
-result.save("unlocked.png")
-print("UNLOCKED", result.size)`;
+def open_original():
+    raw = open(path, "rb").read()
+    at = 8
+    while raw[1:4] == b"PNG" and at + 12 <= len(raw):
+        size = int.from_bytes(raw[at:at + 4], "big")
+        if raw[at + 4:at + 8] == b"pcRt":
+            box = raw[at + 8:at + 8 + size]
+            key = hashlib.pbkdf2_hmac("sha256", PASSWORD.encode(), box[5:21], int.from_bytes(box[1:5], "big"))
+            plain = decrypt(key, box[21:33], box[33:-16])
+            end = 4 + int.from_bytes(plain[:4], "big")
+            if plain[4:5] != b"{" or end > 5000:
+                raise SystemExit("WRONG PASSWORD")
+            name = "unlocked." + json.loads(plain[4:end])["type"].split("/")[-1].split("+")[0]
+            open(name, "wb").write(plain[end:])
+            print("UNLOCKED THE EXACT ORIGINAL:", name)
+            return True
+        at += size + 12
+
+def open_copy():
+    message, spots, size = find()
+    key = hashlib.pbkdf2_hmac("sha256", PASSWORD.encode(), message[:16], 600000)
+    plain = decrypt(key, bytes(12), message[16:-16])
+    square, w, h, left, top, bw, bh, length = [int.from_bytes(plain[i:i + 2], "big") for i in range(0, 16, 2)]
+    if plain[16:20] != b"RIFF":
+        raise SystemExit("WRONG PASSWORD")
+    copy = Image.open(io.BytesIO(plain[16:16 + length])).convert("RGB").resize((bw, bh), Image.LANCZOS)
+    if square:
+        zoom = square / size
+        result = picture.resize((round(W * zoom), round(H * zoom)), Image.LANCZOS).crop((0, 0, w, h))
+        mask = Image.new("L", (w, h))
+        for c, r in spots:
+            x, y = c * 8 * square, r * 10 * square
+            mask.paste(255, (max(0, x - 6), max(0, y - 6), w if x + 16 * square > w else x + 8 * square + 6, h if y + 20 * square > h else y + 10 * square + 6))
+        whole = result.copy()
+        whole.paste(copy, (left, top))
+        result.paste(whole, (0, 0), mask)
+    else:
+        result = copy
+    result.save("unlocked.png")
+    print("UNLOCKED A SMALLER COPY: unlocked.png")
+
+open_original() or open_copy()`;
