@@ -5,7 +5,7 @@
 
 <br />
 
-<strong>Free, Open-Source Password Lock for Faces and Photos</strong>
+<strong>Share Private Photos on Any App. Only Your People Can Open Them.</strong>
 </div>
 
 <br />
@@ -34,8 +34,8 @@
 
 > **"Your photos should stay yours."**
 >
-> Photocrypt isn't a filter or a watermark; it takes the face out of the picture you share.  
-> The original stays encrypted inside the same file, and only your password brings it back.
+> Lock a photo, post it on Instagram, send it on WhatsApp or pin it on Pinterest.  
+> Everyone sees 0s and 1s. The people with your password see the photo.
 
 ---
 
@@ -43,7 +43,7 @@
 
 Photocrypt's mission is to be:
 
-- **A completely free protection tool** — no paywalls, no subscriptions
+- **A free way to share private photos anywhere** — no paywalls, no subscriptions
 - **A private, on-device website** where photos are never uploaded
 - **A simple experience** that anyone can use without knowing about encryption
 
@@ -51,8 +51,17 @@ Photocrypt's mission is to be:
 
 ## Why Photocrypt?
 
-Anyone can take a photo from the internet and use AI to place the person in it somewhere they have never been.  
-Photocrypt lets you **hide a face, or the whole photo, before it is shared**. Someone who downloads or screenshots it gets 0s and 1s, not the face.
+Most social apps can see the photos you share, and so can anyone who saves or forwards them. Posts on Instagram and Pinterest aren't end-to-end encrypted, and [Instagram dropped it for messages in May 2026](https://macrumors.com/2026/05/08/instagram-end-to-end-encryption/).  
+Photocrypt lets you **encrypt a photo yourself, before it reaches any app**. You share the locked picture, your people enter the password, and nobody else sees more than 0s and 1s.
+
+- **Works on Any App**  
+  Instagram, WhatsApp, Pinterest, email or anywhere else that takes a picture.
+
+- **Stays Locked After It's Sent**  
+  WhatsApp encrypts a photo while it travels. A locked photo also stays locked when it is saved, forwarded or backed up.
+
+- **Hidden From AI Too**  
+  AI tools get the same 0s and 1s as everyone else, so they can't copy a hidden face.
 
 ---
 
@@ -78,8 +87,16 @@ Photocrypt lets you **hide a face, or the whole photo, before it is shared**. So
 
 1. Open [photocrypt.theatom.lk](https://photocrypt.theatom.lk) and add one or more photos
 2. Keep **Lock Photo** to hide everything, or choose **Lock Face** and mark each face
-3. Choose a password, or let Photocrypt suggest one
+3. Type a password, or press the dice for a 4-digit code
 4. Press the arrow and download the locked photo
+
+### Share It
+
+1. Post or send the locked photo on any app
+2. Give the password to your people in a different app, or in person
+3. They save the picture, or take a clear screenshot, and unlock it
+
+Use a long password for public posts. A 4-digit code has only 10,000 combinations, so it can be guessed.
 
 ### Unlock a Photo
 
@@ -139,6 +156,9 @@ Copies that apps have compressed, and clear screenshots, can be unlocked too, at
 
 - **AI Can Still Invent a Face**  
   It can fill the hidden area with a made-up face, and edit anything left visible. It can't get the real face from that photo.
+
+- **Short Passwords Can Be Guessed**  
+  Anyone who saves the picture can keep trying passwords with their own program.
 
 - **It Doesn't Protect Visible Faces**  
   An earlier version hid noise in normal-looking photos. ChatGPT still edited them, so that option was removed.
@@ -212,6 +232,7 @@ npm run lint
 
 ## Key Features
 
+- **Private Sharing** — Post or send locked photos on any app
 - **Lock Photo** — Hide the whole photo behind a password
 - **Lock Face** — Hide only the faces you mark
 - **Random Passwords** — Press the dice for an easy 4-digit code, or type a longer password for public posts
