@@ -49,7 +49,9 @@
 
 .single img {
   max-width: min(100%, 720px);
-  max-height: 60dvh;
+  /* svh, because dvh changes while a phone hides its address bar and would resize the photo on
+     every frame of the scroll. */
+  max-height: 60svh;
   object-fit: contain;
 }
 

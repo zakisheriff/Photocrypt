@@ -1,7 +1,8 @@
 .main {
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
+  /* svh stays the same while a phone hides its address bar, so the page is not laid out again. */
+  min-height: 100svh;
   margin-left: var(--rail-width);
   transition: margin-left var(--drawer-motion);
 }
