@@ -119,8 +119,7 @@ export function Studio() {
           {skippedNotice}
           {composer}
           <p className={styles.about}>
-            Hide a face, or the whole photo, behind a password. ChatGPT, Gemini and screenshots of the
-            locked photo only get random 0s and 1s there. Your photos are never uploaded.{" "}
+            Your photos never leave your device.{" "}
             <Link href="/how-it-works">See How It Works</Link>
           </p>
         </div>
