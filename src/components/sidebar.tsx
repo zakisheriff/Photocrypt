@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { SITE } from "@/lib/site";
 import { openSession, removeSessions, useStore } from "@/lib/store";
 import type { Session } from "@/lib/types";
-import { DeleteSheet } from "./delete-sheet";
+import { DeleteAlert } from "./delete-alert";
 import { IconButton } from "./icon-button";
 import {
   BlogIcon,
@@ -165,7 +165,7 @@ export function Sidebar({ open, setOpen }: Props) {
           </GlassCard>
         </div>
       </aside>
-      <DeleteSheet
+      <DeleteAlert
         sessions={deleting}
         open={confirming}
         onClose={() => setConfirming(false)}
