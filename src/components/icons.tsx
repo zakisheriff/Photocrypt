@@ -42,7 +42,7 @@ export const BlogIcon = () => (
 export const InstallIcon = () => (
   <Icon>
     <rect x="5" y="2.8" width="10" height="14.4" rx="2.4" />
-    <path d="M10 6.2v5.6M7.8 9.7l2.2 2.2 2.2-2.2M8.8 14.6h2.4" />
+    <path d="M10 6.8v6.2M7.5 10.6l2.5 2.5 2.5-2.5" />
   </Icon>
 );
 
@@ -94,7 +94,7 @@ export const CloseIcon = () => (
 
 export const DownloadIcon = () => (
   <Icon>
-    <path d="M10 3.5v9M6 8.8l4 3.9 4-3.9M3.8 16.3h12.4" />
+    <path d="M10 4v12M5 11.2l5 4.9 5-4.9" />
   </Icon>
 );
 
