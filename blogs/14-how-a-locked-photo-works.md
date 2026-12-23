@@ -59,7 +59,7 @@ A second chunk holds standard XMP metadata asking not to be used for AI training
 
 Apps such as WhatsApp and Instagram usually rebuild a picture, and that throws the extra chunk away. So the visible area carries a copy too.
 
-The area is a grid of squares, each 4 or 5 pixels wide. Every square has one of four shades, which stores two bits. The digits are drawn by making their squares lighter, and they follow a fixed pattern that helps the Unlock page find the grid, even in a screenshot.
+The area is a grid of squares, each 4 or 5 pixels wide. Every square that isn't covered by a digit has one of four dark shades, which stores two bits. The digits are drawn on top in white, and they follow a fixed pattern that helps the Unlock page find the grid, even in a screenshot.
 
 What goes into the squares is a small WebP copy of the hidden part, encrypted with its own salt and key. Half of the space is used for error correction, so the copy still opens when compression changes some of the shades. If a face is too small to hold a useful copy, a strip of 0s and 1s is added beside the photo.
 

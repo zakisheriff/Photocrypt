@@ -1,8 +1,8 @@
 /**
- * Writes data into the 0s and 1s people see, so it survives apps that shrink and
- * compress photos. The picture is a grid of small squares. Each one has one of four
- * shades, which is two bits, and the digits are drawn by making their squares lighter.
- * The digits always follow the same pattern, which is how a reader finds the grid again.
+ * Writes data behind the 0s and 1s people see, so it survives apps that shrink and
+ * compress photos. The picture is a grid of small squares. Those that no digit covers have
+ * one of four shades, which is two bits. The digits always follow the same pattern, which
+ * is how a reader finds the grid again.
  */
 
 /** The longest side of a picture, in pixels. */
@@ -16,9 +16,6 @@ export const DIGIT_WIDTH = 8;
 export const DIGIT_HEIGHT = 10;
 
 const DIGIT_SQUARES = DIGIT_WIDTH * DIGIT_HEIGHT;
-const DIGIT_BITS = DIGIT_SQUARES * 2;
-const SHADE_STEP = 32;
-const LIGHTER = 159;
 /** Neighboring shades differ by one bit, so a small misreading costs only one. */
 const SHADE_TO_BITS = [0b00, 0b01, 0b11, 0b10];
 const BITS_TO_SHADE = [0, 1, 3, 2];
@@ -45,13 +42,59 @@ const GLYPHS = [
   return glyph;
 });
 
-/** Looks random, but is the same in every photo. */
-function glyphAt(column: number, row: number): Uint8Array {
+/** How much of a spot the smooth shape of a digit covers, measured in squares. */
+function inkAt(digit: number, x: number, y: number, square: number): number {
+  const toLine = (ax: number, ay: number, bx: number, by: number) => {
+    const along = ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2);
+    const t = Math.min(1, Math.max(0, along));
+    return Math.hypot(x - ax - t * (bx - ax), y - ay - t * (by - ay));
+  };
+  const distance = digit
+    ? Math.min(toLine(3.5, 1.5, 3.5, 7.5), toLine(2.3, 2.6, 3.5, 1.5), toLine(2.4, 7.5, 4.6, 7.5))
+    : Math.abs(Math.hypot(x - 3.5, Math.max(0, Math.abs(y - 4.5) - 1)) - 2);
+  return Math.min(1, Math.max(0, (0.52 - distance) * square + 0.5));
+}
+
+/** How the squares of a 0 and a 1 are used. */
+type Style = {
+  /** The squares that hold data, the same number for both digits. */
+  data: number[][];
+  /** How much of each square is covered by the digit. */
+  ink: ArrayLike<number>[];
+  step: number;
+};
+
+const INK = [0, 1].map((digit) =>
+  Array.from({ length: DIGIT_SQUARES }, (_, i) => {
+    let sum = 0;
+    for (let j = 0; j < 64; j++) {
+      const x = (i % DIGIT_WIDTH) + ((j % 8) + 0.5) / 8;
+      const y = Math.floor(i / DIGIT_WIDTH) + (Math.floor(j / 8) + 0.5) / 8;
+      sum += inkAt(digit, x, y, SMALL_SQUARE);
+    }
+    return sum / 64;
+  }),
+);
+const EVERY_SQUARE = Array.from({ length: DIGIT_SQUARES }, (_, i) => i);
+const STYLE: Style = {
+  data: INK.map((ink) =>
+    [...EVERY_SQUARE].sort((a, b) => ink[a] - ink[b] || a - b).slice(0, 60).sort((a, b) => a - b),
+  ),
+  ink: INK,
+  step: 32,
+};
+/** Photos locked before the digits were smooth also have data in the digits themselves. */
+const OLD_STYLE: Style = { data: [EVERY_SQUARE, EVERY_SQUARE], ink: GLYPHS, step: 32 };
+
+/** Whether a 0 or a 1 goes here. Looks random, but is the same in every photo. */
+function digitAt(column: number, row: number): number {
   let value = Math.imul(column + 1, 0x9e3779b1) ^ Math.imul(row + 1, 0x85ebca77);
   value = Math.imul(value ^ (value >>> 15), 0x2c1b3c6d);
   value = Math.imul(value ^ (value >>> 12), 0x297a2d39);
-  return GLYPHS[(value >>> 16) & 1];
+  return (value >>> 16) & 1;
 }
+
+const glyphAt = (column: number, row: number) => GLYPHS[digitAt(column, row)];
 
 /** Every digit that touches an area and fits in the picture, in reading order. */
 export function digitsIn(
@@ -79,11 +122,13 @@ export function digitsIn(
 }
 
 /** How many bytes fit in this many digits. */
-export function capacity(digits: number): number {
-  return Math.max(0, Math.floor((digits * DIGIT_BITS) / 2 / 8 - TAIL / 8) - CHECK);
+export function capacity(digits: number, style = STYLE): number {
+  return bytesIn(digits * style.data[0].length * 2);
 }
 
-/** Cover areas with random shades, then write the message in the digits. */
+const bytesIn = (bits: number) => Math.max(0, Math.floor(bits / 2 / 8 - TAIL / 8) - CHECK);
+
+/** Cover areas with random shades, then write the message around the digits. */
 export function drawMessage(
   pixels: Uint8ClampedArray,
   width: number,
@@ -93,36 +138,58 @@ export function drawMessage(
   message: Uint8Array,
   square: number,
 ) {
-  const fill = (left: number, top: number, right: number, bottom: number, shade: number) => {
+  const across = Math.ceil(width / square);
+  const down = Math.ceil(height / square);
+  // Digits only fit in whole steps, so the edges they can't reach stay random.
+  const levels = randomBytes(across * down).map((value) => value & 3);
+  const bits = protect(message, digits.length * STYLE.data[0].length * 2);
+  let used = 0;
+  for (const { column, row } of digits) {
+    for (const i of STYLE.data[digitAt(column, row)]) {
+      const x = column * DIGIT_WIDTH + (i % DIGIT_WIDTH);
+      const y = row * DIGIT_HEIGHT + Math.floor(i / DIGIT_WIDTH);
+      levels[y * across + x] = BITS_TO_SHADE[(bits[used++] << 1) | bits[used++]];
+    }
+  }
+  // Shades blend from the middle of one square to the next, which hides the grid.
+  const shade = (x: number, y: number) => {
+    const px = Math.min(across - 1, Math.max(0, (x + 0.5) / square - 0.5));
+    const py = Math.min(down - 1, Math.max(0, (y + 0.5) / square - 0.5));
+    const left = Math.min(across - 2, Math.floor(px));
+    const top = Math.min(down - 2, Math.floor(py));
+    const i = top * across + left;
+    const dx = px - left;
+    const dy = py - top;
+    return (
+      STYLE.step *
+      ((levels[i] * (1 - dx) + levels[i + 1] * dx) * (1 - dy) +
+        (levels[i + across] * (1 - dx) + levels[i + across + 1] * dx) * dy)
+    );
+  };
+  const paint = (left: number, top: number, right: number, bottom: number, digit?: number) => {
     for (let y = top; y < Math.min(bottom, height); y++) {
       for (let x = left; x < Math.min(right, width); x++) {
+        const ink =
+          digit === undefined ? 0 : inkAt(digit, (x - left + 0.5) / square, (y - top + 0.5) / square, square);
         const at = (y * width + x) * 4;
-        pixels[at] = pixels[at + 1] = pixels[at + 2] = shade;
+        pixels[at] = pixels[at + 1] = pixels[at + 2] = shade(x, y) * (1 - ink) + 255 * ink;
         pixels[at + 3] = 255;
       }
     }
   };
-  // Digits only fit in whole steps, so this also hides the edges they can't reach.
-  for (const { left, top, width: w, height: h } of areas) {
-    for (let y = top; y < top + h; y += square) {
-      const row = crypto.getRandomValues(new Uint8Array(Math.ceil(w / square)));
-      row.forEach((value, i) => {
-        const x = left + i * square;
-        fill(x, y, Math.min(x + square, left + w), Math.min(y + square, top + h), (value & 3) * SHADE_STEP);
-      });
-    }
+  for (const { left, top, width: w, height: h } of areas) paint(left, top, left + w, top + h);
+  for (const { column, row } of digits) {
+    const left = column * DIGIT_WIDTH * square;
+    const top = row * DIGIT_HEIGHT * square;
+    paint(left, top, left + DIGIT_WIDTH * square, top + DIGIT_HEIGHT * square, digitAt(column, row));
   }
-  const bits = protect(message, digits.length * DIGIT_BITS);
-  digits.forEach(({ column, row }, index) => {
-    const glyph = glyphAt(column, row);
-    for (let i = 0; i < DIGIT_SQUARES; i++) {
-      const at = index * DIGIT_BITS + i * 2;
-      const shade = BITS_TO_SHADE[(bits[at] << 1) | bits[at + 1]] * SHADE_STEP + glyph[i] * LIGHTER;
-      const x = (column * DIGIT_WIDTH + (i % DIGIT_WIDTH)) * square;
-      const y = (row * DIGIT_HEIGHT + Math.floor(i / DIGIT_WIDTH)) * square;
-      fill(x, y, x + square, y + square, shade);
-    }
-  });
+}
+
+/** Browsers only give out this many random bytes at a time. */
+function randomBytes(size: number): Uint8Array {
+  const bytes = new Uint8Array(size);
+  for (let i = 0; i < size; i += 65536) crypto.getRandomValues(bytes.subarray(i, i + 65536));
+  return bytes;
 }
 
 /** Find and read a message, or nothing if there is none or too much is damaged. */
@@ -137,8 +204,10 @@ export function readMessage(
       const name = digits.map(({ column, row }) => `${column},${row}`).join();
       if (tried.has(name) || capacity(digits.length) < 1) continue;
       tried.add(name);
-      const message = recover(readShades(picture, grid, digits));
-      if (message) return { message, grid, digits };
+      for (const style of [STYLE, OLD_STYLE]) {
+        const message = recover(readShades(picture, grid, digits, style));
+        if (message) return { message, grid, digits };
+      }
     }
   }
   return undefined;
@@ -192,8 +261,7 @@ function protect(message: Uint8Array, size: number): Uint8Array {
   const checked = new Uint8Array(message.length + CHECK);
   checked.set(message);
   new DataView(checked.buffer).setUint32(message.length, checksum(message));
-  const out = crypto.getRandomValues(new Uint8Array(Math.min(size, 65536)));
-  const bits = new Uint8Array(size).map((_, i) => out[i % out.length] & 1);
+  const bits = randomBytes(size).map((value) => value & 1);
   const place = spread(size);
   let state = 0;
   for (let i = 0; i < checked.length * 8 + TAIL; i++) {
@@ -207,7 +275,7 @@ function protect(message: Uint8Array, size: number): Uint8Array {
 
 /** Undo `protect` with the Viterbi algorithm. Values above 0 mean a bit is likely 1. */
 function recover(likely: Float32Array): Uint8Array<ArrayBuffer> | undefined {
-  const bytes = capacity(likely.length / DIGIT_BITS) + CHECK;
+  const bytes = bytesIn(likely.length) + CHECK;
   const steps = bytes * 8 + TAIL;
   const place = spread(likely.length);
   const outputs = Array.from({ length: 128 }, (_, state) => [
@@ -331,60 +399,93 @@ function scoreDigits(picture: Gray, grid: Grid): Scored[] {
   return scores;
 }
 
-function readShades(picture: Gray, grid: Grid, digits: Scored[]): Float32Array {
-  const size = digits.length * DIGIT_SQUARES;
-  /** Each square's shade, followed by those of the squares around it. */
+function readShades(picture: Gray, grid: Grid, digits: Scored[], style: Style): Float32Array {
+  const each = style.data[0].length;
+  const size = digits.length * each;
+  /** Each square's shade, those of the squares around it, and how much the digit covers. */
   const around = new Float64Array(size * TERMS);
-  const lit = new Uint8Array(size);
-  const total = [0, 0];
-  const count = [0, 0];
-  digits.forEach(({ column, row }, index) => {
-    const glyph = glyphAt(column, row);
-    for (let i = 0; i < DIGIT_SQUARES; i++) {
-      const place = index * DIGIT_SQUARES + i;
-      const x = column * DIGIT_WIDTH + (i % DIGIT_WIDTH);
-      const y = row * DIGIT_HEIGHT + Math.floor(i / DIGIT_WIDTH);
-      NEARBY.forEach(([dx, dy], term) => {
-        around[place * TERMS + term] = shadeAt(picture, grid, x + dx, y + dy) / 255;
-      });
-      around[place * TERMS + TERMS - 1] = 1;
-      lit[place] = glyph[i];
-      total[glyph[i]] += around[place * TERMS];
-      count[glyph[i]]++;
+  const sums = { n: 0, ink: 0, inks: 0, shade: 0, both: 0 };
+  let place = 0;
+  for (const { column, row } of digits) {
+    const digit = digitAt(column, row);
+    const ink = style.ink[digit];
+    const shades = new Float64Array(PADDED * (DIGIT_HEIGHT + 4));
+    for (let k = 0; k < shades.length; k++) {
+      const x = (k % PADDED) - 2;
+      const y = Math.floor(k / PADDED) - 2;
+      const shade = shadeAt(picture, grid, column * DIGIT_WIDTH + x, row * DIGIT_HEIGHT + y) / 255;
+      shades[k] = shade;
+      if (x < 0 || y < 0 || x >= DIGIT_WIDTH || y >= DIGIT_HEIGHT) continue;
+      const covered = ink[y * DIGIT_WIDTH + x];
+      sums.n++;
+      sums.ink += covered;
+      sums.inks += covered * covered;
+      sums.shade += shade;
+      sums.both += covered * shade;
     }
-  });
+    for (const i of style.data[digit]) {
+      const middle = (Math.floor(i / DIGIT_WIDTH) + 2) * PADDED + (i % DIGIT_WIDTH) + 2;
+      NEARBY.forEach(([dx, dy], term) => {
+        around[place + term] = shades[middle + dy * PADDED + dx];
+      });
+      around[place + TERMS - 2] = ink[i];
+      around[place + TERMS - 1] = 1;
+      place += TERMS;
+    }
+  }
   // Apps can change brightness and contrast, so measure both from the digits.
-  const dark = total[0] / count[0];
-  const contrast = LIGHTER / Math.max(0.01, total[1] / count[1] - dark);
+  const slope =
+    (sums.n * sums.both - sums.ink * sums.shade) / (sums.n * sums.inks - sums.ink * sums.ink);
+  const dark = (sums.shade - slope * sums.ink) / sums.n;
+  const lighter = style === OLD_STYLE ? 159 : 255 - 1.5 * style.step;
+  const contrast = lighter / Math.max(0.01, slope) / style.step;
   let weights = new Float64Array(TERMS);
   weights[0] = contrast;
-  weights[TERMS - 1] = 1.5 * SHADE_STEP - dark * contrast;
+  weights[TERMS - 2] = -lighter / style.step;
+  weights[TERMS - 1] = 1.5 - dark * contrast;
 
   const levels = new Float32Array(size);
   // A digit that matches less than most is probably covered, so its shades mean little.
   const usual = digits.map(({ score }) => score).sort((a, b) => a - b)[digits.length >> 1];
   const trust = digits.map(({ score }) => Math.min(1, Math.max(0.01, (score / usual - 0.7) / 0.2)));
   const noise = new Float64Array(digits.length);
+  // The light of a digit spills into the squares beside it, in the same way every time.
+  const spill = [0, 1].map(() => new Float64Array(each));
+  const kinds = digits.map(({ column, row }) => digitAt(column, row));
   // Shrinking blends squares together. Learn how from the best guesses, then undo it.
-  for (let round = 0; round < 5; round++) {
+  for (let round = 0; round < ROUNDS; round++) {
     const products = Array.from({ length: TERMS }, () => new Float64Array(TERMS + 1));
     noise.fill(0);
+    const offs = [0, 1].map(() => new Float64Array(each));
+    const seen = [0, 1].map(() => new Float64Array(each));
     for (let place = 0; place < size; place++) {
-      let shade = 0;
-      for (let t = 0; t < TERMS; t++) shade += weights[t] * around[place * TERMS + t];
-      const level = (shade - lit[place] * LIGHTER) / SHADE_STEP;
-      const guess = Math.min(3, Math.max(0, Math.round(level)));
+      let level = -spill[kinds[Math.floor(place / each)]][place % each];
+      for (let t = 0; t < TERMS; t++) level += weights[t] * around[place * TERMS + t];
       levels[place] = level;
-      const digit = Math.floor(place / DIGIT_SQUARES);
-      noise[digit] += Math.min(1, (level - guess) ** 2) / DIGIT_SQUARES;
-      const target = guess * SHADE_STEP + lit[place] * LIGHTER;
+    }
+    // Encrypted data uses every shade equally often, so each gets a quarter of the squares.
+    const sorted = levels.slice().sort();
+    const [low, half, high] = [0.25, 0.5, 0.75].map((part) => sorted[Math.floor(size * part)]);
+    for (let place = 0; place < size; place++) {
+      const digit = Math.floor(place / each);
+      const kind = kinds[digit];
+      const spot = place % each;
+      const level = levels[place];
+      const guess = level < half ? (level < low ? 0 : 1) : level < high ? 2 : 3;
+      offs[kind][spot] += (level - guess) * trust[digit];
+      seen[kind][spot] += trust[digit];
+      noise[digit] += Math.min(1, (level - guess) ** 2) / each;
       for (let a = 0; a < TERMS; a++) {
         const value = around[place * TERMS + a] * trust[digit];
         for (let b = a; b < TERMS; b++) products[a][b] += value * around[place * TERMS + b];
-        products[a][TERMS] += value * target;
+        products[a][TERMS] += value * (guess + spill[kind][spot]);
       }
     }
-    if (round < 4) weights = solve(products);
+    if (round === ROUNDS - 1) break;
+    weights = solve(products);
+    spill.forEach((off, kind) =>
+      off.forEach((_, spot) => (off[spot] += offs[kind][spot] / (seen[kind][spot] + 1))),
+    );
   }
   const average = noise.reduce((sum, value) => sum + value, 0) / digits.length;
   const likely = new Float32Array(size * 2);
@@ -395,7 +496,7 @@ function readShades(picture: Gray, grid: Grid, digits: Scored[]): Float32Array {
       closest[bits >> 1] = Math.min(closest[bits >> 1], distance);
       closest[2 + (bits & 1)] = Math.min(closest[2 + (bits & 1)], distance);
     });
-    const digit = Math.floor(place / DIGIT_SQUARES);
+    const digit = Math.floor(place / each);
     const weight = trust[digit] / (0.01 + noise[digit] + average);
     likely[place * 2] = (closest[0] - closest[1]) * weight;
     likely[place * 2 + 1] = (closest[2] - closest[3]) * weight;
@@ -405,7 +506,10 @@ function readShades(picture: Gray, grid: Grid, digits: Scored[]): Float32Array {
 
 /** The square itself, then the others in the five by five around it. */
 const NEARBY = Array.from({ length: 25 }, (_, i) => [((i + 12) % 25) % 5 - 2, Math.floor(((i + 12) % 25) / 5) - 2]);
-const TERMS = NEARBY.length + 1;
+const TERMS = NEARBY.length + 2;
+const ROUNDS = 8;
+/** A digit with the squares around it that `NEARBY` reaches. */
+const PADDED = DIGIT_WIDTH + 4;
 
 /** Least squares, from the upper half of a symmetric table with the answers last. */
 function solve(table: Float64Array[]): Float64Array<ArrayBuffer> {
