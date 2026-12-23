@@ -21,7 +21,13 @@ export function AppShell({ children }: { children: ReactNode }) {
       <Sidebar open={menuOpen} setOpen={setMenuOpen} onSearch={() => setSearching(true)} />
       <main className={`${styles.main} ${menuOpen ? styles.shifted : ""}`}>
         <header className={styles.bar}>
-          <GlassButton icon={<MenuIcon />} aria-label="Open menu" onClick={() => setMenuOpen(true)} />
+          <GlassButton
+            className={styles.menu}
+            icon={<MenuIcon />}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
+          />
           <span className={styles.name}>
             <Logo size={24} />
             Photocrypt
@@ -41,6 +47,15 @@ export function AppShell({ children }: { children: ReactNode }) {
           </p>
         )}
         {children}
+        {menuOpen && (
+          <button
+            type="button"
+            className={styles.backdrop}
+            aria-label="Close menu"
+            tabIndex={-1}
+            onClick={() => setMenuOpen(false)}
+          />
+        )}
       </main>
       {searching && <SearchDialog onClose={() => setSearching(false)} />}
     </>

@@ -10,7 +10,7 @@
   background: var(--rail);
   border-right: 1px solid var(--line);
   overflow: hidden;
-  transition: width 0.2s ease;
+  transition: width var(--drawer-motion);
 }
 
 .open {
@@ -19,8 +19,14 @@
 
 .top {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   margin-bottom: 14px;
+}
+
+.name {
+  flex: 1;
+  padding-left: 4px;
+  font-weight: 600;
 }
 
 .item {
@@ -45,6 +51,7 @@
   background: var(--hover);
 }
 
+.name,
 .item span,
 .history,
 .clear,
@@ -53,6 +60,7 @@
   transition: opacity 0.15s ease;
 }
 
+.open .name,
 .open .item span,
 .open .history,
 .open .clear,
@@ -61,18 +69,52 @@
 }
 
 /* Hidden parts of the narrow desktop menu can't be clicked or reached by keyboard. */
-.sidebar:not(.open) :is(.history, .clear, .close) {
+.sidebar:not(.open) :is(.name, .history, .clear, .close) {
   visibility: hidden;
 }
 
-.open .openHistory,
-.onPhone {
-  display: none;
+/* Folds away instead of vanishing, so the items below glide up. */
+.openHistory {
+  overflow: hidden;
+  transition: var(--drawer-motion);
+  transition-property: height, opacity, visibility;
 }
 
-.onDesktop,
-.onPhone {
-  line-height: 0;
+.open .openHistory {
+  visibility: hidden;
+  height: 0;
+  opacity: 0;
+}
+
+/* Pointing at the logo of the narrow menu turns it into the open button. */
+.logo {
+  position: relative;
+}
+
+.logo > * {
+  transition: 0.2s ease;
+  transition-property: opacity, transform;
+}
+
+.reveal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.sidebar:not(.open) .logo:focus-visible > *,
+.sidebar:not(.open) .logo:hover > * {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.sidebar:not(.open) .logo:focus-visible > .reveal,
+.sidebar:not(.open) .logo:hover > .reveal {
+  opacity: 1;
+  transform: none;
 }
 
 .history {
@@ -121,10 +163,6 @@
   color: var(--danger);
 }
 
-.backdrop {
-  display: none;
-}
-
 @media (hover: hover) {
   .row .delete {
     opacity: 0;
@@ -137,69 +175,42 @@
 }
 
 @media (max-width: 700px) {
-  /* The page stays still while the menu slides over it and the rest fades darker. */
-  .sidebar,
-  .backdrop {
-    visibility: hidden;
-    transition: 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
-    transition-property: transform, opacity, visibility;
-  }
-
+  /* The menu pushes the page to the right. */
   .sidebar {
-    width: 85%;
-    max-width: 360px;
+    visibility: hidden;
+    width: var(--drawer-width);
     padding: calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));
-    border-right: 0;
     transform: translateX(-100%);
+    transition: var(--drawer-motion);
+    transition-property: transform, visibility;
   }
 
-  .backdrop {
-    position: fixed;
-    z-index: 19;
-    inset: 0;
-    display: block;
-    width: 100%;
-    background: rgb(0 0 0 / 55%);
-    opacity: 0;
-    touch-action: none;
-  }
-
-  .open,
-  .open + .backdrop {
+  .open {
     visibility: visible;
-    opacity: 1;
     transform: none;
   }
 
   /* Everything inside moves with the menu instead of fading on its own. */
+  .name,
   .item span,
   .history,
-  .clear,
-  .close {
+  .clear {
     opacity: 1;
     transition: none;
   }
 
-  .sidebar:not(.open) :is(.history, .clear, .close) {
+  .sidebar:not(.open) :is(.name, .history, .clear) {
     visibility: inherit;
-  }
-
-  .top {
-    justify-content: flex-end;
   }
 
   .item {
     height: 48px;
   }
 
-  .top .logo,
-  .item.openHistory,
-  .onDesktop {
+  /* The menu button on the page turns into the close button instead. */
+  .top .close,
+  .item.openHistory {
     display: none;
-  }
-
-  .onPhone {
-    display: block;
   }
 
   :global(html):has(.open) {

@@ -9,7 +9,6 @@ import { DeleteSheet } from "./delete-sheet";
 import { IconButton } from "./icon-button";
 import {
   BlogIcon,
-  CloseIcon,
   HelpIcon,
   HistoryIcon,
   NewIcon,
@@ -64,14 +63,13 @@ export function Sidebar({ open, setOpen, onSearch }: Props) {
             onClick={() => (open ? show(null) : setOpen(true))}
           >
             <Logo size={26} />
-          </IconButton>
-          <IconButton label="Close menu" className={styles.close} onClick={() => setOpen(false)}>
-            <span className={styles.onDesktop}>
+            <span className={styles.reveal}>
               <SidebarIcon />
             </span>
-            <span className={styles.onPhone}>
-              <CloseIcon />
-            </span>
+          </IconButton>
+          <span className={styles.name}>Photocrypt</span>
+          <IconButton label="Close menu" className={styles.close} onClick={() => setOpen(false)}>
+            <SidebarIcon />
           </IconButton>
         </div>
         <nav>
@@ -172,12 +170,6 @@ export function Sidebar({ open, setOpen, onSearch }: Props) {
           </button>
         )}
       </aside>
-      <button
-        type="button"
-        className={styles.backdrop}
-        aria-label="Close menu"
-        onClick={() => setOpen(false)}
-      />
       <DeleteSheet
         sessions={deleting}
         open={confirming}

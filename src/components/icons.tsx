@@ -55,7 +55,8 @@ export const BlogIcon = () => (
 
 export const MenuIcon = () => (
   <Icon>
-    <path d="M3.5 7h13M3.5 13h8" />
+    <path d="M3.5 7h13" />
+    <path d="M3.5 13h13" />
   </Icon>
 );
 

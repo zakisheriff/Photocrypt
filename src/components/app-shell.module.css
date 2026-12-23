@@ -3,14 +3,15 @@
   flex-direction: column;
   min-height: 100dvh;
   margin-left: var(--rail-width);
-  transition: margin-left 0.2s ease;
+  transition: margin-left var(--drawer-motion);
 }
 
 .shifted {
   margin-left: 260px;
 }
 
-.bar {
+.bar,
+.backdrop {
   display: none;
 }
 
@@ -24,7 +25,13 @@
 @media (max-width: 700px) {
   .main,
   .shifted {
+    position: relative;
     margin-left: 0;
+    transition: transform var(--drawer-motion);
+  }
+
+  .shifted {
+    transform: translateX(var(--drawer-width));
   }
 
   .bar {
@@ -37,6 +44,36 @@
     padding: 8px 12px 16px;
     padding-top: calc(8px + env(safe-area-inset-top));
     background: linear-gradient(var(--page) 35%, transparent);
+  }
+
+  /* Tapping what is left of the page closes the menu. The bar stays above it. */
+  .backdrop {
+    position: absolute;
+    z-index: 9;
+    inset: 0;
+    display: block;
+    width: 100%;
+    touch-action: none;
+  }
+
+  /* The two lines of the menu button turn into an X. */
+  .menu path {
+    transform-origin: 10px 10px;
+    transition: var(--drawer-motion);
+    transition-property: transform, stroke-dasharray;
+  }
+
+  .menu path:last-child {
+    stroke-dasharray: 8 20;
+  }
+
+  .shifted .menu path:first-child {
+    transform: rotate(45deg) translateY(3px);
+  }
+
+  .shifted .menu path:last-child {
+    stroke-dasharray: 13 20;
+    transform: rotate(-45deg) translateY(-3px);
   }
 
   .name {
