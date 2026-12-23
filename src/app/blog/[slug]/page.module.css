@@ -68,6 +68,30 @@
   font-size: 0.875em;
 }
 
+/* Wide tables scroll on their own too. */
+.table {
+  overflow-x: auto;
+}
+
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.45;
+}
+
+.table th,
+.table td {
+  min-width: 110px;
+  padding: 10px 16px 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  font-weight: 600;
+}
+
 /* Long code scrolls inside its own box, so phones never scroll sideways. */
 .body pre {
   padding: 16px;

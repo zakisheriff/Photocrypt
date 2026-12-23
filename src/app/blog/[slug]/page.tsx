@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { StructuredData } from "@/components/structured-data";
 import { getPosts } from "@/lib/posts";
 import { pageMetadata, snippet } from "@/lib/site";
@@ -55,8 +56,14 @@ export default async function PostPage({ params }: Props) {
       </time>
       <div className={styles.body}>
         <Markdown
+          remarkPlugins={[remarkGfm]}
           components={{
             a: ({ href, children }) => <Link href={toPage(href)}>{children}</Link>,
+            table: ({ children }) => (
+              <div className={styles.table} tabIndex={0} role="group" aria-label="Table">
+                <table>{children}</table>
+              </div>
+            ),
           }}
         >
           {post.body}
