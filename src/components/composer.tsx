@@ -121,7 +121,9 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
           )}
         </div>
       </form>
-      <p className={styles.hint}>{explain(kind, photos)}</p>
+      {kind === "face" && photos.some(({ faces }) => !faces.length) && (
+        <p className={styles.hint}>Tap each photo to mark the faces to hide.</p>
+      )}
       {marking && (
         <FaceDialog
           photo={marking}
@@ -134,13 +136,6 @@ export function Composer({ photos, onAdd, onChange, onSubmit }: Props) {
       )}
     </div>
   );
-}
-
-function explain(kind: Protection["kind"], photos: StagedPhoto[]): string {
-  if (kind === "photo") return "Hides everything until someone enters the password.";
-  return photos.some(({ faces }) => !faces.length)
-    ? "Tap each photo to mark the faces to hide."
-    : "Hides faces until someone enters the password.";
 }
 
 type StagedProps = { photo: StagedPhoto; onMark?: () => void; onRemove: () => void };
