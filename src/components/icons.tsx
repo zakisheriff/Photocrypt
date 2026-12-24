@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+/* Icons can be see-through, so parts that touch share one path. Separate ones get darker where they meet. */
 function Icon({ children }: { children: ReactNode }) {
   return (
     <svg
@@ -62,15 +63,13 @@ export const MenuIcon = () => (
 
 export const SidebarIcon = () => (
   <Icon>
-    <rect x="2.8" y="3.8" width="14.4" height="12.4" rx="2.6" />
-    <path d="M7.8 4v12" />
+    <path d="M5.4 3.8h9.2a2.6 2.6 0 0 1 2.6 2.6v7.2a2.6 2.6 0 0 1-2.6 2.6H5.4a2.6 2.6 0 0 1-2.6-2.6V6.4a2.6 2.6 0 0 1 2.6-2.6zM7.8 4v12" />
   </Icon>
 );
 
 export const UnlockIcon = () => (
   <Icon>
-    <rect x="4" y="9" width="12" height="8" rx="2.2" />
-    <path d="M7 9V6.3a3 3 0 0 1 5.8-1.1M10 12.3v1.6" />
+    <path d="M6.2 9h7.6a2.2 2.2 0 0 1 2.2 2.2v3.6a2.2 2.2 0 0 1-2.2 2.2H6.2A2.2 2.2 0 0 1 4 14.8v-3.6A2.2 2.2 0 0 1 6.2 9zM7 9V6.3a3 3 0 0 1 5.8-1.1M10 12.3v1.6" />
   </Icon>
 );
 
@@ -112,8 +111,7 @@ export const RenameIcon = () => (
 
 export const RetryIcon = () => (
   <Icon>
-    <path d="M16.5 10a6.5 6.5 0 1 1-2-4.7l2 1.9" />
-    <path d="M16.5 3.7v3.5H13" />
+    <path d="M16.5 10a6.5 6.5 0 1 1-2-4.7l2 1.9M16.5 3.7v3.5H13" />
   </Icon>
 );
 
@@ -154,19 +152,19 @@ export const HomeFilledIcon = () => (
   <Icon>
     <path
       fill="currentColor"
-      d="M3.5 8.8 10 3.200l6.5 5.600v6.200a1.8 1.8 0 0 1-1.8 1.800h-2.500v-4.300H7.800v4.300H5.300A1.8 1.8 0 0 1 3.5 15z"
+      stroke="none"
+      d="M3.01 8.23 9.51 2.63a.75.75 0 0 1 .98 0l6.5 5.6a.75.75 0 0 1 .26.57V15a2.55 2.55 0 0 1-2.55 2.55h-2.5a.75.75 0 0 1-.75-.75v-3.55h-2.9v3.55a.75.75 0 0 1-.75.75H5.3A2.55 2.55 0 0 1 2.75 15V8.8a.75.75 0 0 1 .26-.57z"
     />
   </Icon>
 );
 
 export const UnlockFilledIcon = () => (
   <Icon>
-    <path d="M7 9V6.300a3 3 0 0 1 5.8-1.1" />
     <path
       fill="currentColor"
       fillRule="evenodd"
       stroke="none"
-      d="M6.2 8.200h7.600a3 3 0 0 1 3 3v3.600a3 3 0 0 1-3 3H6.200a3 3 0 0 1-3-3v-3.600a3 3 0 0 1 3-3zM10 11.400a.8.8 0 0 0-.8.8v1.700a.8.8 0 0 0 1.6 0v-1.700a.8.8 0 0 0-.8-.8z"
+      d="M6.2 8.200h.05V6.300a3.750 3.750 0 0 1 7.240-1.370a.75.75 0 0 1-1.400.550a2.250 2.250 0 0 0-4.340.820v1.900h6.050a3 3 0 0 1 3 3v3.600a3 3 0 0 1-3 3H6.200a3 3 0 0 1-3-3v-3.600a3 3 0 0 1 3-3zM10 11.400a.8.8 0 0 0-.8.8v1.700a.8.8 0 0 0 1.6 0v-1.700a.8.8 0 0 0-.8-.8z"
     />
   </Icon>
 );
