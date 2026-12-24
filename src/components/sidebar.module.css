@@ -354,7 +354,7 @@
     visibility: inherit;
   }
 
-  /* Everything fades in where it is, softly after the blur begins, and leaves without waiting. */
+  /* Everything fades where it is, together with the blur. Opening takes as long as closing, with a softer start. */
   .top,
   .sidebar > nav,
   .history {
@@ -369,12 +369,7 @@
   .open .history,
   .open .bottom {
     opacity: 1;
-    transition: opacity 0.6s ease 0.16s;
-  }
-
-  .shown,
-  .shown::before {
-    transition-duration: 0.6s;
+    transition: opacity 0.42s ease-in-out;
   }
 
   .name,
