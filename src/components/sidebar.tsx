@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SITE } from "@/lib/site";
 import { openSession, removeSessions, renameSession, useStore } from "@/lib/store";
+import { watchSwipes } from "@/lib/swipe";
 import type { Session } from "@/lib/types";
 import { DeleteAlert } from "./delete-alert";
 import { useDownloadApp } from "./download-app";
@@ -46,6 +47,15 @@ export function Sidebar({ open, setOpen }: Props) {
     return () => removeEventListener("keydown", onKey);
   }, [open, setOpen]);
 
+  // On phones, swiping right opens the menu and swiping left closes it.
+  useEffect(
+    () =>
+      watchSwipes((to) => {
+        if (isPhone()) setOpen(to === "right");
+      }),
+    [setOpen],
+  );
+
   const askToDelete = (chosen: Session[]) => {
     setDeleting(chosen);
     setConfirming(true);
@@ -71,9 +81,11 @@ export function Sidebar({ open, setOpen }: Props) {
       <aside
         className={`${styles.sidebar} ${open ? styles.open : ""}`}
         aria-label="Menu"
-        // Pressing any empty part of the narrow menu opens it.
+        // Pressing any empty part opens the narrow menu, and closes the open one on phones.
         onClick={(event) => {
-          if (!open && !(event.target as Element).closest("a, button")) setOpen(true);
+          if ((event.target as Element).closest("a, button, input")) return;
+          if (!open) setOpen(true);
+          else closeOnPhone();
         }}
       >
         <div className={styles.top}>
