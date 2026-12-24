@@ -49,7 +49,9 @@ export function TabBar({ onHome }: { onHome: () => void }) {
   }
 
   return (
-    <div className={styles.tabs}>
+    <>
+      <div className={styles.space} />
+      {/* Not inside the space above: the lens only pictures what is in a parent on the screen. */}
       <GlassAgentTabBar
         className={styles.bar}
         aria-label="Pages"
@@ -57,6 +59,6 @@ export function TabBar({ onHome }: { onHome: () => void }) {
         activeIndex={chosen ?? current}
         onChange={open}
       />
-    </div>
+    </>
   );
 }

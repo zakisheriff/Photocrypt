@@ -1,18 +1,21 @@
-.tabs {
+.space,
+.bar.bar {
   display: none;
 }
 
 @media (max-width: 700px) {
   /* Keeps space for the bar at the end of the page. */
-  .tabs {
+  .space {
     display: block;
     flex: none;
     height: var(--tabs-height);
   }
 
   /* The space above is for the pill, which grows when pressed. */
-  .tabs .bar {
-    --lg-agent-fade: color-mix(in srgb, var(--page) 96%, transparent);
+  .bar.bar {
+    /* Solid behind the tabs, or Safari shows faint page text inside the lens. */
+    --lg-agent-fade: var(--page);
+    display: flex;
     position: fixed;
     z-index: 8;
     inset: auto 0 0;
@@ -22,31 +25,31 @@
   }
 
   /* There is nothing to type here, so only the tabs show. */
-  .tabs .bar :global(.lg-agent__field) {
+  .bar.bar :global(.lg-agent__field) {
     display: none;
   }
 
-  .tabs .bar :global(.lg-track) {
+  .bar.bar :global(.lg-track) {
     pointer-events: auto;
   }
 
-  .tabs .bar :global(.lg-nav__icon) svg {
+  .bar.bar :global(.lg-nav__icon) svg {
     width: 24px;
     height: 24px;
   }
 
   /* The blur starts above the bar, so the page fades into it softly. */
-  .tabs .bar :global(.lg-agent__fade) {
+  .bar.bar :global(.lg-agent__fade) {
     top: -40px;
   }
 
   /* One blur instead of three, because phones redraw each of them on every frame of a scroll. */
-  .tabs .bar :global(.lg-agent__fade) > i:not(:last-child) {
+  .bar.bar :global(.lg-agent__fade) > i:not(:last-child) {
     display: none;
   }
 
   /* Full strength by the top of the bar. */
-  .tabs .bar :global(.lg-agent__fade) > i:last-child {
+  .bar.bar :global(.lg-agent__fade) > i:last-child {
     --b: 12px;
     --from: 5%;
     --to: 34%;
