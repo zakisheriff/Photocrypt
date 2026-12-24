@@ -354,7 +354,7 @@
     visibility: inherit;
   }
 
-  /* Everything fades in where it is, together with the blur. */
+  /* Everything fades in where it is, softly after the blur begins, and leaves without waiting. */
   .top,
   .sidebar > nav,
   .history {
@@ -366,8 +366,15 @@
 
   .open .top,
   .open > nav,
-  .open .history {
+  .open .history,
+  .open .bottom {
     opacity: 1;
+    transition: opacity 0.6s ease 0.16s;
+  }
+
+  .shown,
+  .shown::before {
+    transition-duration: 0.6s;
   }
 
   .name,
@@ -469,5 +476,6 @@
   .sidebar,
   .sidebar * {
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }
