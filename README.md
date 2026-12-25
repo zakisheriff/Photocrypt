@@ -306,6 +306,8 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 Photocrypt is inspired by **[PhotoGuard](https://github.com/MadryLab/photoguard)** from **MadryLab at MIT**, created by Hadi Salman, Alaa Khaddaj, Guillaume Leclerc, Andrew Ilyas and Aleksander Madry. The goal of protecting photos from AI editing before they are shared comes from their research. PhotoGuard misleads AI with hidden noise, while Photocrypt hides the face and encrypts the original.
 
+The buttons, bars, switches and pop-ups are built with **[Liquid Glass](https://liquidglass.theatom.lk)** by **The Atom**.
+
 Earlier versions also used **[TAESD](https://github.com/madebyollin/taesd)** by Ollin Boer Bohan (MIT License).
 
 - **Paper:** [Raising the Cost of Malicious AI-Powered Image Editing](https://arxiv.org/abs/2302.06588)
