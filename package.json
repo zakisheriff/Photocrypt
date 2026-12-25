@@ -13,7 +13,7 @@
   "dependencies": {
     "@jsquash/webp": "^1.5.0",
     "@vercel/analytics": "^2.0.1",
-    "@zakisheriff/liquid-glass": "^4.3.0",
+    "@zakisheriff/liquid-glass": "^4.3.1",
     "fflate": "^0.8.4",
     "mediabunny": "^1.66.8",
     "next": "16.5.3",
