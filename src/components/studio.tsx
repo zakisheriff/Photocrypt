@@ -10,6 +10,7 @@ import { addPhotos, useStore } from "@/lib/store";
 import type { StagedPhoto } from "@/lib/types";
 import { BatchView } from "./batch-view";
 import { Composer } from "./composer";
+import { Credit } from "./credit";
 import { useDownloadApp } from "./download-app";
 import { DropScreen } from "./drop-screen";
 import { InstallIcon, UnlockIcon } from "./icons";
@@ -115,6 +116,7 @@ function Workspace() {
             <span>We never store your photos.</span>{" "}
             <Link href="/how-it-works">See How It Works</Link>
           </p>
+          <Credit />
           {app.alert}
         </div>
       )}

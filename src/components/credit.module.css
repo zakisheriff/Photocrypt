@@ -1,0 +1,16 @@
+/* Two classes, to win over the text styles of the page it is on. */
+.credit.credit {
+  margin-top: 40px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.credit a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.credit a:hover {
+  text-decoration: underline;
+}
