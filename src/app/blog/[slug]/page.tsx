@@ -49,7 +49,7 @@ export default async function PostPage({ params }: Props) {
     <article className={styles.post}>
       <StructuredData data={postData(post)} />
       <Link href="/blog" className={styles.back}>
-        All posts
+        All Posts
       </Link>
       <h1>{post.title}</h1>
       <time className={styles.date} dateTime={post.date}>
@@ -72,7 +72,7 @@ export default async function PostPage({ params }: Props) {
       </div>
       {next && (
         <Link href={`/blog/${next.slug}`} className={styles.next}>
-          <span>Next post</span>
+          <span>Next Post</span>
           {next.title}
         </Link>
       )}
