@@ -12,6 +12,16 @@ Articles about Photocrypt ([photocrypt.theatom.lk](https://photocrypt.theatom.lk
 16. [How to Share Private Photos on Instagram, WhatsApp and Pinterest](./16-share-private-photos-on-any-app.md)
 17. [We Have No Database: Why Photocrypt Can't See Your Photos](./17-no-database-no-uploads.md)
 18. [How to Lock a Video With a Password and Still Post It](./18-lock-a-video-with-a-password.md)
+19. [How to Install Photocrypt and Use It Offline](./19-use-photocrypt-offline-as-an-app.md)
+20. [Why a 4-Digit Code Is Not Enough for Public Posts](./20-why-a-4-digit-code-is-not-enough-in-public.md)
+21. [How a Locked Photo Survives Screenshots and Compression](./21-how-a-locked-photo-survives-screenshots.md)
+22. [How Photocrypt Strips GPS and Camera Metadata From Your Photos](./22-stripping-gps-and-camera-metadata-automatically.md)
+23. [Sharing Family Photos Online Without Showing Your Kids' Faces](./23-hiding-children-faces-when-sharing-family-photos.md)
+24. [How to Lock IDs, Boarding Passes, and Sensitive Screenshots Before Sending](./24-locking-ids-documents-and-screenshots-before-sending.md)
+25. [Why Photocrypt Can Wrap a Locked Photo in a PDF](./25-why-photocrypt-can-hide-a-locked-photo-inside-a-pdf.md)
+26. [How to Unlock Multiple Locked Photos at Once](./26-unlocking-multiple-locked-photos-at-once.md)
+27. [How Your Browser Enforces Our No-Upload Promise](./27-how-browser-security-enforces-our-no-upload-promise.md)
+28. [Local History, Shared Devices, and Deleting Your Tracks](./28-local-history-and-shared-devices.md)
 
 ## The earlier noise version
 
